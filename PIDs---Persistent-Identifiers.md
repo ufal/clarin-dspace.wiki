@@ -34,7 +34,7 @@ Submission. This way submitters can decide the granularity. They submit (and des
 PIDs could be used also for pointing to words in a corpus, for instance, but there are significantly more effective ways to do it.
 
 
-# Our new handle subsystem implementation in DSpace
+# New handle subsystem implementation in DSpace
 
 New handle functionality was implemented in DSpace. This includes the following:
 
