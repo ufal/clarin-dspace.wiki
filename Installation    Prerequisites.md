@@ -8,6 +8,17 @@ LINDAT/CLARIN server is virtual which can be migrated between two independent se
 
 We are using Ubuntu LTS version.
 
+# Basic Software
+
+* ant (>= 1.8.0 required)
+* postgresql (required)
+* jdk (>=1.6 required)
+* tomcat (>=6 required)
+* maven (>=3.0)
+* make
+* apache
+
+
 # DSpace dependencies
 
 ## Handles
