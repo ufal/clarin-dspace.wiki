@@ -14,7 +14,7 @@ We are using Ubuntu LTS version.
 
 ## Handles
 
-* Additional information: 
+* Additional information: [Handle Server](https://github.com/ufal/lindat-repository/wiki/Handle-Server)
 * Required: own prefix, running handle server
 
 DSpace assigns identification strings to objects which resemble the form of specific PIDs (persistent identifiers) namely handles. In order for these ids to become real PIDs, you need to have a correct prefix and a handle server listening for this prefix which will resolve the ids to urls.
