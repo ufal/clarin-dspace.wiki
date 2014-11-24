@@ -1,1 +1,1 @@
-* [Old Wiki](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/)
+* [Old Wiki](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki)
