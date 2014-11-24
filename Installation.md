@@ -52,7 +52,7 @@ Authentication is based on Shibboleth, which requires joining federation(s). LIN
 
 ## Tomcat / Apache integration
 
-*Additional information: 
+*Additional information: [Connecting Tomcat with Apache](https://github.com/ufal/lindat-repository/wiki/Connecting-Tomcat-with-Apache)
 [SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
 * Required: URLs are delegated to tomcat application server
 
