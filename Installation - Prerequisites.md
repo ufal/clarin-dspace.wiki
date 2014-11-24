@@ -1,5 +1,3 @@
-# Prerequisites
-
 There are a few important prerequisites which should be prepared or answered before deployment:
 
 # Architecture of server/backups 
