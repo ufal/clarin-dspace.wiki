@@ -43,9 +43,9 @@ In order to use it, obtain your own UA string and a developer access (api key fi
 We are explicitly tracking OAI-PMH and bitstream downloads for PIWIK.
 
 
-## Authentication
+## AAI
 
-* Additional information: 
+* Additional information: [Shibboleth](https://github.com/ufal/lindat-repository/wiki/Shibboleth)
 * Required: running shibboleth process, part of (at least) national federation and set up the configuration
 
 Authentication is based on Shibboleth, which requires joining federation(s). LINDAT/CLARIN is part of eduID.cz (national federation), eduGAIN (through eduID.cz and following the DP-CoC), [SPF](http://www.clarin.eu/content/service-provider-federation). This can take some time and depends on the national federation requirements.
