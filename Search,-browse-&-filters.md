@@ -24,7 +24,16 @@ For the facet "... View More" functionality, or more precisely its search by pre
 
 From right handed menu Browse->All of the Repository
 
-configured via `dspace.cfg`; this creates database tables/indexes in postgres (in our case).
+configured via `dspace.cfg`; this creates database tables/indexes in postgres (in our case). Currently conatins:
+    
+    webui.browse.index.1 = dateissued:item:dateissued
+    webui.browse.index.2 = author:metadata:dc.contributor.*,dc.creator:text
+    webui.browse.index.3 = title:item:title 
+    webui.browse.index.4 = subject:metadata:dc.subject.*:text
+    webui.browse.index.5 = publisher:metadata:dc.publisher:text
+    webui.browse.index.6 = language:metadata:dc.language.iso:text
+    webui.browse.index.7 = type:metadata:dc.type:text
+    webui.browse.index.8 = rights:metadata:dc.rights.label:text
 
 details at
 [https://wiki.duraspace.org/pages/viewpage.action?pageId=27001675](https://wiki.duraspace.org/pages/viewpage.action?pageId=27001675)
