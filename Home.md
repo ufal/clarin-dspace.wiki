@@ -2,6 +2,12 @@
 
 * [Prerequisites](https://github.com/ufal/lindat-repository/wiki/Installation----Prerequisites)
 * [Installation](https://github.com/ufal/lindat-repository/wiki/Installation)
+* [Using Nginx instead of Apache](https://github.com/ufal/lindat-repository/wiki/Using-Nginx)
+* [Building Shibboleth with FastCGI support](https://github.com/ufal/lindat-repository/wiki/Building-Shibboleth-with-FastCGI-support)
+* [Using Supervisor to manage Shibboleth](https://github.com/ufal/lindat-repository/wiki/Using-Supervisor)
+
+# Proxies
+* [Defining service proxies on Nginx](https://github.com/ufal/lindat-repository/wiki/Service-proxies-on-Nginx)
 
 # Selection of new features or modifications
 
