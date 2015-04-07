@@ -7,7 +7,8 @@ The following variables will be used in the following text:
 ```
 export INSTITUTE=our_institute
 export DSPACE_INSTANCE_NAME=repository
-export DSPACE_SOURCE_DIRECTORY=/opt/repository/$INSTITUTE/dspace
+export DSPACE_SOURCE_DIRECTORY=/opt/repository/$INSTITUTE/sources/dspace
+export DSPACE_WORKSPACE=/opt/repository/$INSTITUTE/workspace
 export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 ```
 
@@ -21,6 +22,15 @@ Clone _https://github.com/ufal/lindat-dspace.git_ repository branch ```lindat```
 
 ```
 git clone https://github.com/ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
+```
+
+## Populate workspace
+
+To get the directory structure of old lindat-repository
+
+```
+cd $DSPACE_SOURCE_DIRECTORY/utilities/project_helpers
+./setup.sh $DSPACE_WORKSPACE
 ```
 
 ## Directory structure
@@ -40,14 +50,16 @@ cp variable.makefile.example variable.makefile
 vim variable.makefile
 ```
                                                                   
-Create a copy of distribution config file and name it _local.conf_
+Optionally create start/stop scripts to start/stop your server "stack" (apache, tomcat, postgres...)
+review `$DSPACE_WORKSPACE/scripts/start_stack_example.sh` and `$DSPACE_WORKSPACE/scripts/stop_stack_example.sh`. If you don't like what is in there create `$DSPACE_WORKSPACE/scripts/start_stack.sh` and `$DSPACE_WORKSPACE/scripts/stop_stack.sh` of your own. You might want to check another examples in `$DSPCAE_WORKSPACE/scripts/{start,stop}_stack_example.old`
+
+Create a copy of distribution config file inside `$DSPACE_WORKSAPCE/sources/` and name it @local.properties@
 
 ```
-cd $DSPACE_SOURCE_DIRECTORY/config
-cp local.conf.dist local.conf
+cp $DSPACE_WORKSPACE/config/local.conf.dist $DSPACE_WORKSAPCE/sources/local.properties
 ```
 
-Update the _local.conf_ file and provide the required values (**list should be updated!**):
+Update the _local.properties_ file and provide the required values (**list should be updated!**):
 
 See [Configuration](Configuration)
 
@@ -92,10 +104,14 @@ Add the following in the _/etc/apache2/sites-enabled/https-tomcat6_ (or ssl-dspa
 
 ### Create DSpace and Utilities Database
 
+* Create user dspace 
+```
+  sudo -u postgres createuser --username=postgres --no-superuser --pwprompt dspace
+```
 * Skip this step if the databases already exists
 
 ```
-cd $DSPACE_SOURCE_DIRECTORY/scripts
+cd $DSPACE_WORKSPACE/scripts
 sudo make create_databases
 ```
 
@@ -107,7 +123,7 @@ This is done automatically as a part of _postinstall_ target in _$DSPACE_SOURCE_
 
 This mechanism ensures, that the instance is always using the latest branding and the branding can be updated independently in the installation directory after the deploy.
 
-## Compilation and Deployment of Dspace
+## Compilation and Deployment of DSpace
 
 ### Interesting fields in dspace.cfg
 
@@ -169,13 +185,13 @@ Finally start/restart the server
 
 * If the server is not running
 ```
-cd $DSPACE_SOURCE_DIRECTORY/scripts
+cd $DSPACE_WORKSPACE/scripts
 sudo make start
 ```
 
 * If the server is running
 ```
-cd $DSPACE_SOURCE_DIRECTORY/scripts
+cd $DSPACE_WORKSPACE/scripts
 sudo make restart
 ```
 
@@ -186,7 +202,7 @@ Once the server starts the instance is ready to use.
 If any change is made to the local configuration and/or source code, redeploy needs to be done:
 
 ```
-cd $DSPACE_SOURCE_DIRECTORY/scripts
+cd $DSPACE_WORKSPACE/scripts
 sudo make deploy
 ```
 
@@ -296,7 +312,7 @@ sudo make stop_handle_server
 
 ### Logs
 
-The last compilation or installation logs can be accesses in the directory $DSPACE_SOURCE_DIRECTORY/logs
+The last compilation or installation logs can be accesses in the directory $DSPACE_WORSKPACE/logs
 
 ## Multiple Instances Dspace
 
@@ -333,7 +349,7 @@ The installed dspace can be accessed using _http://localhost/$DSPACE_INSTANCE_NA
 * The above code can be automatically inserted using the following target of makefile but you should rather do it manually for better control*
 
 ```
-cd $DSPACE_SOURCE_DIRECTORY/scripts
+cd $DSPACE_WORKSPACE/scripts
 sudo make add_virtual_host
 ```
 
