@@ -23,6 +23,11 @@ Clone _https://github.com/ufal/lindat-dspace.git_ repository branch ```lindat```
 git clone https://github.com/ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
 ```
 
+## Directory structure
+
+Run `utilities/project_helpers/setup.sh` in order to create {config,scripts,..} directories in the main source directory.
+
+
 ## Update Configuration
 
 ### Update DSpace Configuration
