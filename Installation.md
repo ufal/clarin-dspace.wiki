@@ -32,11 +32,11 @@ Run `utilities/project_helpers/setup.sh` in order to create {config,scripts,..} 
 
 ### Update DSpace Configuration
 
-If the variables in _$DSPACE_SOURCE_DIRECTORY/config/template/variable.makefile_ are not correct, copy the file to _$DSPACE_SOURCE_DIRECTORY/config/_ and update them.
+If the variables in _$DSPACE_SOURCE_DIRECTORY/config/variable.makefile.example_ are not correct, copy the file to _$DSPACE_SOURCE_DIRECTORY/config/variable.makefile_ and update them.
 
 ```
 cd $DSPACE_SOURCE_DIRECTORY/config/
-cp template/variable.makefile .
+cp variable.makefile.example variable.makefile
 vim variable.makefile
 ```
                                                                   
