@@ -6,9 +6,6 @@
 * [Building Shibboleth with FastCGI support](wiki/Building-Shibboleth-with-FastCGI-support)
 * [Using Supervisor to manage Shibboleth](wiki/Using-Supervisor)
 
-# Proxies
-* [Defining service proxies on Nginx](wiki/Service-proxies-on-Nginx)
-
 # Selection of new features or modifications
 
 * [Fine-Grained Field Permissions](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/FineGrainedFieldPermissions)
