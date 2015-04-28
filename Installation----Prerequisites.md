@@ -67,6 +67,10 @@ Authentication is based on Shibboleth, which requires joining federation(s). LIN
 
 There are several ways how to connect these two, see document above or google :).
 
+## Tomcat / Nginx integration
+
+Look at [Using-Nginx](Using-Nginx).
+
 ## HTTPS
 
 * Additional information: google
