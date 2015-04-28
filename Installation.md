@@ -11,6 +11,10 @@ export DSPACE_SOURCE_DIRECTORY=/opt/repository/$INSTITUTE/dspace
 export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 ```
 
+## Note
+
+Windows users should read [this](InstallationWidows).
+
 # Clone LINDAT DSpace from Git
 
 Clone _https://github.com/ufal/lindat-dspace.git_ repository branch ```lindat``` for read-only access.
