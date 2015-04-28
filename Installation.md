@@ -11,12 +11,12 @@ export DSPACE_SOURCE_DIRECTORY=/opt/repository/$INSTITUTE/dspace
 export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 ```
 
-# Clone DSpace 1.8.2 from Git Repository
+# Clone LINDAT DSpace from Git
 
-Clone the current version of DSpace from git repository, use (https://github.com/ufal/lindat-repository.git) for read-only access.
+Clone _https://github.com/ufal/lindat-dspace.git_ repository branch lindat for read-only access.
 
 ```
-git clone git@github.com:ufal/lindat-repository.git:/home/DATA/git/ufal_dl $DSPACE_SOURCE_DIRECTORY
+git clone git@github.com:ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
 ```
 
 ## Update Configuration
