@@ -65,3 +65,134 @@ You can use the init script as expected to start|stop|restart the Nginx.
 ```
 /etc/init.d/nginx start|stop|restart
 ```
+
+#Example configuration
+
+Part of _sites-enabled/default-ssl_
+
+```
+server {
+  listen 443;
+  server_name lindat.mff.cuni.cz localhost;
+
+  root  /var/www;
+  index index.html index.htm;
+
+  ssl on;
+  ssl_certificate /etc/...nginx.pem;
+  ssl_certificate_key /etc/...decrypted.pem;
+
+  ssl_protocols        TLSv1 TLSv1.1 TLSv1.2;
+  ssl_ciphers RC4:HIGH:!aNULL:!MD5;
+  ssl_prefer_server_ciphers on;
+  keepalive_timeout    70;
+  ssl_session_cache    shared:SSL:10m;
+  ssl_session_timeout  10m;
+
+  add_header 'Access-Control-Allow-Origin' "*";
+  add_header 'Access-Control-Allow-Credentials' 'true';
+
+  # redirect different legacy forms to repository/xmlui
+  rewrite ^/xmlui(.*)$ /repository/xmlui$1 redirect;
+  rewrite ^/repository.?$ /repository/xmlui/ redirect;
+  rewrite ^/solr(.*)$ /repository/solr$1 redirect;
+  rewrite ^/handle/(.*)$ /repository/xmlui/handle/$1 redirect;
+
+  set $oai_index /repository/oai/request?verb=Identify;
+  rewrite ^/oai$ $oai_index redirect;
+  location /oai {
+    return 301 https://$http_host/repository$request_uri;
+  }
+  rewrite ^/repository/oai$ $oai_index redirect;
+
+  if ($http_accept ~ "(.*xml.cmdi.*)"){
+    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=cmdi&handle=$2? redirect;
+  }
+
+  if ($query_string ~* "format=cmdi"){
+    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=cmdi&handle=$2? redirect;
+  }
+
+  if ($query_string ~* "format=cite_(cmdi|bibtex|html)"){
+    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=%1&handle=$2? redirect;
+  }
+
+  location = / {
+    return 301 /en;
+  }
+
+  location / {
+    index index.php index.html index.htm;
+
+    try_files $uri $uri/ /index.php?$args;
+
+    location ~ \.php$ {
+      include process_php;
+    }
+  }
+
+  location /repository {
+
+    client_body_buffer_size 32K;
+
+    client_max_body_size 4G;
+
+    sendfile on;
+    send_timeout 300s;
+
+    ajp_keep_conn on;
+    ajp_pass tomcats;
+
+    location /repository/solr {
+      satisfy any;
+
+      auth_basic           "Restricted App";
+      auth_basic_user_file /etc/apache2/passwd/passwords;
+
+      allow 127.0.0.1;
+      deny all;
+
+      ajp_keep_conn on;
+      ajp_pass tomcats;
+    }
+
+    location /repository/JSON/solr/ {
+      rewrite /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
+
+      proxy_pass http://localhost:8080;
+    }
+
+  }
+
+  # add path your repository path that will be protected by shibboleth
+  location /repository/xmlui/shibboleth-login { include repository_auth; }
+  location /xmlui/shibboleth-login            { include repository_auth; }
+
+  # remove the robots and favicon from the logs
+  location ~ /robots.txt$  { access_log off; log_not_found off; }
+  location ~ ^/favicon.ico$ { access_log off; log_not_found off; }
+
+  # this prevents hidden files (beginning with a period) from being served
+  location ~ /\.           { access_log off; log_not_found off; deny all; }
+
+  # FastCGI authorizer for Auth Request module
+  location = /shibauthorizer {
+    internal;
+    include fastcgi_params;
+    fastcgi_pass unix:/opt/shibboleth-sp-fastcgi/shibauthorizer.sock;
+  }
+
+  # FastCGI responder
+  location /Shibboleth.sso {
+    include fastcgi_params;
+    fastcgi_pass unix:/opt/shibboleth-sp-fastcgi/shibresponder.sock;
+  }
+
+  # Resources for the Shibboleth error pages
+  location /shibboleth-sp {
+    alias /opt/shibboleth-sp-fastcgi/share/shibboleth/;
+  }
+
+  include /opt/nginx/conf/proxies-enabled/*;
+}
+```
