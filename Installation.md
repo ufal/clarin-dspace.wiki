@@ -13,10 +13,10 @@ export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 
 # Clone LINDAT DSpace from Git
 
-Clone _https://github.com/ufal/lindat-dspace.git_ repository branch lindat for read-only access.
+Clone _https://github.com/ufal/lindat-dspace.git_ repository branch ```lindat``` for read-only access.
 
 ```
-git clone git@github.com:ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
+git clone https://github.com/ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
 ```
 
 ## Update Configuration
