@@ -23,33 +23,33 @@ git clone git@github.com:ufal/lindat-repository.git:/home/DATA/git/ufal_dl $DSPA
 
 ### Update DSpace Configuration
 
-If the variables in @$DSPACE_SOURCE_DIRECTORY/config/template/variable.makefile@ are not correct, copy the file to @$DSPACE_SOURCE_DIRECTORY/config/@ and update them.
+If the variables in _$DSPACE_SOURCE_DIRECTORY/config/template/variable.makefile_ are not correct, copy the file to _$DSPACE_SOURCE_DIRECTORY/config/_ and update them.
 
 ```
 cd $DSPACE_SOURCE_DIRECTORY/config/
 cp template/variable.makefile .
 vim variable.makefile
 ```
-
-Create a copy of distribution config file and name it @local.conf@
+                                                                  
+Create a copy of distribution config file and name it _local.conf_
 
 ```
 cd $DSPACE_SOURCE_DIRECTORY/config
 cp local.conf.dist local.conf
 ```
 
-Update the @local.conf@ file and provide the required values (**list should be updated!**):
+Update the _local.conf_ file and provide the required values (**list should be updated!**):
 
 |Property Name|Property Value|*Comments|
 |-------------|--------------|---------|
-|lr.dspace.hostname|The url of your dspace instance. e.g. @ufal-point-dev.ms.mff.cuni.cz@ | DSpace host name - should match base URL.  Do not include protocol i.e. http or https and do not include port, this is only the name of server. Also do not use localhost because using this property some external links will be generated|
-|lr.dspace.baseUrl|The base URL of the dspace instance. e.g. @http://ufal-point-dev.ms.mff.cuni.cz:8080/$DSPACE_INSTANCE_NAME@ | DSpace base URL.  the full url of the instance|
+|lr.dspace.hostname|The url of your dspace instance. e.g. _ufal-point-dev.ms.mff.cuni.cz_ | DSpace host name - should match base URL.  Do not include protocol i.e. http or https and do not include port, this is only the name of server. Also do not use localhost because using this property some external links will be generated|
+|lr.dspace.baseUrl|The base URL of the dspace instance. e.g. _http://ufal-point-dev.ms.mff.cuni.cz:8080/$DSPACE_INSTANCE_NAME_ | DSpace base URL.  the full url of the instance|
 |lr.database|Name of the database|The name of the database that you will use for your dspace instance. If the database is not created yet, this name will be used to create the new database. *Be careful with the trailing spaces in the name!* |
 |lr.db.username|User name to connect to database|This user should have read/write permissions on your database|
 |lr.db.password|Password of the given user|Don't write the password in any other file and don't commit this local.conf file to remote repository|
 |lr.utilities.database|Name of the utilities database||
 |lr.dspace.dir|The installation directory of your instance||
-|lr.solr.log.server|Solr server address that your instance is using e.g. @http://ufal-point-dev.ms.mff.cuni.cz:8080/$DSPACE_INSTANCE_NAME/solr@||
+|lr.solr.log.server|Solr server address that your instance is using e.g. _http://ufal-point-dev.ms.mff.cuni.cz:8080/$DSPACE_INSTANCE_NAME/solr_||
 |lr.help.mail|||
 |lr.mail.from.address|||
 |lr.ga.analytics.key.file |Path to the Google Analytics API key file|Make sure to copy the real API key file to this location upon first installation|
@@ -81,7 +81,7 @@ Also check all remaining variables, see notes below::
 
 ### Update Tomcat Configuration
 
-Add the following configuration in the @/etc/tomcat6/server.xml@ file inside the element Host.
+Add the following configuration in the _/etc/tomcat6/server.xml_ file inside the element Host.
 
 ```
 <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="true" xmlValidation="false" xmlNamespaceAware="false">
@@ -102,7 +102,7 @@ If the directories do not match the installation directory, you have to create l
 
 ### Update Apache Configuration
 
-Add the following in the @/etc/apache2/sites-enabled/https-tomcat6@ (or ssl-dspace.conf) file inside the <VirtualHost> element *in case your path is not caught by the LocationMatch*.
+Add the following in the _/etc/apache2/sites-enabled/https-tomcat6_ (or ssl-dspace.conf) file inside the <VirtualHost> element *in case your path is not caught by the LocationMatch*.
 
 ```
 <Location /$DSPACE_INSTANCE_NAME/xmlui/shibboleth-login>
@@ -126,9 +126,9 @@ sudo make create_databases
 
 ## Branding
 
-Branding (headers and footers of DSpace web interface) is done by cloning LINDAT Common Theme git repository at @https://redmine.ms.mff.cuni.cz/lindat/lindat-common.git@ to directory defined by configuration variable @lindat.common.theme@ in @$DSPACE_SOURCE_DIRECTORY/config/local.conf@. This directory is then symlinked to directory defined by @${ufal.dspace.dir}/webapps/xmlui/themes/UFAL/lib/lindat@.
+Branding (headers and footers of DSpace web interface) is done by cloning LINDAT Common Theme git repository at _https://redmine.ms.mff.cuni.cz/lindat/lindat-common.git_ to directory defined by configuration variable _lindat.common.theme_ in _$DSPACE_SOURCE_DIRECTORY/config/local.conf_. This directory is then symlinked to directory defined by _${ufal.dspace.dir}/webapps/xmlui/themes/UFAL/lib/lindat_.
 
-This is done automatically as a part of @postinstall@ target in @$DSPACE_SOURCE_DIRECTORY/scripts/makefile@ which is run as a part of the deployment process.
+This is done automatically as a part of _postinstall_ target in _$DSPACE_SOURCE_DIRECTORY/scripts/makefile_ which is run as a part of the deployment process.
 
 This mechanism ensures, that the instance is always using the latest branding and the branding can be updated independently in the installation directory after the deploy.
 
@@ -353,7 +353,7 @@ Add the following in /etc/tomcat6/server.xml to create a new virtual host.
 ```
 
 
-The installed dspace can be accessed using @http://localhost/$DSPACE_INSTANCE_NAME/xmlui@
+The installed dspace can be accessed using _http://localhost/$DSPACE_INSTANCE_NAME/xmlui_
 
 * The above code can be automatically inserted using the following target of makefile but you should rather do it manually for better control*
 
