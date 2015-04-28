@@ -7,7 +7,7 @@
 * [Using Supervisor to manage Shibboleth](wiki/Using-Supervisor)
 
 # Proxies
-* [Defining service proxies on Nginx](https://github.com/ufal/lindat-repository/wiki/Service-proxies-on-Nginx)
+* [Defining service proxies on Nginx](wiki/Service-proxies-on-Nginx)
 
 # Selection of new features or modifications
 
@@ -30,7 +30,3 @@ Other [know-how](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications
 * [Hudson](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/TestingHudson)
 * [Selenium](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/Selenium)
 * [Monitoring](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/MonitoringNagios)
-
-# Original wiki
-
-* http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki
