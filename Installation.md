@@ -72,6 +72,8 @@ If the directories do not match the installation directory, you have to create l
 
 *Note:* We could also create a tomcat virtual host (see section *Multiple Instances Dspace*), but our current configuration of DSpace Shibboleth login has problems with such a setup, so for now please use the above configuration instead.
 
+*Note 2:* Ensure Tomcat runs with ` -Dfile.encoding=UTF8`.
+
 
 ### Update Apache Configuration
 
