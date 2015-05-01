@@ -120,7 +120,7 @@ As a rule of thumb don't use trailing slash
 ### Set up prerequisities e.g. local libraries
 
 ```
-sudo make setup
+sudo make install_libs
 ```
 
 ### Compile and deploy new DSpace instance
