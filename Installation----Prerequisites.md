@@ -13,10 +13,12 @@ We are using Ubuntu LTS version.
 * ant (>= 1.8.0 required)
 * postgresql (>=9.4 required)
 * jdk (>=1.7 required)
-* tomcat (>=7 required)
+* tomcat (>=7.0.30 required)
 * maven (>=3.0)
 * make
 * apache/nginx
+
+mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware)
 
 
 # DSpace dependencies
