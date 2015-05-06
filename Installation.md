@@ -53,7 +53,7 @@ vim variable.makefile
 Optionally create start/stop scripts to start/stop your server "stack" (apache, tomcat, postgres...)
 review `$DSPACE_WORKSPACE/scripts/start_stack_example.sh` and `$DSPACE_WORKSPACE/scripts/stop_stack_example.sh`. If you don't like what is in there create `$DSPACE_WORKSPACE/scripts/start_stack.sh` and `$DSPACE_WORKSPACE/scripts/stop_stack.sh` of your own. You might want to check another examples in `$DSPCAE_WORKSPACE/scripts/{start,stop}_stack_example.old`
 
-Create a copy of distribution config file inside `$DSPACE_WORKSAPCE/sources/` and name it @local.properties@
+Create a copy of distribution config file inside `$DSPACE_WORKSAPCE/sources/` and name it _local.properties_
 
 ```
 cp $DSPACE_WORKSPACE/config/local.conf.dist $DSPACE_WORKSAPCE/sources/local.properties
@@ -226,6 +226,10 @@ make update_config
 ```
 
 *Note:* If you are using previous versions of ant then deploying/updating the application will not update the config files correctly. It will create config files with .new extension. Please update your ant version to 1.8 above.
+
+### Handle server
+
+If you will be running your own handle server follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer) or check one of the [older issues](https://svn.ms.mff.cuni.cz/redmine/issues/1016)
 
 ### Restore a database
 
