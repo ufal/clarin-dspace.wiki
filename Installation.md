@@ -269,38 +269,11 @@ To add the cronjob automatically (Do not use sudo to run this command so that th
 
 ### Start/Stop/Restart the servers
 
-Start/Restart/Stop all servers
+Start/Restart/Stop all servers (defined in scripts/{start,stop}_stack.sh)
 ```
 sudo make start
 sudo make restart
 sudo make stop
-```
-
-Start/Restart/Stop individual server 
-
-* Apache
-```
-sudo make start_apache
-sudo make restart_apache
-sudo make stop_apache
-```
-* Tomcat
-```
-sudo make start_tomcat
-sudo make restart_tomcat
-sudo make stop_tomcat
-```
-* Shibboleth
-```
-sudo make start_shibboleth
-sudo make restart_shibboleth
-sudo make stop_shibboleth
-```
-* Handle Server
-```
-sudo make start_handle_server
-sudo make restart_handle_server
-sudo make stop_handle_server
 ```
 
 ### Logs
