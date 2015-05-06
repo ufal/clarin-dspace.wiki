@@ -159,11 +159,6 @@ Initialize the statistics, we are still in the scripts directory.
 sudo make init_statistics
 ```
 
-Initialize the indices
-```
-sudo make init_indicies
-```
-
 Update discovery 
 ```
 sudo make update_discovery
@@ -179,7 +174,7 @@ Add a cronjob to update statistics regularly (Do not use sudo to run this comman
 make add_cronjobs
 ```
 
-Also see section *Initialize Indices and Stats*.
+Also see section *Initialize Stats*.
 
 Finally start/restart the server
 
@@ -256,17 +251,15 @@ assetstore.dir = /mnt/DATA/121/home/dspace/installations/dspace/stable/assetstor
 
 *Note:* If you also want to make submissions from your own 1.8.2 instance then instead of changing path just copy 1.6.2 assetstore data into your instance assetstore directory.
 
-### Initialize indices and stats
+### Initialize stats
 
 ```
-sudo make init_indicies
 sudo make init_statistics
 ```
 
-Once the indices and stats are initialized. Add a cron job for following targets to update the indices and solr statistics regularly.
+Once the stats are initialized. Add a cron job for following targets to update the solr statistics regularly.
 
 ```
-sudo make update_indicies
 sudo make update_statistics
 ```
 
