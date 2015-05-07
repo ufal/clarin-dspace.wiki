@@ -41,3 +41,13 @@ Go to `/etc/shibboleth/shibd.logger` and turn requested DEBUG on e.g.,
  23 log4j.category.Shibboleth.RequestMapper=DEBUG
 
 ```
+
+# SSL certificates
+
+Ensure that the ssl certificates are stricly valid as they are accessed from a java application that does not ignore even small glitches (`Shibboleth.sso/DiscoFeed`, `lr.statistics.api.url` in case it uses https).
+
+ You can verify with this command
+```
+openssl s_client -showcerts -connect www.something.org:443
+```
+
