@@ -1,3 +1,14 @@
+# Handle server
+
+### Verify handle server is running
+
+The $DSPACE_INSTALLATION_DIRECTORY/handle-server should contain multiple files including `config.dct`. Verify that the java process is running
+
+```
+~# ps aux | grep handle
+root      6036  0.1  2.8 1648728 59296 ?       Sl   08:42   0:01 /usr/bin/java -Xmx256m -Ddspace.log.init.disable=true -Dlog4j.configuration=log4j-handle-plugin.properties -classpath ... net.handle.server.Main /installation/handle-server
+```
+
 # Shibboleth
 
 ### Turn shibboleth debug logging on
