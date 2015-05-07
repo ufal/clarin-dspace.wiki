@@ -7,4 +7,6 @@ In case the item is already published, upload files in Edit Item page using the 
 
 Note: You have to be an administrator to be able to do this because of security and the actual workflow.
 
-# DiscoJuice shows a strange error
+# DiscoJuice shows a strange error disco-juice.html?cid=0
+
+DiscoJuice wants to store information about your SP but because it is not in a _trusted_ federation like eduGAIN it will fail. You can disable this in `aai_config.js` setting instance.responseUrl to ''.
