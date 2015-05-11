@@ -51,3 +51,6 @@ Ensure that the ssl certificates are stricly valid as they are accessed from a j
 openssl s_client -showcerts -connect www.something.org:443
 ```
 
+# Monitoring urls
+
+Exclude traffic from specific monitoring urls from piwik (see http://piwik.org/faq/how-to/faq_80/) and from dspace by adding the ip address (range) to [ingore file](../../blob/lindat/dspace/config/spiders/ufal.ignore.txt).
