@@ -4,7 +4,7 @@
 
 ## Log all queries
 
-Add to utilities/src/main/resources/hibernate.cfg.xml
+Add to `utilities/src/main/resources/hibernate.cfg.xml`
 ```
 <property name="hibernate.show_sql">true</property>
 ```
@@ -22,7 +22,7 @@ log4j.appender.HIBERNATE.layout.ConversionPattern=%d %-5p %c @ %m%n
 
 ## Statistics
 
-Uncomment
+Uncomment in `utilities/src/main/resources/hibernate.cfg.xml`
 ```
 <property name="hibernate.generate_statistics">true</property>
 ```
