@@ -27,6 +27,7 @@ Other [know-how](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications
 * [Hudson](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/TestingHudson)
 * [Selenium](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/Selenium)
 * [Monitoring](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/MonitoringNagios)
+* [Debugging](Debugging)
 
 # Checklist
 
