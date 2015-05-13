@@ -54,3 +54,8 @@ openssl s_client -showcerts -connect www.something.org:443
 # Monitoring urls
 
 Exclude traffic from specific monitoring urls from piwik (see http://piwik.org/faq/how-to/faq_80/) and from dspace by adding the ip address (range) to [ingore file](../../blob/lindat/dspace/config/spiders/ufal.ignore.txt).
+
+
+# Number of Connections
+
+db.maxconnections (local.properties) + hibernate.c3p0.max_size (hibernate.cfg.xml)  < max_connections  (postgres/postgresql.conf)
