@@ -25,5 +25,6 @@ sudo -u tomcat6 [dspace]/bin/dspace solr-reindex-statistics
 sudo -u tomcat6 [dspace]/bin/dspace stats-util -b -r
 ```
 9 . remove old bi* tables
-
 See https://wiki.duraspace.org/display/DSDOC5x/Upgrading+DSpace.
+10 . copy logs to new installation/log directory
+
