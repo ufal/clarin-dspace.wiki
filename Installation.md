@@ -12,7 +12,11 @@ export DSPACE_WORKSPACE=/opt/repository/$INSTITUTE/workspace
 export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 ```
 
-## Note
+## Note for upgrading from lindat-repository (previous version based on DSpace 1.8.2)
+
+[Upgrading from lindat-repository](UpgradeFromLindatRepository) based on 1.8.2 version.
+
+## Note for Windows users
 
 Windows users should read [this](InstallationWidows).
 
