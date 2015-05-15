@@ -29,3 +29,4 @@ See https://wiki.duraspace.org/display/DSDOC5x/Upgrading+DSpace.
 
 10 . copy logs to new installation/log directory
 
+11 . update cronjobs
