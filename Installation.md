@@ -18,7 +18,7 @@ export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 
 ## Note for Windows users
 
-Windows users should read [this](InstallationWidows).
+Windows users should read [this](Working on Windows).
 
 # Clone LINDAT DSpace from Git
 
