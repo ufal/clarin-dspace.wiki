@@ -17,6 +17,7 @@ All upgrades *after* version 1.8.117.102.97.108 will be run during the next migr
 7 . upgrade 
 ```
 sudo -u tomcat6 [dspace]/bin/dspace database migrate
+psql -p 5433 [name of utilities table] < [source]/utilities/utilities.upgrade.from.1.8.2.sql
 ```
 8 . Upgrade statistics
 ```
