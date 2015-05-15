@@ -31,7 +31,7 @@ Other [know-how](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications
 
 # Checklist
 
-* [General](ChecklistMonitorinig)
+* [General](Repository Checklist)
 * [CLARIN](Clarin)
 
 # FAQ
