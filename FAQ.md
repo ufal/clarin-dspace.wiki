@@ -10,3 +10,18 @@ Note: You have to be an administrator to be able to do this because of security 
 # DiscoJuice shows a strange error disco-juice.html?cid=0
 
 DiscoJuice wants to store information about your SP but because it is not in a _trusted_ federation like eduGAIN it will fail. You can disable this in `aai_config.js` setting instance.responseUrl to ''.
+
+# What is our directory structure?
+
+We have almost everything inside `/opt/lindat-dspace`
+```
+aai -> link to aai subproject (https://redmine.ms.mff.cuni.cz/projects/lindat-aai/repository)
+common-theme -> link to theme subproject (https://redmine.ms.mff.cuni.cz/projects/lindat-common/repository)
+configs -> directory with local.properties (inside local git repository)
+handle-server -> directory with handle server configs e.g., config.dct
+installation -> directory with lindat repository installation
+source -> cloned this project, local properties is a symlink to configs/local.properties
+```
+
+
+
