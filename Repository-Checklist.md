@@ -59,3 +59,21 @@ Exclude traffic from specific monitoring urls from piwik (see http://piwik.org/f
 # Number of Connections
 
 db.maxconnections (local.properties) + hibernate.c3p0.max_size (hibernate.cfg.xml)  < max_connections  (postgres/postgresql.conf)
+
+# Additional rewrites
+
+For citation box
+```
+  if ($query_string ~* "format=cite_(cmdi|bibtex|html)"){
+    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=%1&handle=$2? redirect;
+  }
+```
+
+For metadata suggester
+```
+    location /repository/JSON/solr/ {
+      rewrite /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
+
+      proxy_pass http://localhost:8088;
+    }
+```
