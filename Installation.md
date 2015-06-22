@@ -231,6 +231,21 @@ make update_config
 
 *Note:* If you are using previous versions of ant then deploying/updating the application will not update the config files correctly. It will create config files with .new extension. Please update your ant version to 1.8 above.
 
+### sitemaps and SEO
+
+You want to regenerate sitemaps periodically (the `make add_cronjobs` target handles this), you want to have a sitemaps in you `robots.txt`
+
+```
+Sitemap: [dspace.url]/sitemap
+Sitemap: [dspace.url]/htmlmap
+```
+
+You want a hidden link to the sitemap in your theme.
+
+You want to have `robots.txt` available at the root of your domain, ie. your.dspace.edu/robots.txt
+
+There are more details in [dspace wiki](https://wiki.duraspace.org/display/DSDOC5x/Search+Engine+Optimization#SearchEngineOptimization-Enablethesitemapsfeature)
+
 ### Handle server
 
 If you will be running your own handle server follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer) or check one of the [older issues](https://svn.ms.mff.cuni.cz/redmine/issues/1016)
