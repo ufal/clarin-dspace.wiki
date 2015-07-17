@@ -9,7 +9,7 @@
 # Selection of new features or modifications
 
 * [Fine-Grained Field Permissions](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/FineGrainedFieldPermissions)
-* [Handle subsystem](https://github.com/ufal/lindat-repository/wiki/PIDs---Persistent-Identifiers#new-handle-subsystem-implementation-in-dspace)
+* [Handle subsystem](wiki/PIDs-Persistent-Identifiers#new-handle-subsystem-implementation-in-dspace)
 * [Controlpanel](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/Controlpanel)
 * [License Administration](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/License_administration)
 * [Shibboleth](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/Shibboleth)
