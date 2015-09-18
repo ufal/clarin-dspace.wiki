@@ -9,7 +9,7 @@ We have two crucial modules:
 
 The good documentation is on [Shibboleth module](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation)
 
-See [this gist](https://gist.github.com/m1ch4ls/1e7fac15928a4e06370b) for compilation script.
+See [this gist](https://gist.github.com/vidiecan/a342cd1ae74e4944e970) for compilation script.
 
 ```shell
 #!/bin/bash
