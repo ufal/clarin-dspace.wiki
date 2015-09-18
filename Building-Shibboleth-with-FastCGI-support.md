@@ -16,72 +16,64 @@ These are roughly the commands that get you quickly from ShibbolethSP sources to
 * NOTE: Links may be broken (Fix them by editing the wiki)
 * DO NOT copy the commands blindly
 
+See [this gist](https://gist.github.com/vidiecan/d32d079b72d91adb9c11) for compilation script.
+
 ```shell
-# Download all dependencies
-wget http://shibboleth.net/downloads/log4shib/latest/log4shib-1.0.8.tar.gz
-wget http://mirror.hosting90.cz/apache/xerces/c/3/sources/xerces-c-3.1.1.tar.gz
-wget http://mirror.hosting90.cz/apache/santuario/c-library/xml-security-c-1.7.2.tar.gz
-wget http://shibboleth.net/downloads/c++-opensaml/latest/xmltooling-1.5.3.tar.gz
-wget http://shibboleth.net/downloads/c++-opensaml/latest/opensaml-2.5.3.tar.gz
+#!/bin/bash
+# https://github.com/ufal/lindat-dspace/wiki/Building-Shibboleth-with-FastCGI-support
+# ensure the versions are still latest
 
-# Extract all archives
-tar -xzvf log4shib-1.0.8.tar.gz
-tar -xzvf opensaml-2.5.3.tar.gz
-tar -xzvf xerces-c-3.1.1.tar.gz
-tar -xzvf xml-security-c-1.7.2.tar.gz
-tar -xzvf xmltooling-1.5.3.tar.gz
+sudo apt-get install libfcgi-dev libboost-all-dev
 
-cd log4shib-1.0.8
-./configure --disable-static --disable-doxygen --prefix=/opt/shibboleth-sp-fastcgi
-make
-sudo make install
-cd ..
+INSTALLDIR=/opt/shibboleth-sp-fastcgi
 
-cd xerces-c-3.1.1
-./configure --prefix=/opt/shibboleth-sp-fastcgi --disable-netaccessor-libcurl
-make
-sudo make install
-cd ..
+function get {
+  local dirname=$1
+  local version=$2
+  local url=$3
+  local archive="$dirname-$version.tar.gz"
 
-cd xmltooling-1.5.3
-./configure --without-xalan --disable-static \
-  --with-log4shib=/opt/shibboleth-sp-fastcgi/ \
-  --prefix=/opt/shibboleth-sp-fastcgi
-make
-sudo make install
-cd ..
+  if [ ! -d "$dirname" ]; then
+    wget -O "$archive" "$url$archive"
+    tar -xzvf "$archive"
+    mv `tar -ztf "$archive" | head -n 1` "$dirname.$version"
+        ln -s $dirname.$version $dirname
+    rm "$archive"
+  fi
+}
+                                                                    
+get log4shib 1.0.9 http://shibboleth.net/downloads/log4shib/latest/ 
+get xerces-c 3.1.2 http://mirror.hosting90.cz/apache/xerces/c/3/sources/
+get xml-security-c 1.7.3 http://mirror.hosting90.cz/apache/santuario/c-library/
+get xmltooling 1.5.6 http://shibboleth.net/downloads/c++-opensaml/latest/
+get opensaml 2.5.5 http://shibboleth.net/downloads/c++-opensaml/latest/
+get shibboleth-sp 2.5.5 http://shibboleth.net/downloads/service-provider/latest/
 
-cd xml-security-c-1.7.2
-./configure --without-xalan --disable-static \
-  --prefix=/opt/shibboleth-sp-fastcgi \
-  --with-xerces=/opt/shibboleth-sp-fastcgi/
-make
-sudo make install
-cd ..
 
-cd xmltooling-1.5.3
-./configure --with-log4shib=/opt/shibboleth-sp-fastcgi \
-  --prefix=/opt/shibboleth-sp-fastcgi -C
-make
-sudo make install
-cd ..
+function compile {
+	local dirname=$1
+	local config=$2
+	
+	cd $dirname
+	./configure $config
+	make
+	sudo make install
+	cd ..
+}
 
-cd opensaml-2.5.3
-./configure --with-log4shib=/opt/shibboleth-sp-fastcgi \
-  --prefix=/opt/shibboleth-sp-fastcgi -C
-make
-sudo make install
-cd ..
-
-# Now download and compile Shibboleth
-wget http://shibboleth.net/downloads/service-provider/latest/shibboleth-sp-2.5.3.tar.gz
-tar -xzvf shibboleth-sp-2.5.3.tar.gz
-cd shibboleth-sp-2.5.3
-# Note the --with-fastcgi flag here
-./configure --with-log4shib=/opt/shibboleth-sp-fastcgi \
-  --prefix=/opt/shibboleth-sp-fastcgi --with-fastcgi
-make
-sudo make install
+compile log4shib "--disable-static --disable-doxygen --prefix=$INSTALLDIR"
+compile xerces-c "--disable-netaccessor-libcurl --prefix=$INSTALLDIR"
+compile xmltooling "--without-xalan --disable-static \
+  --with-log4shib=$INSTALLDIR \
+  --prefix=$INSTALLDIR"
+compile xml-security "--without-xalan --disable-static \
+  --with-xerces=$INSTALLDIR \
+  --prefix=$INSTALLDIR"
+compile xmltooling "--with-log4shib=$INSTALLDIR --prefix=$INSTALLDIR -C"
+compile opensaml "--with-log4shib=$INSTALLDIR --prefix=$INSTALLDIR -C"
+compile shibboleth-sp "--with-log4shib=$INSTALLDIR \
+  --prefix=$INSTALLDIR \
+  --with-fastcgi"
 ```
 
 Congratulation you have compiled and installed your own Shibboleth SP.
