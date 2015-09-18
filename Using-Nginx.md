@@ -14,7 +14,8 @@ See [this gist](https://gist.github.com/m1ch4ls/1e7fac15928a4e06370b) for compil
 ```shell
 #!/bin/bash
 
-NGINX_VERSION=1.6.2
+NGINX_VERSION=1.8.0
+OPENSSL=openssl-1.0.2d
 
 DIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
 pushd $DIR
@@ -26,6 +27,7 @@ function download_archive {
 
   if [ ! -d "$dirname" ]; then
     wget -O "$dirname.tar.gz" "$url"
+    #sha1sum "$archive"
     tar -xzvf "$archive"
     mv `tar -ztf "$archive" | head -n 1` "$dirname"
     rm "$archive"
@@ -38,12 +40,14 @@ download_archive nginx_src http://nginx.org/download/nginx-$NGINX_VERSION.tar.gz
 download_archive nginx-headers-more-module https://github.com/openresty/headers-more-nginx-module/archive/v0.25.tar.gz
 download_archive nginx-ajp-module https://github.com/yaoweibin/nginx_ajp_module/archive/12c852ce7b90ace587b34da7a2958d59e65f64b2.tar.gz
 download_archive nginx-shib-module  https://github.com/nginx-shib/nginx-http-shibboleth/archive/v20150121.tar.gz
+download_archive $OPENSSL http://www.openssl.org/source/$OPENSSL.tar.gz
 
 cd nginx_src
 ./configure --prefix=/opt/nginx \
    --add-module="$DIR/nginx-headers-more-module" \
    --add-module="$DIR/nginx-ajp-module" \
    --add-module="$DIR/nginx-shib-module" \
+   --with-openssl="$DIR/$OPENSSL" \
    --with-http_ssl_module
 make
 
