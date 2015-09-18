@@ -23,7 +23,7 @@ See [this gist](https://gist.github.com/vidiecan/d32d079b72d91adb9c11) for compi
 # https://github.com/ufal/lindat-dspace/wiki/Building-Shibboleth-with-FastCGI-support
 # ensure the versions are still latest
 
-sudo apt-get install libfcgi-dev libboost-all-dev
+sudo apt-get install libfcgi-dev libboost-all-dev openssl libssl-devc
 
 INSTALLDIR=/opt/shibboleth-sp-fastcgi
 
@@ -63,10 +63,7 @@ function compile {
 
 compile log4shib "--disable-static --disable-doxygen --prefix=$INSTALLDIR"
 compile xerces-c "--disable-netaccessor-libcurl --prefix=$INSTALLDIR"
-compile xmltooling "--without-xalan --disable-static \
-  --with-log4shib=$INSTALLDIR \
-  --prefix=$INSTALLDIR"
-compile xml-security "--without-xalan --disable-static \
+compile xml-security-c "--without-xalan --disable-static \
   --with-xerces=$INSTALLDIR \
   --prefix=$INSTALLDIR"
 compile xmltooling "--with-log4shib=$INSTALLDIR --prefix=$INSTALLDIR -C"
