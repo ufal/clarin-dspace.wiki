@@ -5,8 +5,8 @@
 
 1) Log in and go to your existing Submissions. You can only create a new version from your previous submission, not from somebody else's.
 
-[[images/login-screenshot.png]]
-[[images/to-submissions-screenshot.png]]
+![Login](images/login-screenshot.png)
+![Go to Submissions](images/to-submissions-screenshot.png)
 
 2) Scroll down to Archived Submissions, tick the select box of the record you want to create a new version of, and select "Add new version".
 
