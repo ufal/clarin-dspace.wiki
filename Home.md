@@ -34,6 +34,10 @@ Other [know-how](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications
 * [General](Repository Checklist)
 * [CLARIN](Clarin)
 
+# Notes
+
+* [Authorization Policies](Authorizations)
+
 # FAQ
 
 * [FAQ](FAQ)
