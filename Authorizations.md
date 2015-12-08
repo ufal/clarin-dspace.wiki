@@ -14,11 +14,12 @@ This is a brief review of what is written in [functional overview](https://wiki.
 
 1.  Submission without files, allow the submitter to add files later:
 
-* Empty submission doesn't contain bundles. You need to allow ADD on ITEM. This will be inherited by the bundle that was automatically created, the bitstream appears in this new bundle
+   * Empty submission doesn't contain bundles. You need to allow ADD on ITEM. This will be inherited by the bundle that was automatically created, the bitstream appears in this new bundle
+   * Step-by-step: authenticate to admin account, go to item view of the submission, click _Edit this item_, click _Authorizations_ and _Add a new Item policy_
 
 2. Submission with files, allow the submitter to add more:
 
-* There is bundle called ORIGINAL, you need to allow ADD on this bundle. 
+   * There is bundle called ORIGINAL, you need to allow ADD on this bundle. 
 
 ### Removing files
 
