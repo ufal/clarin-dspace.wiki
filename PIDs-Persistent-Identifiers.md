@@ -113,12 +113,12 @@ as well as change handle prefix.
 
 Screenhost of listing of existing handles:
 
-![Listing](http://svn.ms.mff.cuni.cz/redmine/attachments/download/125)
+![Listing](docs/images/Handles.png)
 
 Screenshot of form for changing handle prefix:
 
-![Change handle prefix](http://svn.ms.mff.cuni.cz/redmine/attachments/download/127)
+![Change handle prefix](docs/images/Change_Handle_Prefix.png)
 
 Screenshot of form for editing external handle:
 
-![Edit handle](http://svn.ms.mff.cuni.cz/redmine/attachments/download/128)
+![Edit handle](docs/images/Edit_Handle.png)

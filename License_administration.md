@@ -1,0 +1,55 @@
+{{toc}}
+
+License administration
+======================
+
+With the new license GUI performing different operations on UFAL utilities database becomes very easy. Following are some instructions how to deal with licenses.
+
+View License(s) Information
+---------------------------
+
+The Licenses GUI can be accessed from the Administrative navigation panel, see picture below:
+![](docs/images/administration_panel.png)
+
+On the first screen you will see the list of all available licenses from where you can select licenses to add or delete.
+![](docs/images/license_management.png)
+
+Adding New License
+------------------
+
+A new license can be added directly from the License Management screen by clicking the “Define License” tab.
+![](docs/images/define_license.png)
+
+It is also possible to add a new license from Item Submission and Edit Item screens.
+
+Modifying License(s) Information
+--------------------------------
+
+To modify an existing license goto the License Management screen select the license(s) and click edit.
+![](docs/images/edit_license.png)
+
+After updating the information click update or cancel to discard all changes.
+
+Deleting License(s)
+-------------------
+
+To delete a license select the license(s) and click delete.
+![](docs/images/delete_license.png)
+
+Before confirming the delete operation make sure that no bitstream is using this license otherwise it will remove the license from the bitstream as well. This will not effect the meta-data of item.
+
+Attaching License to Items
+--------------------------
+
+To attach a license to an item (or all bitstreams of an item in our case) goto Edit Item screen and click on License tab. If no license is currently attached to the item a message will be displayed “No license is attached with this item.”
+![](docs/images/attach_license.png)
+
+Select the desired license from the list and click update. This will attach the license with all the bitstreams of the item and it will also update the meta-data of the Item.
+
+Detaching License from Items
+----------------------------
+
+If a license is already attached to the item a “Remove License” button will be visible in “Edit Item -\> License” tab. Click this button to remove the license from this item, it will remove the license from all bitstreams and it will also update the meta-data for item.
+![](docs/images/detach_license.png)
+
+**If an Item’s meta-data is not consistent with the License attached to its bitstreams. Simply, detach the license from that item and update the license as describe above. This will make the data consistent every where.**

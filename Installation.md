@@ -248,7 +248,7 @@ There are more details in [dspace wiki](https://wiki.duraspace.org/display/DSDOC
 
 ### Handle server
 
-If you will be running your own handle server follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer) or check one of the [older issues](https://svn.ms.mff.cuni.cz/redmine/issues/1016)
+If you will be running your own handle server follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer)
 
 ### Restore a database
 
