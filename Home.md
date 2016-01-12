@@ -41,3 +41,7 @@ Other [know-how](http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications
 # FAQ
 
 * [FAQ](FAQ)
+
+<hr>
+# User Documentation
+* [Versioning Guide](New-Version-Guide)
