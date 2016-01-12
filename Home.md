@@ -25,7 +25,7 @@
 * [Unit Testing](UnitTesting)
 * **?** [Hudson](TestingHudson)
 * **?** [Selenium](Selenium)
-* **TODO**[Monitoring](LindatMonitoring)
+* **TODO** [Monitoring](LindatMonitoring)
 * [Debugging](Debugging)
 
 # Checklist
@@ -44,3 +44,4 @@
 <hr>
 # User Documentation
 * [Versioning Guide](New-Version-Guide)
+* **TODO** [Changing submitter](ChangeSubmitter)
