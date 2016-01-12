@@ -1,6 +1,6 @@
 #New Version Guide
 
-**Q:** I have created a new version of my dataset/tool. Do I need to create a new submission in the repository from the ground up for it?
+**Q:** I have created a new version of my dataset/tool. Do I need to create a new submission in the repository from the ground up for it?<br>
 **A:** Not at all. You should make a new version as a clone of the existing record. That will not only spare you the work of filling everything that is the same, but it will also link the records with relations `dc.relation.replaces` and `dc.relation.isreplacedby` respectively, which we use to visualise the information about new/old versions of the dataset or tool in the repository.
 
 1) Log in and go to your existing Submissions. You can only create a new version from your previous submission, not from somebody else's.
