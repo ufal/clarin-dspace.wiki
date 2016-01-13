@@ -18,7 +18,7 @@ DSpace supports local handle servers out of the box which means that if we buy a
 but do not set a passphrase or you would have hard time starting the handle server automatically
 
 * updated config.dct and sitebndl.zip with your prefix e.g., 11234
-* consider changing @"case_sensitive" = "no"@  to @"case_sensitive" = "yes"@ to preserve case in part identifiers (see issue #1081)
+* consider changing `"case_sensitive" = "no"`  to `"case_sensitive" = "yes"` to preserve case in [part identifiers](http://www.clarin.eu/faq/how-do-i-issue-part-identifier-epic-handle)
 * send sitebndl.zip to xxx@cnri.reston.va.us
 * access port 8000 where you installed the handle server, e.g., (http://lindat.mff.cuni.cz:8000, important information is stored in /opt/handle-server)
 * handle logs are inside log.dir from dspace.cfg so in lindat it is in /installations/.../log/handle-{plugin,server}.log 
@@ -28,10 +28,10 @@ but do not set a passphrase or you would have hard time starting the handle serv
 
 ## Init scripts
 
-Copy the contents of @$DSPACE_SOURCE_DIRECTORY/scripts/etc@ to @/etc@ and modify @/etc/default/handle-server@ configuration file so that @DSPACE_INSTALLATION_DIRECTORY@ variable points to 
+Copy the contents of `$DSPACE_WORKSPACE/config/etc` to `/etc` and modify `/etc/default/handle-server` configuration file so that `DSPACE_INSTALLATION_DIRECTORY` variable points to
 the DSpace installation.
 
-And as @root@ run
+And as `root` run
 
 `update-rc.d handle-server defaults`
 
@@ -43,10 +43,10 @@ Handle Server can be then started/restarted/stopped in this way:
 /etc/init.d/handle-server stop
 ```
 
-*Note:* Issue @/etc/init.d/handle-server restart@ repeatedly and verify that there is only one process running and that the process is actually killed and new one started (with different PID).
-Use @ps -ef | grep handle-server@ to verify that.
+*Note:* Issue `/etc/init.d/handle-server restart` repeatedly and verify that there is only one process running and that the process is actually killed and new one started (with different PID).
+Use `ps -ef | grep handle-server` to verify that.
 
-*Note:* If the handle server is not running after startup, but the pid file is created in /var/run/handle-server.pid, verify that the @dspace@ command for extracting configuration values does not output any extra texts (for instance due to missing configuration variable values).
+*Note:* If the handle server is not running after startup, but the pid file is created in /var/run/handle-server.pid, verify that the `dspace` command for extracting configuration values does not output any extra texts (for instance due to missing configuration variable values).
 
 ## Documentation
 
