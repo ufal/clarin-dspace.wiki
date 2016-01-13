@@ -1,5 +1,5 @@
 
-Read [Installation - Prerequisites](https://github.com/ufal/lindat-repository/wiki/Installation----Prerequisites) before.
+Read [Installation - Prerequisites](Installation----Prerequisites) before.
 
 
 The following variables will be used in the following text:

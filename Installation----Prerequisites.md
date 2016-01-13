@@ -2,7 +2,7 @@ There are a few important prerequisites which should be prepared or answered bef
 
 # Architecture of server/backups 
 
-LINDAT/CLARIN server is virtual which can be migrated between two independent servers.  It backed up on VM (virtual machine) level, OS level and DSpace level (backups of important directories in DSpace, backups of databases, and replication of AIPs).
+LINDAT/CLARIN server is virtual which can be migrated between two independent servers.  It's backed up on VM (virtual machine) level, OS level and DSpace level (backups of important directories in DSpace, backups of databases, and replication of AIPs).
 
 # OS
 
@@ -14,7 +14,7 @@ We are using Ubuntu LTS version.
 * postgresql (>=9.4 required)
 * jdk (>=1.7 required)
 * tomcat (>=7.0.30 required)
-* maven (>=3.0)
+* maven (>=3.0.5)
 * make
 * apache/nginx
 
@@ -25,7 +25,7 @@ mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display
 
 ## Handles
 
-* Additional information: [Handle Server](https://github.com/ufal/lindat-repository/wiki/Handle-Server), [PIDs](https://github.com/ufal/lindat-repository/wiki/PIDs---Persistent-Identifiers)
+* Additional information: [Handle Server](Handle-Server), [PIDs](PIDs-Persistent-Identifiers)
 * Required: own prefix, running handle server
 
 DSpace assigns identification strings to objects which resemble the form of specific PIDs (persistent identifiers) namely handles. In order for these ids to become real PIDs, you need to have a correct prefix and a handle server listening for this prefix which will resolve the ids to urls.
@@ -56,14 +56,14 @@ We are explicitly tracking OAI-PMH and bitstream downloads for PIWIK.
 
 ## AAI
 
-* Additional information: [Shibboleth](https://github.com/ufal/lindat-repository/wiki/Shibboleth)
+* Additional information: [Shibboleth](Shibboleth)
 * Required: running shibboleth process, part of (at least) national federation and set up the configuration
 
 Authentication is based on Shibboleth, which requires joining federation(s). LINDAT/CLARIN is part of eduID.cz (national federation), eduGAIN (through eduID.cz and following the DP-CoC), [SPF](http://www.clarin.eu/content/service-provider-federation). This can take some time and depends on the national federation requirements.
 
 ## Tomcat / Apache integration
 
-* Additional information: [Connecting Tomcat with Apache](https://github.com/ufal/lindat-repository/wiki/Connecting-Tomcat-with-Apache), 
+* Additional information: [Connecting Tomcat with Apache](Connecting-Tomcat-with-Apache),
 [SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
 * Required: URLs are delegated to tomcat application server
 
