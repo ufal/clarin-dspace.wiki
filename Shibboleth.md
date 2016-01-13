@@ -6,7 +6,7 @@ Better contact us directly as this topic is immense.
 [Shibboleth install][Shibboleth_install]
 
 
-## Interesting links (from http://svn.ms.mff.cuni.cz/redmine/projects/dspace-modifications/wiki/Shibboleth)
+## Interesting links (from old wiki)
 
 * [edugain status](http://www.edugain.org/technical/status.php)
 * [edugain metadata](mds.edugain.org)
