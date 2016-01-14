@@ -70,7 +70,7 @@ You can use the init script as expected to start|stop|restart the Nginx.
 /etc/init.d/nginx start|stop|restart
 ```
 
-#Example configuration
+# Example configuration
 
 Part of _sites-enabled/default-ssl_
 

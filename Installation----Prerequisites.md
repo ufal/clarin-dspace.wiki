@@ -13,7 +13,7 @@ We are using Ubuntu LTS version.
 * ant (>= 1.8.0 required)
 * postgresql (>=9.4 required)
 * jdk (>=1.7 required)
-* tomcat (>=7.0.30 required)
+* tomcat (>=7.0.30 required, for java8 >=7.0.50)
 * maven (>=3.0.5)
 * make
 * apache/nginx
@@ -35,7 +35,7 @@ In order to obtain your own prefix you should buy (register) a prefix (http://ww
 and checking the log file handle-plugin.log which should contain the request.
 Your own prefix can be also hosted by EPIC using the APIv2.
 
-**Note:** Using a shared prefix is very simple but a bad idea in the long run. You cannot migrate your PIDs from one handle server to another if you use a shared prefix (you cannot just take a bunch of PIDs from a prefix).*
+**Note:** Using a shared prefix is very simple but a bad idea in the long run. You cannot migrate your PIDs from one handle server to another if you use a shared prefix (you cannot just take a bunch of PIDs from a prefix).
 
 
 ## Mail server

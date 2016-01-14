@@ -3,7 +3,6 @@
 * [Prerequisites](wiki/Installation----Prerequisites)
 * [Installation](wiki/Installation)
 * [Using Nginx instead of Apache](wiki/Using-Nginx)
-* [Building Shibboleth with FastCGI support](wiki/Building-Shibboleth-with-FastCGI-support)
 * [Using Supervisor to manage Shibboleth](wiki/Using-Supervisor)
 
 # Selection of new features or modifications
