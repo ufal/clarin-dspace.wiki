@@ -29,9 +29,18 @@
 >specific year (subnode). For processing (and replication purposes) the
 >subnode could be cited.
 
-Directly relevant to the topic of versioning of a resource see also [Fishare
-solution][figshare] (look for "DOI Versioning").
+We also think that the principle of snapshots (i.e. always the whole datasets, not just the new additions) is sensible. How to publish it technically depends on other things, but we choose to make separate metadata records for these objects (snapshots) due to several reasons:
+ 1. Mostly due to [persistent citation] principle, so that each is always clearly identified not only technically, but also from the user perspective.
+ 2. Also we find that we usually make other changes too, especially in such a long time frame. E.g. we analyse the data with a newer tagger, etc. This again should show up in "description" metadata fild and possibly in metadata that facilitates linking between records.
+ 3. There is also a technical limitation of Dspace that assigns PIDs only to records, not to bitstreams. This could be changed, but there is no reason for it. Users who need to group all versions together can always create a collection. Collections do get their PIDs and metadata can be cited.
 
+Directly relevant to the topic of versioning of a resource see also [Figshare
+solution][figshare] (look for "DOI Versioning"). Their solution has *a major problem*, though:
+- *DOI (PID) semantics changes when a resource has more versions*. At first the PID points persistently to the same data. However when a resource has more versions *this is no more true*. The PID points to the latest version, which means that if somebody use (or had used) this PID without the versoin suffix, it is not clear what version of data they used and cited. 
+
+###Our solution:
+- Whenever there is a new version of a resource that authors want to be cited, they make [a new record as a version of the older one][new-version]
+  - When no change of metadata is needed but still a particular change/version needs to be cited, a public versin control system (like a repository at Github, Bitbucket, etc.) and citing a concrete revision is an option. However usually we find that when a specific version needs to be cited, there is a reason for it. That reason belong to a description, i.e. metadata, i.e. a new record.
 
 ## Complex set of interrelated and continuously updated data
 - preservation
