@@ -107,3 +107,4 @@ solution][figshare] (look for "DOI Versioning").
 
 [figshare]: https://figshare.com/blog/The_future_of_figshare/166
 [github-zenodo]: https://guides.github.com/activities/citable-code/
+[RDA-dc-wg]: https://rd-alliance.org/groups/data-citation-wg.html "RDA Working Group for Data Citation"
