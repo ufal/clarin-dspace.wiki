@@ -2,7 +2,7 @@
 
 ## What should get a PID (and how often)
 
->>Example 1: 
+>>`Example 1: `
 >>A newspaper corpus has new newspaper material added to it every night.
 >>We
 >>make this corpus available in downdloadble form by adding new material
@@ -17,12 +17,14 @@
 >generic metadata file for the corpus and then for each year a separate
 >child metadata file, which then includes a link to the PID of the corpus
 >itself:
->
+
+>~~~
 >[CMDI] Newspaper
 >|
 >+-- [CMDI] Newspaper 2014 -> [.tar.gz] hdl:123/v2014
 >+-- [CMDI] Newspaper 2015 -> [.tar.gz] hdl:123/v2015
->
+>~~~
+
 >The user can then choose to cite the generic corpus (root node) or the
 >specific year (subnode). For processing (and replication purposes) the
 >subnode could be cited.
@@ -36,7 +38,7 @@ solution][figshare] (look for "DOI Versioning").
 - working copy, history
 - what to publish, when, how
 
->>Example 2: 
+>>`Example 2: `
 >>A C centre develops a grammar for Saami, with grammars, morphological
 >>analyzers, lexicons and corpora. They would like to deposit (a subset
 >>of)
@@ -82,7 +84,7 @@ solution][figshare] (look for "DOI Versioning").
 ## Updating data that is publicly available in a service
 - Again what (when) to archive, give it a PID and make it citable
 
->>Example 3: 
+>>`Example 3: `
 >>In the INESS treebank infrastructure (clarin.uib.no/iness), the
 >>treebanks
 >>may change from time to time (they are sometimes reparsed). Thus far,
