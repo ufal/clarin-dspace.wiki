@@ -1,7 +1,7 @@
 # Overview
 
-A handle server is responsible for generating and resolving PIDs (persistent identificators) so you can cite our resources consistently for a "long" period. 
-Imagine it as an abstraction of URs which can change in time.
+A handle server is responsible for generating and resolving [[PIDs (persistent identificators)|PIDs-Persistent-Identifiers]] so you can cite our resources consistently for a "long" period. 
+Imagine it as an abstraction of URLs which can change in time.
 
 We have two communities where one uses local handle server and the other external using EPIC APIv2.
 
