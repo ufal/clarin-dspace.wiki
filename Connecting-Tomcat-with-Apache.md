@@ -1,46 +1,17 @@
 # Connecting Tomcat and Apache
 
-*Note*: In case you do a simple proxy redirect to 127.0.0.1, OAI-PMH will use IP address of the host which can be 127.0.0.1...
-
-
 There are several possibilities how to connect tomcat and apache. These include
 
 * mod_jk
-* mod_proxy_html
-* mod_proxy_ajp
+* [mod_proxy_html](https://httpd.apache.org/docs/2.4/mod/mod_proxy_http.html)
+* [mod_proxy_ajp](https://httpd.apache.org/docs/2.4/mod/mod_proxy_ajp.html)
 
 The general decision maker is that if it works for you, leave it. We have ajp in tomcat configured so why not to use mod_proxy_ajp which is easier to configure than mod_jk.
 
 
 # ajp + mod_proxy_ajp configuration
 
-apache 
-
-mod_jk.conf
-```
-  1 JkWorkersFile workers.properties
-  2 JkLogFile /var/log/apache2/mod_jk_raw.log
-  3 JkLogLevel info
-  4 JkLogStampFormat  "[%a %b %d %H:%M:%S %Y]"
-  5 JkOptions +ForwardKeySize +ForwardURICompat -ForwardDirectories
-  6 JkRequestLogFormat "%w %V %T"
-  7 JkShmFile logs/jk.shm
-```
-
-worker.properties
-```
- 32 worker.list=jkstatus,loadbalancer,ajp13_worker
- 91 worker.ajp13_worker.port=8009
- 92 worker.ajp13_worker.host=127.0.0.1
- 93 worker.ajp13_worker.type=ajp13
-
-113 worker.ajp13_worker.lbfactor=5
-
-127 worker.loadbalancer.type=lb
-128 worker.loadbalancer.balance_workers=ajp13_worker
-
-133 worker.jkstatus.type=status
-```
+In apache just ProxyPass the requests (with `ajp://` or `http://` and a right port number)
 
 sites-enabled/http-80
 ```
@@ -82,7 +53,7 @@ sites-enabled/https-tomcat-6
 119   </LocationMatch>
 ```
 
-and in tomcat
+and in tomcat enable the AJP or HTTP connector
 
 server.xml
 

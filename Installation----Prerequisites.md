@@ -23,6 +23,28 @@ mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display
 
 # DSpace dependencies
 
+## Web server + servlet container
+
+* Additional information: [Web Server](Web-Server)
+* Required: Enabled https, ability to deploy java webapps, possibility of running perl/cgi
+
+## Postgres
+
+* Additional information:
+[SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
+* Required: postgreSQL database cluster up and running, user with permissions to create/access databases
+
+## AAI
+
+* Additional information: [Shibboleth](Shibboleth)
+* Required:
+    * running shibboleth process
+    * part of (at least) national federation
+    * configuration including secured [shib_test.pl](Repository-Checklist#shib_test.pl)
+
+You\'ll be able to complete the repository software installation without it. But as a CLARIN centre you are obliged to provide federated authentication.
+Authentication is based on Shibboleth, which requires joining federation(s). LINDAT/CLARIN is part of eduID.cz (national federation), eduGAIN (through eduID.cz and following the DP-CoC), [SPF](http://www.clarin.eu/content/service-provider-federation). This can take some time and depends on the national federation requirements.
+
 ## Handles
 
 * Strictly speaking this is not a prerequisite for the installation. A decision has to be made, which will influence the final setup. You can obtain the prefix and run the server after you've configured/tested the repository installation (but before going "production") 
@@ -54,34 +76,3 @@ In order to use it, obtain your own UA string and a developer access (api key fi
 
 We are explicitly tracking OAI-PMH and bitstream downloads for PIWIK.
 
-
-## AAI
-
-* Additional information: [Shibboleth](Shibboleth)
-* Required: running shibboleth process, part of (at least) national federation and set up the configuration
-
-Authentication is based on Shibboleth, which requires joining federation(s). LINDAT/CLARIN is part of eduID.cz (national federation), eduGAIN (through eduID.cz and following the DP-CoC), [SPF](http://www.clarin.eu/content/service-provider-federation). This can take some time and depends on the national federation requirements.
-
-## Tomcat / Apache integration
-
-* Additional information: [Connecting Tomcat with Apache](Connecting-Tomcat-with-Apache),
-[SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
-* Required: URLs are delegated to tomcat application server
-
-There are several ways how to connect these two, see document above or google :).
-
-## Tomcat / Nginx integration
-
-Look at [Using-Nginx](Using-Nginx).
-
-## HTTPS
-
-* Additional information: google
-
-If you would like to use https, acquire a certificate and integrate it with apache. 
-
-## Postgres
-
-* Additional information:
-[SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
-* Required: postgreSQL database up and running
