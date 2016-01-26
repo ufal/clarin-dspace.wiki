@@ -4,6 +4,10 @@ The Apache setup is bit more straight forward and Shibboleth integrates nicely w
 
 If you've decided to go with Tomcat, you might find [psi-probe](https://github.com/psi-probe/psi-probe) a nice addition, or a measure how to test your setup is working fine.
 
+## Tips
+
+A common pitfall is a firewall blocking the communication between the web server and container.
+
 ## Tomcat / Apache integration
 
 * Additional information: [Connecting Tomcat with Apache](Connecting-Tomcat-with-Apache),
@@ -20,6 +24,14 @@ Look at [Using-Nginx](Using-Nginx).
 * Additional information: google
 
 You'll need to acquire a certificate and set it up in your web server.
+
+Apache [mod_ssl](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html) provides a sample configuration in some distributions.
+
+Nginx tips are in the Tomcat Nginx section above.
+
+Should be fairly simple to obtain a certificate through [Let's Encrypt](https://letsencrypt.org/).
+
+Don't forget to include the whole certificate chain in your configs.
 
 ## Rewrites
 
