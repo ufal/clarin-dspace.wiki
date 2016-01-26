@@ -40,9 +40,9 @@ mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display
 * Required:
     * running shibboleth process
     * part of (at least) national federation
-    * configuration including secured [shib_test.pl](Repository-Checklist#shib_test.pl)
+    * configuration including secured [shib_test.pl](Repository-Checklist#shib_testpl)
 
-You\'ll be able to complete the repository software installation without it. But as a CLARIN centre you are obliged to provide federated authentication.
+You'll be able to complete the repository software installation without it. But as a CLARIN centre you are obliged to provide federated authentication.
 Authentication is based on Shibboleth, which requires joining federation(s). LINDAT/CLARIN is part of eduID.cz (national federation), eduGAIN (through eduID.cz and following the DP-CoC), [SPF](http://www.clarin.eu/content/service-provider-federation). This can take some time and depends on the national federation requirements.
 
 ## Handles
