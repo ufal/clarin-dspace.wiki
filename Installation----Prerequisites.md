@@ -25,6 +25,7 @@ mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display
 
 ## Handles
 
+* Strictly speaking this is not a prerequisite for the installation. A decision has to be made, which will influence the final setup. You can obtain the prefix and run the server after you've configured/tested the repository installation (but before going "production") 
 * Additional information: [Handle Server](Handle-Server), [PIDs](PIDs-Persistent-Identifiers)
 * Required: own prefix, running handle server
 
