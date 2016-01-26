@@ -45,7 +45,7 @@ Your own prefix can be also hosted by EPIC using the APIv2.
 * Required: running mail server
 
 DSpace relies on a working mail server for sending reports, alerts, verification and exception logs. 
-LINDAT/CLARIN uses mailing-lists for this purpose.
+LINDAT/CLARIN uses mailing-lists for receiving these emails.
 
 ## Google Analytics and PIWIK
 
