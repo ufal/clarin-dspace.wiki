@@ -73,6 +73,12 @@ You can take the settings from a previous version if you have one (*.logger, att
 
 * *be sure to change the metadata.xml to include also contact information etc* like in e.g., https://engine.surfconext.nl/authentication/sp/metadata
 
+### IDP discovery
+
+Whether you are using [CLARIN DS](http://clarin.eu/content/clarin-discovery-service) or your [own idp discovery](https://github.com/ufal/lindat-aai-discovery) for protected resources, the repository comes with it's own UI.
+This UI needs access to Shibboleth's DiscoveryFeed handler, you set the path to it in [`lr.shibboleth.discofeed.url`](Configuration) configuration variable.
+ You will probably want to [overlay](Overlays) the configs to modify the appearance.
+
 ### For lindat-dspace
 In order to enable some of the control panel features you need to allow access to the shibboleth logs:
 
