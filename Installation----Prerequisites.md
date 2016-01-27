@@ -34,6 +34,8 @@ mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display
 [SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
 * Required: postgreSQL database cluster up and running, user with permissions to create/access databases
 
+You might need to tweak `pg_hba.conf` and/or the number of connections, shmsize and other variables influencing the number of possible connections to the databases.
+
 ## AAI
 
 * Additional information: [Shibboleth](Shibboleth)
@@ -75,4 +77,3 @@ DSpace has own internal statistics but we extended DSpace with private Google An
 In order to use it, obtain your own UA string and a developer access (api key file) for GA and auth token with idSite for PIWIK.
 
 We are explicitly tracking OAI-PMH and bitstream downloads for PIWIK.
-
