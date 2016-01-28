@@ -5,12 +5,13 @@ Read [Installation - Prerequisites](Installation----Prerequisites) before.
 The following variables will be used in the following text:
 
 ```
-export INSTITUTE=our_institute
 export DSPACE_INSTANCE_NAME=repository
-export DSPACE_SOURCE_DIRECTORY=/opt/repository/$INSTITUTE/sources/dspace
-export DSPACE_WORKSPACE=/opt/repository/$INSTITUTE/workspace
-export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
+export DSPACE_SOURCE_DIRECTORY=/opt/repository/sources/dspace
+export DSPACE_WORKSPACE=/opt/repository/workspace
+export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/installations
 ```
+
+
 
 ## Note for upgrading from lindat-repository (previous version based on DSpace 1.8.2)
 
@@ -20,42 +21,49 @@ export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/$INSTITUTE/installations
 
 Windows users should read [this](Working on Windows).
 
-# Clone LINDAT DSpace from Git
+## Clone LINDAT DSpace from Git
 
-Clone _https://github.com/ufal/lindat-dspace.git_ repository branch ```lindat``` for read-only access.
+Clone <https://github.com/ufal/lindat-dspace.git> repository branch ```lindat``` for read-only access.
 
 ```
 git clone https://github.com/ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
 ```
 
-## Populate workspace
+## Directory structure
 
-To get the directory structure of old lindat-repository
+You don't need to use workspace, it just creates symlinks for quicker navigation (to {config,scripts,..}). If you choose not to use is
+then do replace all mentions of `$DSPACE_WORKSPACE/` with `$DSPACE_SOURCE_DIRECTORY/utilities/project_helpers`
 
 ```
 cd $DSPACE_SOURCE_DIRECTORY/utilities/project_helpers
 ./setup.sh $DSPACE_WORKSPACE
 ```
 
-## Directory structure
 
-Run `utilities/project_helpers/setup.sh` in order to create {config,scripts,..} directories in the main source directory.
 
 
 ## Update Configuration
 
-### Update DSpace Configuration
+### Makefile
 
-If the variables in _$DSPACE_SOURCE_DIRECTORY/config/variable.makefile.example_ are not correct, copy the file to _$DSPACE_SOURCE_DIRECTORY/config/variable.makefile_ and update them.
+We've provided a makefile to ease the compile/install/restart routines. Since our server configuration will likely differ from yours
+you should check it.
+
+If the variables in _$DSPACE_WORKSPACE/config/variable.makefile.example_ are not correct, copy the file to _$DSPACE_WORKSPACE/config/variable.makefile_ and update them.
 
 ```
-cd $DSPACE_SOURCE_DIRECTORY/config/
+cd $DSPACE_WORKSPACE/config/
 cp variable.makefile.example variable.makefile
 vim variable.makefile
 ```
-                                                                  
+
+Most of the variables are self-explanatory, but the lindat-common related ones. See [lindat-common](lindat-common) to learn
+what that is.
+
 Optionally create start/stop scripts to start/stop your server "stack" (apache, tomcat, postgres...)
 review `$DSPACE_WORKSPACE/scripts/start_stack_example.sh` and `$DSPACE_WORKSPACE/scripts/stop_stack_example.sh`. If you don't like what is in there create `$DSPACE_WORKSPACE/scripts/start_stack.sh` and `$DSPACE_WORKSPACE/scripts/stop_stack.sh` of your own. You might want to check another examples in `$DSPCAE_WORKSPACE/scripts/{start,stop}_stack_example.old`
+
+### Update DSpace Configuration
 
 Create a copy of distribution config file inside `$DSPACE_WORKSAPCE/sources/` and name it _local.properties_
 
@@ -70,7 +78,7 @@ See [Configuration](Configuration)
 
 ### Update Tomcat Configuration
 
-Add the following configuration in the _/etc/tomcat6/server.xml_ file inside the element Host.
+Add the following configuration in the server.xml in your tomcat's conf dir (eg. _/etc/tomcat6/server.xml_). Inside the element Host.
 
 ```
 <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="true" xmlValidation="false" xmlNamespaceAware="false">
@@ -81,19 +89,19 @@ Add the following configuration in the _/etc/tomcat6/server.xml_ file inside the
                        reloadable="true" cachingAllowed="false" allowLinking="true" />
         <Context path="/$DSPACE_INSTANCE_NAME/oai" docBase="$DSPACE_INSTALLATION_DIRECTORY/webapps/oai"
                        reloadable="true" cachingAllowed="false" allowLinking="true" />
+        <Context path="/$DSPACE_INSTANCE_NAME/rest" docBase="$DSPACE_INSTALLATION_DIRECTORY/webapps/rest"
+                       reloadable="true" cachingAllowed="false" allowLinking="true" />
 </Host>
 ```
 
-If the directories do not match the installation directory, you have to create links to these directories.
-
 *Note:* We could also create a tomcat virtual host (see section *Multiple Instances Dspace*), but our current configuration of DSpace Shibboleth login has problems with such a setup, so for now please use the above configuration instead.
 
-*Note 2:* Ensure Tomcat runs with ` -Dfile.encoding=UTF8` and/or  `<Connector port="8080" ... URIEncoding="UTF-8" />`.
+*Note 2:* Ensure Tomcat runs with ` -Dfile.encoding=UTF8` and/or  `<Connector ... URIEncoding="UTF-8" />`.
 
 
-### Update Apache Configuration
+### Update webserver Configuration
 
-Add the following in the _/etc/apache2/sites-enabled/https-tomcat6_ (or ssl-dspace.conf) file inside the <VirtualHost> element *in case your path is not caught by the LocationMatch*.
+Make sure access to /xmlui/shibboleth-login requires a shibboleth session. For Apache add the following in the _/etc/apache2/sites-enabled/https-tomcat6_ (or ssl-dspace.conf) file inside the \<VirtualHost\> element *in case your path is not caught by the LocationMatch*.
 
 ```
 <Location /$DSPACE_INSTANCE_NAME/xmlui/shibboleth-login>
@@ -112,32 +120,19 @@ Add the following in the _/etc/apache2/sites-enabled/https-tomcat6_ (or ssl-dspa
 ```
   sudo -u postgres createuser --username=postgres --no-superuser --pwprompt dspace
 ```
-* Skip this step if the databases already exists
+* Make sure the user can create databases
+* Create databases (skip this step if they already exist)
 
 ```
 cd $DSPACE_WORKSPACE/scripts
 sudo make create_databases
 ```
 
-## Branding
-
-Branding (headers and footers of DSpace web interface) is done by cloning LINDAT Common Theme git repository at _https://redmine.ms.mff.cuni.cz/lindat/lindat-common.git_ to directory defined by configuration variable _lindat.common.theme_ in _$DSPACE_SOURCE_DIRECTORY/config/local.conf_. This directory is then symlinked to directory defined by _${ufal.dspace.dir}/webapps/xmlui/themes/UFAL/lib/lindat_.
-
-This is done automatically as a part of _postinstall_ target in _$DSPACE_SOURCE_DIRECTORY/scripts/makefile_ which is run as a part of the deployment process.
-
-This mechanism ensures, that the instance is always using the latest branding and the branding can be updated independently in the installation directory after the deploy.
-
 ## Compilation and Deployment of DSpace
 
-### Interesting fields in dspace.cfg
-
-As a rule of thumb don't use trailing slash
-
-|*Field*|*Value*|*Comments*|
-|-------------|--------------|---------|
-|dspace.url|${dspace.baseUrl}/xmlui| webapp we are using. No trailing slashes. Not used by /logout (see #686)|
-
 ### Set up prerequisities e.g. local libraries
+
+This will install jars that can't be obtained via maven.
 
 ```
 sudo make install_libs
@@ -173,12 +168,11 @@ Update OAI
 sudo make update_oai
 ```
 
-Add a cronjob to update statistics regularly (Do not use sudo to run this command so that the job will added only for the current user)
+Add crontab cronjobs to update statistics and other indexes regularly. You might wish to inspect the makefile and add
+the jobs in your /etc/cron
 ```
 make add_cronjobs
 ```
-
-Also see section *Initialize Stats*.
 
 Finally start/restart the server
 
@@ -233,7 +227,8 @@ make update_config
 
 ### sitemaps and SEO
 
-You want to regenerate sitemaps periodically (the `make add_cronjobs` target handles this), you want to have a sitemaps in you `robots.txt`
+You want to regenerate sitemaps periodically (the `make add_cronjobs` target handles this), you want to have sitemaps in
+your `robots.txt`
 
 ```
 Sitemap: [dspace.url]/sitemap
@@ -248,7 +243,7 @@ There are more details in [dspace wiki](https://wiki.duraspace.org/display/DSDOC
 
 ### Handle server
 
-If you will be running your own handle server follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer)
+If you will be running your own handle server check that chapter in the [prerequisites](Installation----Prerequisites#Handles) or follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer)
 
 ### Restore a database
 
@@ -256,37 +251,9 @@ If you will be running your own handle server follow the [official guide](https:
 sudo make restore_database
 ```
 
-### Update AssestStore path
+### Repeated tasks
 
-If you have restored data from 1.6.2 database then also update assetstore path in dspace.cfg to redirect it to the location where 1.6.2 submission's data is actually stored.
-
-change,
-
-```
-assetstore.dir = ${dspace.dir}/assetstore
-```
-
-to,
-
-```
-assetstore.dir = /mnt/DATA/121/home/dspace/installations/dspace/stable/assetstore
-```
-
-*Note:* If you also want to make submissions from your own 1.8.2 instance then instead of changing path just copy 1.6.2 assetstore data into your instance assetstore directory.
-
-### Initialize stats
-
-```
-sudo make init_statistics
-```
-
-Once the stats are initialized. Add a cron job for following targets to update the solr statistics regularly.
-
-```
-sudo make update_statistics
-```
-
-To add the cronjob automatically (Do not use sudo to run this command so that the job will added only for the current user)
+Investigate the makefile's add_cronjobs target to learn what tasks need to be run periodicallly.
 
 *Note:* Sitemaps are regenerated periodically but make sure you have *at least one collection* (or you'll be getting NullPointerExceptions).
 
@@ -303,10 +270,12 @@ sudo make stop
 
 The last compilation or installation logs can be accesses in the directory $DSPACE_WORSKPACE/logs
 
+The repository logs are in $DSPACE_INSTALLATION_DIRECTORY/log
+
 ## Multiple Instances Dspace
 
 To create multiple dspace instances on the same server with single tomcat, we can use the name based virtual hosts.
-Add the following in /etc/tomcat6/server.xml to create a new virtual host.
+Add the following in /etc/tomcat/server.xml to create a new virtual host.
 
 * Be sure that the defaultHost from <Engine> matches name in <Host\*>
 
@@ -332,24 +301,9 @@ Add the following in /etc/tomcat6/server.xml to create a new virtual host.
         </Host>
 ```
 
-
-The installed dspace can be accessed using _http://localhost/$DSPACE_INSTANCE_NAME/xmlui_
-
-* The above code can be automatically inserted using the following target of makefile but you should rather do it manually for better control*
-
-```
-cd $DSPACE_WORKSPACE/scripts
-sudo make add_virtual_host
-```
-
-The virtual host will be created based on your source directory name. If you want to use a different name update the HOST_NAME in variables file.
-
 ## Additional changes to the installed server
 
-### apache/tomcat
-
-  * xml+cmdi on specific http headers (#513)
-  ** there's an /cite endpoint (under oai webapp) that is used for displaying some of the metadata in form suitable for copy and paste. We are using apache rewrites to "direct" links like HANDLE@format=cite_FORMAT to this endpoint. This might be handled by cocoon matchers in the future.
-  * run programs from control panel (#551)
-  * aptitude install python-dateutil python-lxml (#611)
-  * shibboleth errors (#629)
+  * go through the webserver/tomcat/shibboleth sections in [Prerequisites](Installation----Prerequisites) if you haven't already
+  * to run programs from control panel
+    * aptitude install python-dateutil python-lxml
+    * if you are getting errors while running the programs check the JAVA_OPTS you are passing to catalina.sh (redmine 551)
