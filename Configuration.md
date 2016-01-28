@@ -1,3 +1,11 @@
+
+### Interesting fields in dspace.cfg
+
+As a rule of thumb don't use trailing slash
+
+|*Field*|*Value*|*Comments*|
+|-------------|--------------|---------|
+|dspace.url|${dspace.baseUrl}/xmlui| webapp we are using. No trailing slashes. Not used by /logout (see #686)|
 # Configuration variables
 
 
