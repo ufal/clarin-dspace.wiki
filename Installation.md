@@ -243,7 +243,7 @@ There are more details in [dspace wiki](https://wiki.duraspace.org/display/DSDOC
 
 ### Handle server
 
-If you will be running your own handle server check that chapter in the [prerequisites](Installation----Prerequisites#Handles) or follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer)
+If you will be running your own handle server check that chapter in the [prerequisites](Installation----Prerequisites#handles) or follow the [official guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-TheHandleServer)
 
 ### Restore a database
 
