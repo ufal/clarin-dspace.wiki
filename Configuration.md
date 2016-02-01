@@ -14,6 +14,7 @@ The best way is to start is with our template configuration file. It contains se
 The list of variables might be in different order than what the template shows.
 
 ### TODO PIDs
+There are some details at [[the PIDs page|PIDs-Persistent-Identifiers#new-handle-subsystem-implementation-in-dspace]]
 * lr.pid.service.type =
 * lr.pid.service.url = https://handle.gwdg.de/pidservice/
 * lr.pid.service.user =
