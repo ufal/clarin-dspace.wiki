@@ -5,7 +5,7 @@ Compilation of Shibboleth is a tedious but well [documented on Shibboleth wiki](
 Run `./configure` script `--with-fastcgi` to implement FastCGI support required by Nginx.
 
 For the compilation you will need `boost` header files the Shibboleth wiki explicitely mentions version `1.52`.
-`xmltooling` requires `libcurl`. Next you\'ll need `libfcgi` or `apache2/httpd` dev packages when building for apache. On Ubuntu/Debian installed with:
+`xmltooling` requires `libcurl`. Next you'll need `libfcgi` or `apache2/httpd` dev packages when building for apache. On Ubuntu/Debian installed with:
 
 ```shell
 #check the version of libboost first
