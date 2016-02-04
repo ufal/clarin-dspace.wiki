@@ -2,7 +2,7 @@
 
 If you are lucky the latest Shibboleth SP can be installed via a package manager in your distribution. Always check [the official guide](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxInstall) to figure out the latest/supported versions.
 
-If you are not planning to use apache chances are you\'ll need to build from source with fastcgi support, but check you packages first.
+If you are not planning to use apache chances are you'll need to build from source with fastcgi support, but check you packages first.
 
 ## Automatic installation using apt-get (Ubuntu, 14.04)
 
