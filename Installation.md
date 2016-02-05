@@ -153,7 +153,23 @@ registered on the Identity Provided, so that you have the administration rights 
 sudo $DSPACE_INSTALLATION_DIRECTORY/bin/dspace create-administrator
 ```
 
-Initialize the statistics, we are still in the scripts directory.
+Finally start/restart the server
+
+* If the server is not running
+```
+cd $DSPACE_WORKSPACE/scripts
+sudo make start
+```
+
+* If the server is running
+```
+cd $DSPACE_WORKSPACE/scripts
+sudo make restart
+```
+
+Once the server starts the instance is ready to use.
+
+Initialize the statistics (you already need solr running for these steps), we are still in the scripts directory.
 ```
 sudo make init_statistics
 ```
@@ -173,22 +189,6 @@ the jobs in your /etc/cron
 ```
 make add_cronjobs
 ```
-
-Finally start/restart the server
-
-* If the server is not running
-```
-cd $DSPACE_WORKSPACE/scripts
-sudo make start
-```
-
-* If the server is running
-```
-cd $DSPACE_WORKSPACE/scripts
-sudo make restart
-```
-
-Once the server starts the instance is ready to use.
 
 ### Redeploy DSpace
 
