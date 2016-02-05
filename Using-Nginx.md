@@ -215,7 +215,7 @@ Config file from Lindat server:
 
 ```ini
 [program:shibboleth]
-command=/opt/shibboleth-sp-fastcgi/sbin/shibd -F
+command=/opt/shibboleth-sp-fastcgi/sbin/shibd -F -f
 stdout_logfile=/var/log/supervisor/shibd.log
 stderr_logfile=/var/log/supervisor/shibd.error.log
 
