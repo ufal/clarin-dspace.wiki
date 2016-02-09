@@ -23,9 +23,7 @@
 # Testing and Monitoring
 
 * [Unit Testing](UnitTesting)
-* **?** [Hudson](TestingHudson)
-* **?** [Selenium](Selenium)
-* **TODO** [Monitoring](LindatMonitoring)
+* [Monitoring](https://github.com/ufal/lindat-monitoring)
 * [Debugging](Debugging)
 
 # Checklist
