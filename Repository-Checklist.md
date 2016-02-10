@@ -70,7 +70,8 @@ db.maxconnections (local.properties) + hibernate.c3p0.max_size (hibernate.cfg.xm
 
 ## Web server rewrites/redirects
 
-For accept header cmdi and query string format=cmdi
+For accept header cmdi and query string format=cmdi.
+In apache it's as follows:
 ```
 # handle cmdi requests with redirects
 RewriteCond %{HTTP_ACCEPT} (.*cmdi.xml.*)
@@ -89,7 +90,7 @@ For metadata suggester (location must match what is in `lr.autocomplete.solr.url
 ```
 
 OAI-PMH must be available on http.
-example defaul site
+example defaul site from nginx conf:
 ```
 server {
   listen 80 default_server;
