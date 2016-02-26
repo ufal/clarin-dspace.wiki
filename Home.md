@@ -42,4 +42,4 @@
 <hr>
 # User Documentation
 * [Versioning Guide](New-Version-Guide)
-* **TODO** [Changing submitter](ChangeSubmitter)
+* [[Sharing a submission]]
