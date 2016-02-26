@@ -1,0 +1,3 @@
+We provide a means for people to collaborate on submissions. When you are in submission process you can see a "Save & Share" button. When you click it the submission is saved (ie. the process is interrupted) and you are shown a "share link" (this link is also sent to you email address). When any of your collaborators click on the link they are given the option to assume the submitter role on that item. When they do so, they can continue the unfinished submission.
+
+The link works until the submission is completed.
