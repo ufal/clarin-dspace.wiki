@@ -19,7 +19,7 @@ If you have changed [input-forms.xml](/ufal/lindat-dspace/tree/lindat/dspace/con
 
 
 ## Translating static content
-statickych strankach e.g., deposit (edited)
+Put the translations into [/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/LOC](/ufal/lindat-dspace/tree/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/) check the `cs/` dir to see which files need translating or see [d9d0ae](/ufal/lindat-dspace/commit/d9d0aef0ef0d9b2d95a4bda46ba51a890b3dcd2e)(basis for the czech translations, bit outdated now). Notice the files come in pairs there is always .xml and .html, the .html needs to be well-formed xml! Notice the dummy.* file in cs/. The [logic](/ufal/lindat-dspace/blob/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/xsl/core/global-variables.xsl#L70) choosing the correct files is based on url and locale. With url `xmlui/page/FILE` it first checks whether `FILE.xml` exists in default location ie. ([/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/FILE.xml](/ufal/lindat-dspace/tree/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/)), then it checks whether also LOC/FILE.xml exists and includes that if it does, if it does not exist it includes LOC/dummy.xml. Which in our case says something like "sorry, no translation yet. check the english version LINK".
 
 ## Flags
 kde su napr. vlajocky 
