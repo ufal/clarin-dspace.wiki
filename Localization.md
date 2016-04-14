@@ -21,20 +21,14 @@ If you have changed [input-forms.xml](/ufal/lindat-dspace/tree/lindat/dspace/con
 ## Translating static content
 Put the translations into [/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/LOC](/ufal/lindat-dspace/tree/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/) check the `cs/` dir to see which files need translating or see [d9d0ae](/ufal/lindat-dspace/commit/d9d0aef0ef0d9b2d95a4bda46ba51a890b3dcd2e)(basis for the czech translations, bit outdated now). Notice the files come in pairs there is always .xml and .html, the .html needs to be well-formed xml! Notice the dummy.* file in cs/. The [logic](/ufal/lindat-dspace/blob/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/xsl/core/global-variables.xsl#L70) choosing the correct files is based on url and locale. With url `xmlui/page/FILE` it first checks whether `FILE.xml` exists in default location ie. ([/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/FILE.xml](/ufal/lindat-dspace/tree/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/html/)), then it checks whether also LOC/FILE.xml exists and includes that if it does, if it does not exist it includes LOC/dummy.xml. Which in our case says something like "sorry, no translation yet. check the english version LINK".
 
-## Flags
-kde su napr. vlajocky 
-
-vlajecky jsou momentalne zadratovany v lindat-common https://github.com/ufal/lindat-dspace/pull/459/files#diff-5ef3950b78d9022fd7a023e84d598a62R432, ale vlajecky jsou to nejmensi.
-
 ## Deposition license
-ako aktualne pouzivame deposition license
+If you haven't set per collection licenses [default.license](/ufal/lindat-dspace/blob/lindat/dspace/config/default.license) is displayed and stored. When user is viewing the repository with different then english locale, we show (on /xmlui/page/contract) an alternative license ([configurable](/ufal/lindat-dspace/pull/491/files#diff-e778c2e230eb54ef836aebaa28baafc2R274). In the current setup we always store the default one, page/contract explains this to the user.
+There are few more deatils in [#491](/ufal/lindat-dspace/pull/491)
 
-[2:11] 
-kde je schovana?
 
-[2:11] 
-a co alternative_..
+## Flags
+At the moment flags (to switch between languages) are part of [[lindat common]] ie. they are expected in [/themes/UFAL/lib/lindat/public/img/flags/](https://github.com/ufal/lindat-dspace/pull/459/files#diff-5ef3950b78d9022fd7a023e84d598a62R432)
 
-https://github.com/ufal/lindat-dspace/pull/491 licence je popsana tady, odkud se bere alternativni je nastavitelny, muze to byt v gitignore. a jinak messages a podobny by klidne mohli udelat pr a muze to byt v lindat branch
+
 
 ## Issues
