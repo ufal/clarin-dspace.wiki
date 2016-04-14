@@ -6,7 +6,7 @@ To jump start the translations it's worth checking whether upstream dspace was t
 Start witch setting supported.locales in local.properties, eg. `supported.locales = en, cs`.
 
 ## Translating UI
-Most of the UI strings are located in messages.xml file, you'll need to provide your own translation of this file, name it messages_LOC.xml where LOC is the supported locale you've added in the previous step. You can start by copying [[messages.template]] into [dspace/modules/xmlui/src/main/webapp/i18n](/ufal/lindat-dspace/tree/lindat/dspace/modules/xmlui/src/main/webapp/i18n)
+Most of the UI strings are located in messages.xml file, you'll need to provide your own translation of this file, name it messages_LOC.xml where LOC is the supported locale you've added in the previous step. You can start by copying [messages.template](/ufal/lindat-dspace/blob/lindat/utilities/project_helpers/bits/messages.template) into [dspace/modules/xmlui/src/main/webapp/i18n](/ufal/lindat-dspace/tree/lindat/dspace/modules/xmlui/src/main/webapp/i18n)
 
 The rest of the UI strings are in javascript files, currently each of the files carries its dictionary. Search for i18n.load and provide your own translation either replace the old ones or add a new i18n.load("LOC"... call the files can be [[overlaid|Overlays]].
 ```
