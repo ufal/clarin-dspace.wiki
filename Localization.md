@@ -15,9 +15,8 @@ The rest of the UI strings are in javascript files, currently each of the files 
 ./dspace-xmlui/src/main/webapp/themes/UFAL/lib/bootstrap/js/ufal.min.js
 ```
 
- Potrebujes messages https://github.com/ufal/lindat-dspace/blob/227cb6d923a44c78489c03e85610e81a8251cda6/dspace/modules/xmlui/src/main/webapp/i18n/messages_cs.xml. Obcas je mozny odpichnout se od neceho v https://github.com/DSpace/dspace-xmlui-lang/tree/master/src/main/webapp/i18n (ale neda se to rozumne "overlaynout" takze nakopirovat a pozmenit  dle potreb). Potrebujes pridat slovniky do .js (napr https://github.com/ufal/lindat-dspace/pull/459/files#diff-71deb263ce4444075851a970f9e41abeR17)
+If you have changed [input-forms.xml](/ufal/lindat-dspace/tree/lindat/dspace/config/input-forms.xml) you'll need to add message keys into them and put the values into messages.xml and messages_LOC.xml. If there are many changes you might try using [this gist](https://gist.github.com/kosarko/e1f88d88f9b84372de273b0388077a5b) that will replace the values in input-forms file you supply and writes a "messages" file, you can then paste the result into your messages.
 
-+ jestli maj zmeny v input_forms oproti nasemu, bude potreba customizovat messages (oboje)
 
 ## Translating static content
 statickych strankach e.g., deposit (edited)
