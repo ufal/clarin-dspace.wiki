@@ -53,3 +53,14 @@ If a license is already attached to the item a “Remove License” button will 
 ![](docs/images/detach_license.png)
 
 **If an Item’s meta-data is not consistent with the License attached to its bitstreams. Simply, detach the license from that item and update the license as describe above. This will make the data consistent every where.**
+
+Send email to someone on download
+----------------------------
+If you need to send an email when user downloads an item with the license, you'll have to edit `lr.cfg`. Add a property called `lr.download.email.cc.NAME` where `NAME` is the name of the license you see in admin/licenses, it is lowercased and spaces are replaced with underscores "_". The value of the property is a comma (,) separated list of email addresses.
+
+As an example, take license called "HamleDT 3.0 License Terms" the property will look like:
+```
+lr.download.email.cc.hamledt_3.0_license_terms = email@example.com,email2@example.com
+```
+
+lr.cfg is interpolated so you can use variables from local.properties. such as `${lr.hamledt.cc.email}`
