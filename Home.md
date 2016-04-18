@@ -31,6 +31,10 @@
 * [General](Repository Checklist)
 * [CLARIN](Clarin)
 
+# White-label
+
+* [Localization](Localization)
+
 # Notes
 
 * [Authorization Policies](Authorizations)
