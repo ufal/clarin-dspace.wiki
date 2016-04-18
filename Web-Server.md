@@ -8,14 +8,17 @@ If you've decided to go with Tomcat, you might find [psi-probe](https://github.c
 
 A common pitfall is a firewall blocking the communication between the web server and container.
 
-## Tomcat / Apache integration
+## Tomcat
+You might need to tweak the memory parameters your tomcat is run with. We have a modified (debian) init.d script similar to [this](https://gist.github.com/kosarko/ac6d9e26a078f17f4a2c) for tomcat8 and java8. It's not a production version, at least turn off the debug_opts. We used to run something similar for tomcat7 and java7. There were more memory options `-XX:PermSize=512m -XX:MaxPermSize=512m -XX:+DisableExplicitGC`
+
+### Tomcat / Apache integration
 
 * Additional information: [Connecting Tomcat with Apache](Connecting-Tomcat-with-Apache),
 [SUNScholar](http://wiki.lib.sun.ac.za/index.php/SUNScholar/Prepare_Ubuntu)
 
 There are several ways how to connect these two, see document above or google.
 
-## Tomcat / Nginx integration
+### Tomcat / Nginx integration
 
 Look at [Using-Nginx](Using-Nginx).
 
