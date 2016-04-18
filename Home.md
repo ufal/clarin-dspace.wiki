@@ -33,6 +33,7 @@
 
 # White-label
 
+* [Branding content] (Overlays)
 * [Localization](Localization)
 
 # Notes
