@@ -23,5 +23,7 @@ installation -> directory with lindat repository installation
 source -> cloned this project, local properties is a symlink to configs/local.properties
 ```
 
+# Where is OAI related configuration?
 
+E.g., adminEmail is at `https://github.com/ufal/lindat-dspace/blob/lindat/dspace-oai/src/main/java/org/dspace/xoai/services/impl/xoai/DSpaceRepositoryConfiguration.java#L60`
 
