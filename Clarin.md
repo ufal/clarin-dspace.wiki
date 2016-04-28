@@ -20,3 +20,12 @@ or for nginx
     rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=cmdi&handle=$2? redirect;
   }
 ```
+
+You can check it using
+
+```
+http://hdl.handle.net/11234/1-1548@format=cmdi
+
+curl -L -H "Accept: application/x-cmdi+xml"  https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1548
+```
+
