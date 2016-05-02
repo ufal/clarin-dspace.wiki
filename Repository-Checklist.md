@@ -80,6 +80,15 @@ RewriteCond %{QUERY_STRING} format=cmdi [NC]
 RewriteRule ^(.*)/xmlui/handle/(.*)$ https://%{HTTP_HOST}$1/oai/cite?metadataPrefix=cmdi&handle=$2 [L,R=301]
 ```
 
+You can check it using
+
+```
+http://hdl.handle.net/11234/1-1548@format=cmdi
+
+curl -L -H "Accept: application/x-cmdi+xml"  https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1548
+```
+
+
 For metadata suggester (location must match what is in `lr.autocomplete.solr.url`)
 ```
     location /repository/JSON/solr/ {
