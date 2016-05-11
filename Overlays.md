@@ -28,7 +28,10 @@ When you want to change the LINDAT/CLARIN logo for the logo of your institution,
     * bit cumbersome, because you'll have to name your logo `lindat-logo.png`
 * overlay the transformation file
     * after a bit of a search you find that the logo in the right hand navigation pane comes from [navigation.xsl](https://github.com/ufal/lindat-dspace/blob/lindat/dspace-xmlui/src/main/webapp/themes/UFAL/lib/xsl/core/navigation.xsl)
-    again you copy this file "keeping" its path. As before you edit this copy, you change the line starting with `<img alt="LINDAT/CLARIN logo"`
-    mainly the `src` attribute. Change it for example to `{$context-path}/themes/MY_THEME/images/my_logo.png`
+    again you copy this file "keeping" its path. As before you edit this copy, find the line starting with `<img alt="LINDAT/CLARIN logo"`
+    change the `src` attribute for example to `{$context-path}/themes/MY_THEME/images/my_logo.png`
+    change the `alt` attribute for example to `INSTITUTION logo`
+    also on the parent a-element change the `href` attributes URL to point to your institution.
+
     * in the `[dspace-source]/dspace/modules/xmlui/src/main/webapp/` directory create `themes/MY_THEME/images` and add you `my_logo.png` file
     * you have added a new file/directory with overlays
