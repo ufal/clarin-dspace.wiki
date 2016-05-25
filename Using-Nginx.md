@@ -5,7 +5,7 @@ Nginx doesn't support loading modules the way the Apache does - it doesn't suppo
 We have two crucial modules:
 - `ajp` Support for tomcat https://github.com/yaoweibin/nginx_ajp_module
 - `shib` Shibboleth support https://github.com/nginx-shib/nginx-http-shibboleth
-- `headers-more` For clearing Shibboleth headers ([[see below|Using-Nginx#Shibboleth]]) https://github.com/openresty/headers-more-nginx-module
+- `headers-more` For clearing Shibboleth headers ([[see below|Using-Nginx#shibboleth]]) https://github.com/openresty/headers-more-nginx-module
 
 The good documentation is on [Shibboleth module](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation)
 
