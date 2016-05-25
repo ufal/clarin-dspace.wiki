@@ -5,7 +5,7 @@ Nginx doesn't support loading modules the way the Apache does - it doesn't suppo
 We have two crucial modules:
 - `ajp` Support for tomcat https://github.com/yaoweibin/nginx_ajp_module
 - `shib` Shibboleth support https://github.com/nginx-shib/nginx-http-shibboleth
-- `headers-more` For clearing Shibboleth headers https://github.com/openresty/headers-more-nginx-module
+- `headers-more` For clearing Shibboleth headers ([[see below|Using-Nginx#Shibboleth]]) https://github.com/openresty/headers-more-nginx-module
 
 The good documentation is on [Shibboleth module](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation)
 
@@ -236,4 +236,38 @@ socket_mode=0660
 user=www-data
 stdout_logfile=/var/log/supervisor/shibresponder.log
 stderr_logfile=/var/log/supervisor/shibresponder.error.log
+```
+
+# Shibboleth
+to "enable" shibboleth you add a `shib_request /shibauthorizer` and depending on requestMapper in shibboleth2.xml session or particular user is enforced. **EXCEPT** this is prone the header spoofing. Instead prepare a file that first clears headers and only after that does a shib_request; include this file eg. `include shibboleth_auth`. There are some headers that need to be cleared in every case and others depending on your attribute-map.xml. If it is in your map you need to clear it.
+
+shibboleth_auth:
+```
+  1 #wildcards (Shib-*) not working                                                                                                                                                                                                                                            
+  2 more_clear_input_headers                                                                                                                                                                                                                                                   
+  3     Auth-Type                                                                                                                                                                                                                                                              
+  4     Shib-Application-Id                                                                                                                                                                                                                                                    
+  5     Shib-Assertion-01                                                                                                                                                                                                                                                      
+  6     Shib-Assertion-Count                                                                                                                                                                                                                                                   
+  7     Shib-Authentication-Instant                                                                                                                                                                                                                                            
+  8     Shib-Authentication-Method                                                                                                                                                                                                                                             
+  9     Shib-Authncontext-Class                                                                                                                                                                                                                                                
+ 10     Shib-Identity-Provider                                                                                                                                                                                                                                                 
+ 11     Shib-Session-Id                                                                                                                                                                                                                                                        
+ 12     Shib-Session-Index                                                                                                                                                                                                                                                     
+ 13     Remote-User;                                                                                                                                                                                                                                                           
+ 14                                                                                                                                                                                                                                                                            
+ 15 # Add your attributes here. They get introduced as headers                                                                                                                                                                                                                 
+ 16 # by the FastCGI authorizer so we must prevent spoofing.                                                                                                                                                                                                                   
+ 17 # get these from shibboleth attributes-map.xml                                                                                                                                                                                                                             
+ 18 # xmllint --xpath '//@id' /opt/shibboleth-sp/etc/shibboleth/attribute-map.xml | sed -e 's/ /\n/g' -e's/id=//g' -e "s/\"/'/g" | sort -u | paste -d" " -s                                                                                                                    
+ 19 more_clear_input_headers 'affiliation' 'assurance' 'cn' 'eduPersonOrgUnitDN' 'eduPersonStudyiProgramme' 'eduPersonStudySubject' 'entitlement' 'eppn' 'givenName' 'mail' 'o' 'ou' 'persistent-id' 'sn' 'telephoneNumber' 'unscoped-affiliation';                            
+ 20                                                                                                                                                                                                                                                                            
+ 21 # Require https and will redirect                                                                                                                                                                                                                                          
+ 22 if ($https != "on") {                                                                                                                                                                                                                                                      
+ 23   return 301 https://$http_host$request_uri;                                                                                                                                                                                                                               
+ 24 }                                                                                                                                                                                                                                                                          
+ 25                                                                                                                                                                                                                                                                            
+ 26 shib_request /shibauthorizer;                                                                                                                                                                                                                                              
+ 27                                      
 ```
