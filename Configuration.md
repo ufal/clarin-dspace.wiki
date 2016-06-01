@@ -43,7 +43,6 @@ You need to set up the hostname, baseUrl and oai url.
 
 ### Databases
 Database related configs:
-* db.name = postgres
 * db.maxidle = -1
 * db.schema =
 * db.maxwait = 5000
@@ -267,7 +266,6 @@ Can be left without changes
     * **?**
 * handle.prefix = 123456789
     * **?**
-* handle.resolvemetadata = true
 * loglevel.other=INFO
 * loglevel.dspace=INFO
 * handle.dir=${dspace.dir}/handle-server
