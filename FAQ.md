@@ -7,6 +7,14 @@ In case the item is already published, use Edit Item page.
 On Edit Item page select Item Bitstreams and click Upload a new Bitstream. Fill the local server form field.
 
 Note: You have to be an administrator to be able to do this because of security and the actual workflow.
+Note2: You'll have to set a license
+
+# Adding files to items waiting for approval
+
+To add files to an item you are reviewing (you've already taken the task) select the submission, on the page where you can approve/curate/reject click "Edit metadata". You are in the "submission" process now, go to upload step.
+
+If you are an admin you can follow the same steps as above (>2GB uploads) and go to edit item page through control panel.
+
 
 # DiscoJuice shows a strange error disco-juice.html?cid=0
 
