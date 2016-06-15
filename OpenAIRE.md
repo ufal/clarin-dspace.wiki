@@ -74,6 +74,7 @@ Links
 -----
 
 -   http://validator.openaire.eu/ to register and check the repository
+    - (2016-06-15) to register you need your repository to be in re3data https://www.openaire.eu/validator/populateDoarList.action?mode=re3data
 -   https://wiki.duraspace.org/display/DSDOC4x/OAI+2.0+Server\#OAI2.0Server-OpenAIREcompliance OpenAIRE authority control addon
 -   https://guidelines.openaire.eu/wiki/OpenAIRE\_Guidelines:\_For\_Data\_Archives guidelines
 -   https://www.openaire.eu/open-access-info/open-access-in-fp7-seventh-research-framework-programme more information link from submission step
