@@ -2,8 +2,9 @@
 
 First, copy the file into the server where the repository is hosted. 
 
-If the item is still in the submission workflow process then locate the submission from the Control Panel, Unfinished Submissions and edit the item. You should be able to upload files including uploading using local path on the server if you are admin.
-In case the item is already published, upload files in Edit Item page using the local path as above.
+If the item is still in the submission process (in user's workspace) then locate the submission from the Control Panel, Unpublished Items and edit the item. 
+In case the item is already published, use Edit Item page.
+On Edit Item page select Item Bitstreams and click Upload a new Bitstream. Fill the local server form field.
 
 Note: You have to be an administrator to be able to do this because of security and the actual workflow.
 
