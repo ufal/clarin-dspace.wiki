@@ -17,7 +17,9 @@ We are using Ubuntu LTS version.
   - for tomcat8: 8.0.21 is tested, 8.0.32 not working (http://bz.apache.org/bugzilla/show_bug.cgi?id=58999), 8.0.35 seems ok
 * maven (>=3.0.5)
 * make
+* wget, xmllint, xsltproc, unzip (these are used in one some of the admin scripts)
 * apache/nginx
+
 
 mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware)
 
