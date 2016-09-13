@@ -148,10 +148,12 @@ emails.
 ### GA Setting
 * lr.ga.analytics.key.file = ${dspace.dir}/config/ga.api.key.p12
     * Make sure to copy the real API key file to this location upon first installation
+    * If you leave this empty, the link to 'statistics-google' won't be generated in the navigation menu [#535](https://github.com/ufal/lindat-dspace/issues/535)
 * lr.ga.analytics.profile.id = 52779327
 * lr.ga.analytics.account.email = 144418224547@developer.gserviceaccount.com
 * xmlui.google.analytics.key =
-    * **?**
+    * this variable is used by default DSpace GA implementation
+    * leave empty
 
 
 ### Backups
