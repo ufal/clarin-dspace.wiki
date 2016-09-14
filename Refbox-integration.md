@@ -1,6 +1,10 @@
 ## Refbox?
 
-[#359](https://github.com/ufal/lindat-dspace/issues/359) [#233](https://github.com/ufal/lindat-dspace/issues/233), link to sources
+A box to display repository-service integration:
+
+![](docs/images/refbox.png)
+
+[#359](https://github.com/ufal/lindat-dspace/issues/359) [#233](https://github.com/ufal/lindat-dspace/issues/233), part of [lindat-common](https://github.com/ufal/lindat-common)
 
 ## Basic configuration
 in local metadata registry (where kontext and pmltq are in featured.services above)
