@@ -17,3 +17,10 @@
 Now you are in the submission workflow. Modify the metadata you want changed (e.g. title), add the bitstreams of this new version and finish the submission as usual.
 
 [[/docs/images/modify-submission-screenshot.png]]
+
+## Technical details
+AddNewVersionAction is responsible for copying the metadata to the new version, it should clean those that are version specific (dates, provenance, replaces/replacedby relations), it adds a note for the review saying this is a version of a previously submitted item and it adds replaces field [#503](https://github.com/ufal/lindat-dspace/issues/503).
+
+When item is approved to be entered InstallItem adds automatically generated metadata. If the installed item has dc.relation.replaces field, if this field points to an item in the repository and if this replaced item does not already contain replaced by field, the installed item's handle is added as replaced by. If the replaced item already has a replaced by field this is left intact and a warning is logged.
+
+Only a submitter can add new versions of "his" items. Administrators/editors can modify replaces/replaced by in extra metadata step or in edit item
