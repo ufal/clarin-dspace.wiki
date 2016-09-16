@@ -61,12 +61,12 @@ Internally it uses rest api call to obtain json such as the following (shortened
 There are two featured services and both of them have links (shown in the dropdown list) to subsets of the data. The available services, their url and description are defined in a configuration file. Association between an item and a service happens by adding specific metadata fields. This is possible through UI (see sections below).
 
 ## Basic configuration
-in local metadata registry (where kontext and pmltq are in featured.services above)
+The featured services are configured in two places:
 
-174 local.featuredService.kontext Links to data in kontext
+1. configuration file `lr.cfg`
+2. metadata schema definitions
 
-175 local.featuredService.pmltq Links to data in PML-TQ
-
+In `lr.cfg` you list all the services, their names, urls and descriptions. For example:
 ```
 ###############
 #
@@ -81,7 +81,17 @@ featured.service.pmltq.fullname = PML-TQ
 featured.service.pmltq.url = https://lindat.mff.cuni.cz/services/pmltq/
 featured.service.pmltq.description = Tool for searching and browsing treebanks online
 ```
+The line `featured.services = ` is a comma separated list which defines sort of aliases for the service names. These are used on the next lines and in the second part (metadata schema definitions) of configuration.
+The schema for the rest of the lines is `featured.service.ALIAS.{fullname,url,description}`, where ALIAS is one from the `featured.services = ` line.
 
+The other part of configuration is in one of the metadata registries (the one called local). You need to create a new field for each alias.
+
+For the example we have here, there are fields called:
+```
+local.featuredService.kontext
+local.featuredService.pmltq
+```
+The schema is `local.featuredService.ALIAS` where alias is the string defined in the `lr.cfg` file above. You can add these fields through UI (xmlui/admin/metadata-registry) or define them in [local-types.xml](https://github.com/ufal/lindat-dspace/blob/lindat/dspace/config/registries/local-types.xml) and reimport the file with `bin/dspace`.
 
 ## UI
 
