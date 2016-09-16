@@ -1,8 +1,3 @@
-{{toc}}
-
-Metadata info
-=============
-
 Required
 --------
 
@@ -19,14 +14,14 @@ During the submission we require that the user provides at least the following i
 * Content information - type of media (eg. text/audio/…), (if applicable) further classification of the resource (eg. onthology/thesaurus for lexical conceptual resources)
 * Size information - size in bytes/words/n-grams/… (if applicable)
 
-From these we are currently able to provide description of the resource as required by the (minimal) metashare schema (<http://www.meta-net.eu/meta-share/metadata-schema>) and/or our CMDI profile (schema) - <http://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/profiles/clarin.eu:cr1:p_1349361150622/xsd>
+From these we are currently able to provide description of the resource as required by the (minimal) metashare schema (<http://www.meta-net.eu/meta-share/metadata-schema>) and/or our CMDI profile (schema) - <http://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/profiles/clarin.eu:cr1:p_1403526079380/xsd> (or <http://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/profiles/clarin.eu:cr1:p_1349361150622/xsd>)
 
 OAI-PMH
 -------
 
 The Open Archives Initiative goal is to ease access to material on the Web. They decided to do so by devising a protocol that enables **Data providers** (web servers/repositories owners) to expose their “data about data” (metadata). The exposure happens in a way that allows **Service providers** to programmatically retrieve (**harvest**) these metadata and build some value added services on top of them (ie. adding them to a larger, searchable, collection). The protocol is called [Open Archives Initiative Protocol for Metadata Harvesting](http://www.openarchives.org/OAI/openarchivesprotocol.html) (OAI-PMH).
 
-The *service providers* issue HTTP requests to *data providers* and receive XML responses. The protocol does not define a format (schema?) for the metadata. It is up to particular *Data* and *Services* providers to come up with format that suits their needs. A *Data provider* can even offer more formats. However, among these formats, for interoperability purposes, there must be unqualified [[Metadata\_info\#Dublin Core|Dublin Core]].
+The *service providers* issue HTTP requests to *data providers* and receive XML responses. The protocol does not define a format (schema?) for the metadata. It is up to particular *Data* and *Services* providers to come up with format that suits their needs. A *Data provider* can even offer more formats. However, among these formats, for interoperability purposes, there must be unqualified [Dublin Core](Metadata_info#Dublin Core).
 
 As from the point of view of this project, we want to (have to?) be roles - Data and Service provider. We should support [Meta-share](Metadata_info#Meta-share) schema and also offer metadata in [cmdi](Metadata_info#cmdi) format.
 
