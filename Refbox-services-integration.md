@@ -95,8 +95,20 @@ The schema is `local.featuredService.ALIAS` where alias is the string defined in
 
 ## UI
 
-there's a group with permission to manage...
+After finishing the configuration it's possible to indicate the presence of an item in a service. This is done by filling the `local.featuredService.ALIAS` metadata for that item. When you are viewing an item you can click edit item and go to "Services" tab. There you can add keys and values. In the example case the keys are language names (eg. "Dutch") and the value is link to the Dutch data in the service (eg. "http://lindat.mff.cuni.cz/services/kontext/run.cgi/first_form?corpname=hamledt_30_nl_a"). This tab is available to administrators and to members of group "Service Managers" 
 
 ## Adding new service
 
-example...
+Let's add a service called "NeW service" alongside already defined services. We'll choose an alias "newservice".
+
+1. Modify `lr.cfg`, add new alias
+`featured.services = pmltq,kontext,newservice`
+2. add the rest of the definitions in `lr.cfg`
+```
+...
+featured.service.newservice.fullname = NeW service
+featured.service.newservice.url = http://example.com/newservice
+featured.service.newservice.description = This is a great new service
+```
+3. as an administrator login to the repository, go to xmlui/admin/metadata-registry and edit the local registry. The element name is featuredService, the qualifier is newservice. After confirming the list should contain local.featuredService.newservice
+4. view an item, click edit, click services tab. You should already see a form for "NeW service", fill it out.
