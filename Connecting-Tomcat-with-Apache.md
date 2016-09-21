@@ -3,70 +3,55 @@
 There are several possibilities how to connect tomcat and apache. These include
 
 * mod_jk
-* [mod_proxy_html](https://httpd.apache.org/docs/2.4/mod/mod_proxy_http.html)
-* [mod_proxy_ajp](https://httpd.apache.org/docs/2.4/mod/mod_proxy_ajp.html)
+* [mod_proxy](https://httpd.apache.org/docs/2.4/mod/mod_proxy.html)
+  * [mod_proxy_http](https://httpd.apache.org/docs/2.4/mod/mod_proxy_http.html)
+  * [mod_proxy_ajp](https://httpd.apache.org/docs/2.4/mod/mod_proxy_ajp.html)
 
-The general decision maker is that if it works for you, leave it. We have ajp in tomcat configured so why not to use mod_proxy_ajp which is easier to configure than mod_jk.
+mod_proxy (_ajp or _http) is easier to configure than mod_jk. We describe it below briefly.
 
 
-# ajp + mod_proxy_ajp configuration
+# Configuration with mod_proxy
 
-In apache just ProxyPass the requests (with `ajp://` or `http://` and a right port number)
+In apache it's just the matter of using ProxyPass (with either `ajp://` or `http://` and a right port number, these depend on what you configure in tomcat). Let's use ajp. Below the minimum configuration is shown, note there will be other configuration in thath file (eg. enabling shibboleth), also you should make oai available through http, so you also need to add ProxyPass to your :80 VirthualHost.
 
-sites-enabled/http-80
-```
-  4 <VirtualHost *:80>
-  
- 24     # put all to https except above
- 25   RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
- 
- 35   ProxyRequests off
- 36   ProxyTimeout 600
- 37
-
- 46   ProxyPass         /oai ajp://127.0.0.1:8009/repository/oai
- 47   ProxyPassReverse  /oai http://ufal-point-dev.ms.mff.cuni.cz/oai
-```
-
-sites-enabled/https-tomcat-6
+sites-enabled/https
 
 ```
-  4 <VirtualHost *:443>
-  5
- 
- 40     # do not act as a proxy - 2013/02/04 - jm
- 41   ProxyRequests Off
- 42   ProxyTimeout 600
- 43
- 45   ProxyPass /secure !
- 46   ProxyPass /Shibboleth.sso !
- 47
- 48   ProxyPass         / ajp://127.0.0.1:8009/
- 49   ProxyPassReverse  / http://ufal-point-dev.ms.mff.cuni.cz/
- 50
+<VirtualHost *:443>
+...
+ ProxyRequests Off
+ ProxyTimeout 600
 
-114   <LocationMatch "/.*/xmlui/shibboleth-login">
-115     AuthType shibboleth
-116     ShibRequireSession On
-117     ShibUseHeaders On
-118     require valid-user
-119   </LocationMatch>
+ ProxyPass         / ajp://127.0.0.1:8009/
+ ProxyPassReverse  / http://ufal-point-dev.ms.mff.cuni.cz/
+...
 ```
 
-and in tomcat enable the AJP or HTTP connector
+In [tomcat](http://tomcat.apache.org/tomcat-8.0-doc/config/index.html) `server.xml` enable the [AJP Connector](http://tomcat.apache.org/tomcat-8.0-doc/config/ajp.html) (or [HTTP Connector](http://tomcat.apache.org/tomcat-8.0-doc/config/http.html)). Example configuration of tomcat usually has a HTTP Connector available on port 8080 and AJP on 8009. Your server.xml should contain lines simmilar to these below.
 
-server.xml
+
+Top level server element.
+```
+<Server port="8005" shutdown="XXX">
+```
+
+AJP Connector listening on port 8009.
+```
+<Connector address="127.0.0.1" port="8009" protocol="AJP/1.3" enableLookups="false" URIEncoding="UTF-8" />
+```
 
 ```
- 18 <Server port="8005" shutdown="XXX">
+<Engine name="Catalina" defaultHost="localhost" jvmRoute="ajp13_worker">
+```
 
- 43    <Connector address="127.0.0.1" port="8009" protocol="AJP/1.3" enableLookups="false" URIEncoding="UTF-8" />
+Default host allows loading of webapps (manager, probe) from webapps directory (relative to CATALINA_BASE)
+```
+<Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="true" xmlValidation="false" xmlNamespaceAware="false">
+```
 
- 45     <Engine name="Catalina" defaultHost="localhost" jvmRoute="ajp13_worker">
-
- 49       <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="true" xmlValidation="false" xmlNamespaceAware="false">
- 
- 84   <Context path="/repository/xmlui" docBase="/xxx/dspace-1.8.2/webapps/xmlui" reloadable="true" cachingAllowed="false" allowLinking="true" />
+A context for each of the webapps that's part of the repository ([details](https://github.com/ufal/lindat-dspace/wiki/Installation#update-tomcat-configuration))
+```
+<Context path="/repository/xmlui" docBase="/xxx/dspace-1.8.2/webapps/xmlui" reloadable="true" cachingAllowed="false" allowLinking="true" />
 ```
 
 
