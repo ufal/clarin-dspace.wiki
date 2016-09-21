@@ -70,6 +70,8 @@ db.maxconnections (local.properties) + hibernate.c3p0.max_size (hibernate.cfg.xm
 
 ## Web server rewrites/redirects
 
+This section contains the necessary rewrites/redirects, it's a mix of apache and nginx configs that should provide the general idea. Depending on your settings you might need to change the ports/paths/hostnames.
+
 For accept header cmdi and query string format=cmdi.
 In apache it's as follows:
 ```
@@ -88,8 +90,11 @@ http://hdl.handle.net/11234/1-1548@format=cmdi
 curl -L -H "Accept: application/x-cmdi+xml"  https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1548
 ```
 
+If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
-For metadata suggester (location must match what is in `lr.autocomplete.solr.url`)
+
+Metadata suggester configuration (location must match what is in `lr.autocomplete.solr.url`) for nginx. Where `lr.autocomplete.solr.url=${dspace.baseUrl}/JSON/solr/` and baseUrl ends with `/repository`
+
 ```
     location /repository/JSON/solr/ {
       rewrite /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
