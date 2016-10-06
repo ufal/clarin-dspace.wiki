@@ -267,7 +267,9 @@ Can be left without changes
 * handle.canonical.prefix = http://hdl.handle.net/
     * **?**
 * handle.prefix = 123456789
-    * **?**
+    * in case you are managing only one prefix, it should be ok to set this to that prefix. It will get used for example when you create the first community.
+    * in other cases either set it to the prefix you consider "default", or leave it at the example value
+    * see [#563](https://github.com/ufal/lindat-dspace/issues/563)
 * loglevel.other=INFO
 * loglevel.dspace=INFO
 * handle.dir=${dspace.dir}/handle-server
