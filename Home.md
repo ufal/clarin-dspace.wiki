@@ -48,3 +48,6 @@
 # User Documentation
 * [Versioning Guide](New-Version-Guide)
 * [[Sharing a submission]]
+
+# Development
+* [[Best practices]]
