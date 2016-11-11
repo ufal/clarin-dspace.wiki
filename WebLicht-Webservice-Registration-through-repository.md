@@ -16,7 +16,7 @@ Prerequisites before submitting a new service to repository
 * pre-reserve a handle for the submission
   * guess what the handle of your submission will be
   * or register one through handle management
-  * or enable the reserve PID in a submission feature (introduced in #414)
+  * or enable the reserve PID in a submission feature (introduced in [#414](https://github.com/ufal/clarin-dspace/issues/414))
 * CMDI file ~~+ WSDL files~~ (publicly available) describing the service
   * Easily create the CMDI file by cloning a CMDI of an existing service in [Comet](http://weblicht.sfs.uni-tuebingen.de/comet/)
   * write any fake URL in the WSDL field, it is not being used any more
