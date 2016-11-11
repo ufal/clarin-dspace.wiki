@@ -11,8 +11,9 @@ Repository Prerequisites
 
 Prerequisites before submitting a new service to repository
 * working service
-* CMDI file ~~+ WDSL files~~ (publicly available) describing the service
+* CMDI file ~~+ WSDL files~~ (publicly available) describing the service
   * Easily create the CMDI file by cloning a CMDI of an existing service in [Comet](http://weblicht.sfs.uni-tuebingen.de/comet/)
+  * write any fake URL in the WSDL field, it is not being used any more
 
 Submitting a new service to repository
 * be admin
