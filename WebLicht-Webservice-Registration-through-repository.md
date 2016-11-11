@@ -11,14 +11,16 @@ Repository Prerequisites
 
 Prerequisites before submitting a new service to repository
 * working service
-* CMDI file + WDSL files (publicly available) describing the service
+* CMDI file ~~+ WDSL files~~ (publicly available) describing the service
+  * Easily create the CMDI file by cloning a CMDI of an existing service in [Comet](http://weblicht.sfs.uni-tuebingen.de/comet/)
 
 Submitting a new service to repository
 * be admin
 * submit, choose special collection during Community selection
 * Check private + have CMDI admin options
-* upload cmdi
-
+* pre-reserve the handle and update it in the CMDI file
+* upload CMDI (with a .cmdi suffix -- needed?)
+* publish the record and check that it gets published in the OAI set of the Weblicht services and harvested by Weblicht
 
  
  
