@@ -50,4 +50,5 @@
 * [[Sharing a submission]]
 
 # Development
+* [[Code contributions]]
 * [[Best practices]]
