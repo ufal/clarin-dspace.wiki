@@ -3,15 +3,16 @@
 * http://weblicht.sfs.uni-tuebingen.de/weblichtwiki/index.php/WebLicht_Webservice_Registration
 * http://weblicht.sfs.uni-tuebingen.de/weblichtwiki/index.php/Making_the_CMDI_Metadata_Harvestable
 
-Repository Prerequisites
+###Repository Prerequisites
 * specific collection for these services
 * remove Submitters from Assign Roles in Edit Collection so it does not get displayed as an option to non-admin users
 ![Edit handle](docs/images/collection_weblich_submitters.png)
 * register the Weblicht collection accessible via OAI-PMH in centre registry (http://weblicht.sfs.uni-tuebingen.de/weblichtwiki/index.php/Making_the_CMDI_Metadata_Harvestable)
   * You can get the set id using ListSets OAI-PMH verb, eg. https://lindat.mff.cuni.cz/repository/oai/request?verb=ListSets
+  * As the `WebServicesSet` use the collection ID in DSpace:
+![WebServicesSet](docs/images/collection_weblich_WebServicesSet_ID.png)
 
-
-Prerequisites before submitting a new service to repository
+###Prerequisites before submitting a new service to repository
 * working service
 * pre-reserve a handle for the submission
   * guess what the handle of your submission will be
@@ -23,7 +24,7 @@ Prerequisites before submitting a new service to repository
   * the CMDI file should have a .cmdi suffix
   * put the pre-reserved handle into the CMDI file
 
-Submitting a new service to repository as admin
+###Submitting a new service to repository as admin
 * start new submission, choose community & collection prepared in prerequisites
 * In "Basic step" of submission check hidden from search & check that a cmdi file will be uploaded
 ![Edit handle](docs/images/hidden_plus_cmdi.png)
