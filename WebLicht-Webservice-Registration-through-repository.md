@@ -4,7 +4,7 @@
 * http://weblicht.sfs.uni-tuebingen.de/weblichtwiki/index.php/Making_the_CMDI_Metadata_Harvestable
 
 ###Repository Prerequisites
-* specific collection for these services
+* create specific collection for these services
 * remove Submitters from Assign Roles in Edit Collection so it does not get displayed as an option to non-admin users
 ![Edit handle](docs/images/collection_weblich_submitters.png)
 * register the Weblicht collection accessible via OAI-PMH in centre registry (http://weblicht.sfs.uni-tuebingen.de/weblichtwiki/index.php/Making_the_CMDI_Metadata_Harvestable)
@@ -14,7 +14,7 @@
 
 ###Prerequisites before submitting a new service to repository
 * working service
-* pre-reserve a handle for the submission
+* pre-reserve a handle for the submission (not strictly necessary, see below)
   * guess what the handle of your submission will be
   * or register one through handle management
   * or enable the reserve PID in a submission feature (introduced in [#414](https://github.com/ufal/clarin-dspace/issues/414))
@@ -32,5 +32,8 @@
 * in the upload step upload the CMDI file. The file should have .cmdi suffix, it won\'t show in the list of files.
 * publish the record and check that it gets published in the OAI set of the Weblicht services and harvested by Weblicht
 
- 
- 
+###If you don't pre-reserve a handle for the submission
+You might not have a handle before you create the submission. In this case, you can adapt the steps above like this:
+* put a fake temporary handle in the CMDI file
+* after creating the submission, edit the CMDI file, putting in the new handle
+* delete and reupload the new CMDI file (under "Edit item" -> "Item bitstreams"); make sure you select the "Metadata files" bundle in the upload form.
