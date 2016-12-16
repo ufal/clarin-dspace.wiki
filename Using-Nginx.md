@@ -241,6 +241,8 @@ stderr_logfile=/var/log/supervisor/shibresponder.error.log
 # Shibboleth
 to "enable" shibboleth you add a `shib_request /shibauthorizer` and depending on requestMapper in shibboleth2.xml session or particular user is enforced. **EXCEPT** this is prone the header spoofing. Instead prepare a file that first clears headers and only after that does a shib_request; include this file eg. `include shibboleth_auth`. There are some headers that need to be cleared in every case and others depending on your attribute-map.xml. If it is in your map you need to clear it.
 
+**2016-12-14: For any of this to work with recent versions of the https://github.com/nginx-shib/nginx-http-shibboleth module, add `shib_request_use_headers on`** (see line 27 below).
+
 shibboleth_auth:
 ```
   1 #wildcards (Shib-*) not working                                                                                                                                                                                                                                            
@@ -268,6 +270,7 @@ shibboleth_auth:
  23   return 301 https://$http_host$request_uri;                                                                                                                                                                                                                               
  24 }                                                                                                                                                                                                                                                                          
  25                                                                                                                                                                                                                                                                            
- 26 shib_request /shibauthorizer;                                                                                                                                                                                                                                              
- 27                                      
+ 26 shib_request /shibauthorizer;
+ 27 shib_request_use_headers on;                                                                                                                                                                                                                                              
+ 28                                      
 ```
