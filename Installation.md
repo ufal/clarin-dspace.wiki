@@ -23,10 +23,10 @@ Windows users should read [this](Working on Windows).
 
 ## Clone LINDAT DSpace from Git
 
-Clone <https://github.com/ufal/lindat-dspace.git> repository branch ```lindat``` for read-only access.
+Clone <https://github.com/ufal/lindat-dspace.git> repository branch ```clarin``` for read-only access.
 
 ```
-git clone https://github.com/ufal/lindat-dspace.git -b lindat $DSPACE_SOURCE_DIRECTORY
+git clone https://github.com/ufal/lindat-dspace.git -b clarin $DSPACE_SOURCE_DIRECTORY
 ```
 
 ## Directory structure
