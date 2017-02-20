@@ -14,6 +14,8 @@ Different web servers look for different http headers; you need to set the heade
 
 Other variable you need to set is the `lr.XSendFilePathPrefix`. The interpretations depends again on the web server used. In case of nginx this is the internal location you'll configure; in case of apache this is the file path you'll allow. In either case the PathPrefix somehow corresponds to assetstore directory.
 
+So far we've only used one assetstore.
+
 ## Examples
 
 ### Nginx
@@ -22,16 +24,27 @@ In the top server element you need to create a new location
 ```
 location /xsendfile/ {
     internal;
-    alias /installations/dspace/assetstore/;
+    alias /opt/lindat-dspace/installation/assetstore/;
 }
 
 ```
 and in `local.properties` you'll have
 ```
-XSendFileHeader = X-Accel-Redirect
-XSendFilePathPrefix = /xsendfile/
+lr.XSendFileHeader = X-Accel-Redirect
+lr.XSendFilePathPrefix = /xsendfile/
 ```
 where `/xsendfile/` is the internal location you've created - an alias for your installation's assetstore
 
 ### Apache
+
+Make sure you have mod-xsendfile installed and enabled (`aptitude install libapache2-mod-xsendfile`, `a2enmod`). Inside VirtualHost
+```
+XSendFile On
+XSendFilePath /opt/lindat-dspace/installation/assetstore/
+```
+And the properties:
+```
+lr.XSendFileHeader = X-SENDFILE
+lr.XSendFilePathPrefix = /opt/lindat-dspace/installation/assetstore/
+```
 
