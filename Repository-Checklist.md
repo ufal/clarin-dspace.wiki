@@ -95,12 +95,18 @@ If the query string is not working try what's suggested in [#543](https://github
 
 Metadata suggester configuration (location must match what is in `lr.autocomplete.solr.url`) for nginx. Where `lr.autocomplete.solr.url=${dspace.baseUrl}/JSON/solr/` and baseUrl ends with `/repository`
 
+Nginx:
 ```
     location /repository/JSON/solr/ {
       rewrite /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
 
       proxy_pass http://localhost:8088;
     }
+```
+apache (VirtualHost)
+```
+RewriteEngine On
+RewriteRule /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 [L,PT]
 ```
 
 OAI-PMH must be available on http.
