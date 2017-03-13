@@ -8,6 +8,14 @@ ant -version
 
 ## Postgresql
 The software uses two databases and connects as specified user through localhost with password. Rights to restart the server are necessary; usually the max_conn_limit is set different from defaults
+
+
+### version
+run as user postgres, e.g.:
+```
+sudo -u postgres psql -c 'select version()'
+```
+
 ### creating dbs
 either:
 * allow the access to the `postgres` superuser
@@ -19,12 +27,6 @@ either:
 psql --password --username=dspace -h 127.0.0.1 -c '\d' dspace
 ```
 dspace is both the dbname and the username
-
-### version
-run as user postgres, e.g.:
-```
-sudo -u postgres psql -c 'select version()'
-```
 
 ## jdk
 
@@ -60,7 +62,7 @@ With either you'll need several modules enabled (with nginx this means recompili
 
 You'll need
 * ssl
-* shibboleth-sp (if you need federated auth, you need this if you are aming for CLARIN center)
+* **shibboleth-sp** (if you need federated auth, you need this if you are aming for CLARIN center)
    * with nginx you'll be [building it from sources](Building-Shibboleth-with-FastCGI-support) along with [nginx modules](Using-Nginx)
    * with apache you might avoid that if there is mod-shib2 available for your distribution
    * in either case you need to configure it. Ideally becoming a member of your national federation. As a minimum configure it to use the dummy/test idp at https://www.testshib.org/
