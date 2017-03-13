@@ -7,22 +7,24 @@ ant -version
 ```
 
 ## Postgresql
-The software uses two databases... user/superuser...
-create
-connect
-restart
-config
+The software uses two databases and connects as specified user through localhost with password. Rights to restart the server are necessary; usually the max_conn_limit is set different from defaults
+### creating dbs
+either:
+* allow the access to the `postgres` superuser
+* give createdb rights to (dspace) db user
+* create the dbs manually and grant rights to the (dspace) db user (see the [create_databases](https://github.com/ufal/clarin-dspace/blob/clarin/utilities/project_helpers/scripts/makefile#L253-L258) target)
+
+### Test connection via ip
+```
+psql --password --username=dspace -h 127.0.0.1 -c '\d' dspace
+```
+dspace is both the dbname and the username
 
 ### version
 run as user postgres, e.g.:
 ```
 sudo -u postgres psql -c 'select version()'
 ```
-
-### access test
-xxx
-connection test
-config
 
 ## jdk
 
@@ -69,4 +71,7 @@ To determine the version of nginx and to determine what parameters and modules w
 ```
 nginx -V
 ```
+
+## mail
+Prepare smtp name/ip[, username, password]
 
