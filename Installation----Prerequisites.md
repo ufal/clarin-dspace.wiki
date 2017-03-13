@@ -9,6 +9,7 @@ LINDAT/CLARIN server is virtual which can be migrated between two independent se
 We are using Ubuntu LTS version.
 
 # Basic Software
+Here's the software you'll need before you start installing our fork of dspace. If you need more verbose guide you can follow [DSpace installation guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware). This software is a fork of dspace, installing dspace itself is thus not required.
 
 * ant (>= 1.8.0 required)
 * postgresql (>=9.4 required)
@@ -20,9 +21,7 @@ We are using Ubuntu LTS version.
 * wget, xmllint, xsltproc, unzip (these are used in one some of the admin scripts)
 * apache/nginx
 
-
-mostly taken from [DSpace installation guide](https://wiki.duraspace.org/display/DSDOC5x/Installing+DSpace#InstallingDSpace-PrerequisiteSoftware)
-
+If you know what you're doing you can verify your setup with [[Prerequisites checklist]] or continue reading the sections below.
 
 # DSpace dependencies
 
