@@ -7,6 +7,16 @@ bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /tmp/import -m /tmp/m
 
 ## Directory structure
 
+```
+$ ls -R /tmp/import/
+/tmp/import/:
+1
+
+/tmp/import/1:
+contents         license.txt  metadata_local.xml
+dublin_core.xml  Makefile     moses.ini
+```
+
 ## Required metadata
 * for licensing to work put `dc.rights.uri`, `dc.rights` and `dc.rights.label` in your `dublin_core.xml`
   * these should match license uri, license name and license label of a defined license
