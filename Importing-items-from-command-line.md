@@ -1,4 +1,9 @@
 ## Command(s)
+```
+bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /tmp/import -m /tmp/mapfile
+```
+* `/tmp/mapfile` is an output file that'll be created
+* `/tmp/import` is a directory with structure described below
 
 ## Directory structure
 
