@@ -6,6 +6,7 @@ bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /tmp/import -m /tmp/m
 * `/tmp/import` is a directory with structure described below
 
 ## Directory structure
+At the moment this is pure [Simple Archive Format](https://wiki.duraspace.org/display/DSDOC5x/Importing+and+Exporting+Items+via+Simple+Archive+Format). Create the structure by hand or explore [this tool](https://wiki.duraspace.org/display/DSPACE/Simple+Archive+Format+Packager)
 
 ```
 $ ls -R /tmp/import/
