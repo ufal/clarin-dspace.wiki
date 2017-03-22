@@ -10,3 +10,4 @@ bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /tmp/import -m /tmp/m
 ## Required metadata
 * for licensing to work put `dc.rights.uri`, `dc.rights` and `dc.rights.label` in your `dublin_core.xml`
   * these should match license uri, license name and license label of a defined license
+* you'll want `dc.title` and `dc.type`
