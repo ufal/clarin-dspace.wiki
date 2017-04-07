@@ -11,8 +11,8 @@ Firstly, finding an eperson is done using "netid" (that's also a database column
 Attributes in the user profile (fname/lname) are updated from the attributes sent by IdPs.
 
 #### note1
-The search by email can find an eperson that already has a netid but different. Usually this means that user has an account with multiple idps and is using different organization than last time. But there are also idps that let you create an account without even verifying your email (we try to block those, when we find them).
-User is shown an error saying to either use the same idp as the last time and/or to contact the administrators.
+The search by email can find an eperson that already has a "netid" but the netid is different to the current one. Usually this means that user has an account with multiple IdPs and is using a different organization than the last time. But there are also IdPs that let you create an account without even verifying your email (we block these, see https://lindat.mff.cuni.cz/en/how-do-i-sign-up).
+An error is shown to the user saying to either use the same IdP as the last time and/or to contact the administrators of clarin-dspace.
 Administrators can **reset the netid** with a button click in the user profile (Access Control -> People...) if there are reasons for that.
 
 ### Creation
