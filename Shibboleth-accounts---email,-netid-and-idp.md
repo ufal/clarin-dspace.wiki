@@ -16,10 +16,10 @@ An error is shown to the user saying to either use the same IdP as the last time
 Administrators can **reset the netid** with a button click in the user profile (Access Control -> People...) if there are reasons for that.
 
 ### Creation
-If still no eperson found (but we have at least one of those attributes), eperson is created. If the newly created eperson has no email, display a form to fill it. User shouldn't be able to login until he verifies the email.
+If no eperson has been found (but we have at least one of eppn/eptid/mail attributes), a new eperson is created. If the newly created eperson has no email (mail attribute), clarin-dspace displays a form where the user has to manually fill it. A verification email with a link is sent to that email and the user cannot login before validating the email.
 
 ### No attributes released
-If neither of the attributes is present, display error message asking the user to write an email.
+If neither of the attributes is present, clarin-dspace displays an error message describing that the problem is not in clarin-dspace but in the user's IdP. The user is asked to write an email to his IdP.
 
 
 
