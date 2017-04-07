@@ -1,14 +1,14 @@
 ## The functionality
-For more details about [[Shibboleth]] visit the [[linked page|Shibboleth]], what's important in this section is that shibboleth adds user's attributes into the request headers.
+For more details about federated logins ([[Shibboleth]]) visit the [[linked page|Shibboleth]], what's important in this section is that Shibboleth adds user's attributes into the http request headers.
 
-EPerson (class that represents users of the repository) requires an email and the emails are unique (no two epersons have same email).
+EPerson (class that represents users in clarin-dspace) requires an email and emails must be unique (no two epersons can have the same email).
 
-With default settings shibboleth users are autoregistered (automatically created). The process of search/creation is described below:
+With default settings, federated users are autoregistered (automatically created). The process of search/creation is described below.
 
-### Search
-Try to find eperson by "netid" (that's a column name). The value is either `eppn[idp]` or `eptid[idp]`, where eppn or eptid are shibboleth attributes and idp is the entityid of the idp. If no existing user is found try to search for eperson by whatever is in the mail (see [[note1|Shibboleth-accounts---email,-netid-and-idp#note1]] below) attribute; this might "assign" shibboleth identity to a previously created local account.
+### Searching
+Firstly, finding an eperson is done using "netid" (that's also a database column name). The value is either `eppn[idp]` or `eptid[idp]` (eptid is equal to persistent-id in this context) where _eppn_ and _eptid _ are attributes sent by IdPs and _idp_ is the _entityid_ of an IdP. If no user is found using "netid", `mail` attribute is tried (see [[note1|Shibboleth-accounts---email,-netid-and-idp#note1]] below). If successful, it might "assign" a shibboleth identity to a previously created local account.
 
-The user profile (email/fname/lname) is kept up to date  based on shibboleth attributes.
+Attributes in the user profile (fname/lname) are updated from the attributes sent by IdPs.
 
 #### note1
 The search by email can find an eperson that already has a netid but different. Usually this means that user has an account with multiple idps and is using different organization than last time. But there are also idps that let you create an account without even verifying your email (we try to block those, when we find them).
