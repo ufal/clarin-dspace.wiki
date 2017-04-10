@@ -8,7 +8,7 @@ With default settings, federated users are autoregistered (automatically created
 ### Searching
 Firstly, finding an eperson is done using "netid" (that's also a database column name). The value is either `eppn[idp]` or `eptid[idp]` (eptid is equal to persistent-id in this context) where _eppn_ and _eptid _ are attributes sent by IdPs and _idp_ is the _entityid_ of an IdP. If no user is found using "netid", `mail` attribute is tried (see [[note1|Shibboleth-accounts---email,-netid-and-idp#note1]] below). If successful, it might "assign" a shibboleth identity to a previously created local account.
 
-Attributes in the user profile (fname/lname) are updated from the attributes sent by IdPs.
+Attributes in the user profile (e.g., first name, last name or even mail in most cases) are updated from the attributes sent by IdPs.
 
 #### note1
 The search by email can find an eperson that already has a "netid" but the netid is different to the current one. Usually this means that user has an account with multiple IdPs and is using a different organization than the last time. But there are also IdPs that let you create an account without even verifying your email (we block these, see https://lindat.mff.cuni.cz/en/how-do-i-sign-up).
