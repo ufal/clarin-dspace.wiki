@@ -21,5 +21,10 @@ If no eperson has been found (but we have at least one of eppn/eptid/mail attrib
 ### No attributes released
 If neither of the attributes is present, clarin-dspace displays an error message describing that the problem is not in clarin-dspace but in the user's IdP. The user is asked to write an email to his IdP.
 
+## Why this way?
+In short because we don't want to manage identities/accounts. The same email most of the times indeed means the same user, so you don't want to create a new account - that would not carry over the user history (e.g. completed submissions) - but you also don't want to pair "users" from two different idps automatically. The assumptions are a) that most of the users use only one idp (or at most two - university & homeless - so a message along the lines "use your another idp" should not be that confusing) and b) idp's don't change their entity ids regularly (because it's a hassle for everyone involved).
+
+Note that you still can get multiple accounts if a user has multiple idps and a different email with each one.
+
 
 
