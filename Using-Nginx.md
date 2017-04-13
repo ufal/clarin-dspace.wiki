@@ -14,7 +14,7 @@ See [this gist](https://gist.github.com/vidiecan/a342cd1ae74e4944e970) for compi
 ```shell
 #!/bin/bash
 
-NGINX_VERSION=1.11.13
+NGINX_VERSION=1.8.0
 OPENSSL=openssl-1.1.0e
 
 DIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
