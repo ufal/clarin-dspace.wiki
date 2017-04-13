@@ -9,7 +9,7 @@ We have two crucial modules:
 
 The good documentation is on [Shibboleth module](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation)
 
-See [this gist](https://gist.github.com/vidiecan/a342cd1ae74e4944e970) for compilation script (requires zlib-dev and libpcre3-dev installed e.g., by `apt install zlib1g zlib1g-dev libpcre3 libpcre3-dev`).
+See [this gist](https://gist.github.com/vidiecan/a342cd1ae74e4944e970) as an **example** for compilation script (requires zlib-dev and libpcre3-dev installed e.g., by `apt install zlib1g zlib1g-dev libpcre3 libpcre3-dev`).
 
 ```shell
 #!/bin/bash
