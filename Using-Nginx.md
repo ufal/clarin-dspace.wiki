@@ -15,7 +15,7 @@ See [this gist](https://gist.github.com/vidiecan/a342cd1ae74e4944e970) for compi
 #!/bin/bash
 
 NGINX_VERSION=1.8.0
-OPENSSL=openssl-1.1.0e
+OPENSSL=openssl-1.0.2k
 
 DIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
 pushd $DIR
