@@ -28,12 +28,12 @@
 
 # Checklist
 
-* [General](Repository Checklist)
+* [General](Repository-Checklist)
 * [CLARIN](Clarin)
 
 # White-label
 
-* [Branding content] (Overlays)
+* [Overlays] (Overlays)
 * [Localization](Localization)
 
 # Notes
