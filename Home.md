@@ -33,7 +33,7 @@
 
 # White-label
 
-* [Overlays] (Overlays)
+* [[Overlays]]
 * [Localization](Localization)
 
 # Notes
