@@ -1,6 +1,8 @@
 ## drive
 console.developers.google.com
 
+## social.cfg
+
 ## SocialConfig.java
 connectionFactories (clientId, clientSecret) for various providers (currently drive), provider bean
 
