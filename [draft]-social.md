@@ -1,6 +1,8 @@
 ## drive
 console.developers.google.com
 
+new project, add drive api, create credentials
+
 ## social.cfg
 
 ## SocialConfig.java
