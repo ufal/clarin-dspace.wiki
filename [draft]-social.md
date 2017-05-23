@@ -1,7 +1,7 @@
 ## drive
 https://console.developers.google.com
 
-new project, add drive api, create credentials
+new project, add drive api, create credentials. The redirect uri is `.../xmlui/connect/google`
 
 Get clientId and clientSecret
 
