@@ -20,3 +20,5 @@ Encryptors
 ## social.js
 
 ## jitpack.io
+
+## spring version
