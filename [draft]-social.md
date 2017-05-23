@@ -18,3 +18,5 @@ Encryptors
 ## UploadStep
 
 ## social.js
+
+## jitpack.io
