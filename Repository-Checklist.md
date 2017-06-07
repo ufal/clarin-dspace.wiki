@@ -90,6 +90,27 @@ http://hdl.handle.net/11234/1-1548@format=cmdi
 curl -L -H "Accept: application/x-cmdi+xml"  https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1548
 ```
 
+If you use *handle prefix from EPIC*,  the prefix should have the namespace handle fragments set correctly to be able to resolve `@format=cmdi`, see e.g., http://hdl.handle.net/0.NA/11858
+```
+<namespace>
+<template delimiter="@">
+<foreach>
+<if value="type" test="equals" expression="URL">
+<value data="${data}?${extension}"/>
+</if>
+<else>
+<if value="type" test="equals" expression="HS_ALIAS">
+<value data="${data}@${extension}"/>
+</if>
+<else>
+<value/>
+<else>
+</else>
+</foreach>
+</template>
+</namespace>
+```
+
 If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
 
