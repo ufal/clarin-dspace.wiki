@@ -53,7 +53,9 @@ Example configuration:
 lindat.pid.community.configurations = community=*,prefix=11858,type=epic,canonical_prefix=http://hdl.handle.net/,subprefix=1
 ```
 
-the @subprefix@ keyword is optional and can be used to generate prefixes of the form: <prefix>/<subprefix>-<handle>.
+the `subprefix` keyword is optional and can be used to generate prefixes of the form: &lt;prefix&gt;/&lt;subprefix&gt;-&lt;handle&gt;.
+
+With [#766](https://github.com/ufal/clarin-dspace/issues/766) the default (`community=*`) is used also for new collections and communties
 
 In LINDAT/CLARIN project the following subprefixes are used for new items starting from June 17th, 2014:
 
