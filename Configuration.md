@@ -21,6 +21,7 @@ There are some details at [[the PIDs page|PIDs-Persistent-Identifiers#new-handle
 * lr.pid.service.pass =
 * lr.pid.service.testPid =
 * lr.pid.community.configurations = community=*,prefix=99999,type=local,canonical_prefix=http://hdl.handle.net/
+  * see [[PIDs-Persistent-Identifiers#per-community-handle-prefix]]
 * lr.pid.resolvemetadata = true
 
 
