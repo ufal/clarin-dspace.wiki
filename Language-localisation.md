@@ -1,3 +1,5 @@
+### Localising your installation
+
 In localising clarin-dspace for a particular language, the following steps should be taken:
 
 1. Determine the two-letter locale language code (e.g., "de" for German).
@@ -10,9 +12,23 @@ In localising clarin-dspace for a particular language, the following steps shoul
 5. Set the locale parameter value in the last line of the JS messages file (e.g., `jQuery.i18n.load('de', messages)`;
 5. Update your front-end appropriately (if using lindat-common, you probably want to add a language flag icon and translated versions of your footer and header).
 6. Add the new locale to supported.locales in your local.properties.
-7. Make a git pull request to include your XML/JS message and license translations in the main clarin-dspace branch (https://github.com/ufal/clarin-dspace/wiki/Code-contributions).
+7. Make a git pull request to include your XML/JS message and license translations in the main clarin-dspace branch (https://github.com/ufal/clarin-dspace/wiki/Code-contributions). (You may want to omit message keys that are specific to your installation, such as those used only in your static HTML files.)
 
-When upgrading your clarin-dspace repository to a new release, there may be new messages (XML and/or JS) needing translation. You can check for missing translations with `check-message-translations.py`, using a locale argument:
+### Updating already localised installations
+
+If you already localised your system before release 2017.04(?), most of your localisation should still work. However, you will probably need to update your JS messages in line with the new messages*.js system:
+
+1. Create a JS message file (e.g., messages_de.js) (as described in step 2 above).
+2. Set the locale in your messages_de.js (as in step 4 above).
+3. Find all the i18n.load blocks in the other (non-message) JS files (e.g., dragndrop.js).
+4. Look in messages.js to find which keys correspond to the English strings (which were used as keys before).
+5. Replace the translations in messages_de.js with the appropriate ones from the other JS files.
+6. Delete the i18n.load blocks from the other JS files.
+7. Consider making a git pull request (as in step 7 above).
+
+### Checking for message key changes when upgrading
+
+When upgrading your clarin-dspace repository to a new release, there may be new or changed message keys (XML and/or JS) needing translation. You can check for missing translations with `check-message-translations.py`, using a locale argument:
 
 `$ python utilities/project_helpers/scripts/check-message-translations.py de`
 
