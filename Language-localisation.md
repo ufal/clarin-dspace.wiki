@@ -1,3 +1,5 @@
+**WARNING: These instructions are not applicable yet. They will apply with a release in the near future.**
+
 ### Localising your installation
 
 In localising clarin-dspace for a particular language, the following steps should be taken:
