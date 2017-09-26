@@ -65,10 +65,10 @@ review `$DSPACE_WORKSPACE/scripts/start_stack_example.sh` and `$DSPACE_WORKSPACE
 
 ### Update DSpace Configuration
 
-Create a copy of distribution config file inside `$DSPACE_WORKSAPCE/sources/` and name it _local.properties_
+Create a copy of distribution config file inside `$DSPACE_WORKSPACE/sources/` and name it _local.properties_
 
 ```
-cp $DSPACE_WORKSPACE/config/local.conf.dist $DSPACE_WORKSAPCE/sources/local.properties
+cp $DSPACE_WORKSPACE/config/local.conf.dist $DSPACE_WORKSPACE/sources/local.properties
 ```
 
 Update the _local.properties_ file and provide the required values (**list should be updated!**):
