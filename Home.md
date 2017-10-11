@@ -25,6 +25,7 @@
 * [Unit Testing](UnitTesting)
 * [Monitoring](https://github.com/ufal/lindat-monitoring)
 * [Debugging](Debugging)
+* [Piwik Cleaning](PiwikCleaning)
 
 # Checklist
 
