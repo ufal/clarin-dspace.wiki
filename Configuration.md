@@ -237,6 +237,11 @@ If you do not run your own piwik server set this to disabled. More details at [[
 * lr.tracker.api.auth.token =
 * lr.tracker.oai.site_id = 5
 * lr.tracker.bitstream.site_id = 5
+* lr.statistics.api.mode = direct
+  * mode is `direct` or `cached`
+  * `direct` is the pre [#770](https://github.com/ufal/clarin-dspace/pull/770) (https://github.com/ufal/lindat_piwik_reports) version
+* lr.statistics.api.cached.url = 
+  * endpoint of the https://github.com/ufal/lindat_piwik_reports project if `cached` mode is used
 * lr.statistics.api.url = https://ufal.mff.cuni.cz/piwik/
 * lr.statistics.api.auth.token =
 * lr.statistics.api.site_id = 5
