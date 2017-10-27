@@ -4,6 +4,13 @@ There are three trackers (site_ids) - oai, bitstreams and views (statistics.api)
 
 In piwik you have to create user(s) with auth token, that can read/write from these sites. And paste the tokens into the configuration.
 
+With [2017.04](https://github.com/ufal/clarin-dspace/releases/tag/2017.04) there are two new configuration options:
+* lr.statistics.api.mode = 
+  * mode is `direct` or `cached`
+  * `direct` is the pre [#770](https://github.com/ufal/clarin-dspace/pull/770) (https://github.com/ufal/lindat_piwik_reports) version
+* lr.statistics.api.cached.url = 
+  * endpoint of the https://github.com/ufal/lindat_piwik_reports project if `cached` mode is used
+
 ## access for dspace users
 If you want to enable access to piwik statistics create a group called "statistics_viewers" and add the users that should have access (hint. authenticated/anonymous group).
 
