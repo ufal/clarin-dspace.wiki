@@ -98,6 +98,10 @@ Add the following configuration in the server.xml in your tomcat's conf dir (eg.
 
 *Note 2:* Ensure Tomcat runs with ` -Dfile.encoding=UTF8` and/or  `<Connector ... URIEncoding="UTF-8" />`.
 
+*Note 3:* With tomcat8 `allowLinking` and `cachingAllowed` are no longer attributes of `Context` see https://tomcat.apache.org/migration-8.html#Web_application_resources
+
+*Note 4:* Some advise against defining `Context` in `server.xml` see https://tomcat.apache.org/tomcat-8.0-doc/config/context.html
+
 
 ### Update webserver Configuration
 
