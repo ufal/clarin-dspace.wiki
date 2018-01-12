@@ -1,4 +1,4 @@
-**WARNING: These instructions are not applicable yet. They will apply with a release in the near future.**
+**WARNING: These instructions apply for 2017.04 and newer releases.**
 
 ### Localising your installation
 
