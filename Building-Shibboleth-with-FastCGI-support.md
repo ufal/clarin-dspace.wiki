@@ -50,11 +50,11 @@ function get {
 }
 
 get log4shib 1.0.9 http://shibboleth.net/downloads/log4shib/latest/
-get xerces-c 3.1.2 http://mirror.hosting90.cz/apache/xerces/c/3/sources/
+get xerces-c 3.2.0 http://mirror.hosting90.cz/apache/xerces/c/3/sources/
 get xml-security-c 1.7.3 http://mirror.hosting90.cz/apache/santuario/c-library/
-get xmltooling 1.5.6 http://shibboleth.net/downloads/c++-opensaml/latest/
-get opensaml 2.5.5 http://shibboleth.net/downloads/c++-opensaml/latest/
-get shibboleth-sp 2.5.5 http://shibboleth.net/downloads/service-provider/latest/
+get xmltooling 1.6.3 http://shibboleth.net/downloads/c++-opensaml/latest/
+get opensaml 2.6.1 http://shibboleth.net/downloads/c++-opensaml/latest/
+get shibboleth-sp 2.6.1 http://shibboleth.net/downloads/service-provider/latest/
 
 
 function compile {
