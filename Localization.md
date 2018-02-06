@@ -1,4 +1,4 @@
-**These instructions apply to versions before 2017.04; for 2017.04 and later see also [[Language localisation]]**
+## These instructions apply to versions before 2017.04; for 2017.04 and later see also [[Language localisation]]
 
 The following sections describe steps that need to be taken in order to provide the repository in a different language. Basically the changes that were done in [#459](/ufal/lindat-dspace/pull/459) and [0e1454](/ufal/lindat-dspace/commit/0e1454f387d37d69fb2b71a29e3bf1a7b48a304e) minus the work in *.java and *.xsl files which internationalized missed strings.
 
