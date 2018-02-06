@@ -1,3 +1,5 @@
+**These instructions apply to versions before 2017.04; for 2017.04 and later see also [[Language localisation]]**
+
 The following sections describe steps that need to be taken in order to provide the repository in a different language. Basically the changes that were done in [#459](/ufal/lindat-dspace/pull/459) and [0e1454](/ufal/lindat-dspace/commit/0e1454f387d37d69fb2b71a29e3bf1a7b48a304e) minus the work in *.java and *.xsl files which internationalized missed strings.
 
 To jump start the translations it's worth checking whether upstream dspace was translated into the target language. See [dspace-xmlui-lang](https://github.com/DSpace/dspace-xmlui-lang/tree/master/src/main/webapp/i18n) project and/or [DSpace I18n support page](https://wiki.duraspace.org/pages/viewpage.action?pageId=19006307).
