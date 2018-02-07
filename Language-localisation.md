@@ -18,7 +18,7 @@ In localising clarin-dspace for a particular language, the following steps shoul
 
 ### Updating already localised installations
 
-If you already localised your system before release 2017.04(?), most of your localisation should still work. However, you will probably need to update your JS messages in line with the new messages*.js system:
+If you already localised your system before release 2017.04, most of your localisation should still work. However, you will probably need to update your JS messages in line with the new messages*.js system:
 
 1. Create a JS message file (e.g., messages_de.js) (as described in step 2 above).
 2. Set the locale in your messages_de.js (as in step 5 above).
@@ -30,10 +30,10 @@ If you already localised your system before release 2017.04(?), most of your loc
 
 ### Checking for message key changes when upgrading
 
-When upgrading your clarin-dspace repository to a new release, there may be new or changed message keys (XML and/or JS) needing translation. You can check for missing translations with `check-message-translations.py`, using a locale argument:
+When upgrading your clarin-dspace repository to a new release, there may be new or changed message keys (XML and/or JS) needing translation. You can check for missing translations with `check-message-translations.py`, specifying the target locale and (optionally, defaulting to en) source locale:
 
 `$ python utilities/project_helpers/scripts/check-message-translations.py de`
 
-There is also a script which checks for missing and superflous keys relative to what is referenced in the code (although this is not totally reliable since some keys are generated dynamically):
+There is also a script which checks for missing and superfluous keys relative to what is referenced in the code (although this is not totally reliable since some keys are generated dynamically):
 
 `$ python utilities/project_helpers/scripts/check-message-usages.py de`
