@@ -21,12 +21,12 @@ In localising clarin-dspace for a particular language, the following steps shoul
 If you already localised your system before release 2017.04(?), most of your localisation should still work. However, you will probably need to update your JS messages in line with the new messages*.js system:
 
 1. Create a JS message file (e.g., messages_de.js) (as described in step 2 above).
-2. Set the locale in your messages_de.js (as in step 4 above).
+2. Set the locale in your messages_de.js (as in step 5 above).
 3. Find all the i18n.load blocks in the other (non-message) JS files (e.g., dragndrop.js).
 4. Look in messages.js to find which keys correspond to the English strings (which were used as keys before).
 5. Replace the translations in messages_de.js with the appropriate ones from the other JS files.
 6. Delete the i18n.load blocks from the other JS files.
-7. Consider making a git pull request (as in step 7 above).
+7. Consider making a git pull request (as in step 8 above).
 
 ### Checking for message key changes when upgrading
 
