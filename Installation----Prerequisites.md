@@ -13,8 +13,8 @@ Here's the software you'll need before you start installing our fork of dspace. 
 
 * ant (>= 1.8.0 required)
 * postgresql (>=9.4 required)
-* jdk (>=1.7 required)
-* tomcat (>=7.0.30 required, for java8 >=7.0.50)
+* jdk (>=1.8 required)
+* tomcat (>=7.0.50)
   - for tomcat8: 8.0.21 is tested, 8.0.32 not working (http://bz.apache.org/bugzilla/show_bug.cgi?id=58999), 8.0.35 seems ok
 * maven (>=3.0.5)
 * make
