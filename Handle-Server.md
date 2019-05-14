@@ -18,6 +18,11 @@ DSpace supports local handle servers out of the box which means that if we buy a
 but do not set a passphrase or you would have hard time starting the handle server automatically
 
 * updated config.dct and sitebndl.zip with your prefix e.g., 11234
+* add the following into config.dct (between server_admins and replication_admins)
+```
+"storage_type" = "CUSTOM"
+"storage_class" = "org.dspace.handle.HandlePlugin"
+```
 * consider changing `"case_sensitive" = "no"`  to `"case_sensitive" = "yes"` to preserve case in [part identifiers](http://www.clarin.eu/faq/how-do-i-issue-part-identifier-epic-handle)
 * send sitebndl.zip to xxx@cnri.reston.va.us
 * access port 8000 where you installed the handle server, e.g., (http://lindat.mff.cuni.cz:8000, important information is stored in /opt/handle-server)
