@@ -26,7 +26,7 @@ Windows users should read [this](Working on Windows).
 Clone <https://github.com/ufal/lindat-dspace.git> repository branch ```clarin``` for read-only access.
 
 ```
-git clone https://github.com/ufal/lindat-dspace.git -b clarin $DSPACE_SOURCE_DIRECTORY
+git clone --recurse-submodules https://github.com/ufal/lindat-dspace.git -b clarin $DSPACE_SOURCE_DIRECTORY
 ```
 
 ## Directory structure
