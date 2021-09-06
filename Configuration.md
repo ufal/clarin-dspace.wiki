@@ -100,6 +100,7 @@ Database related configs:
     * url of the discovery feed handler
 * lr.aai.url = https://lindat.mff.cuni.cz/aai
     * Location of aai.js and discojuice libraries. You'll find more details at <https://github.com/ufal/lindat-aai-discovery>
+    * https://github.com/ufal/clarin-dspace/pull/982 shows an idea how to disable discojuice
 
 
 #### Show language option in profile
