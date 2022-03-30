@@ -129,6 +129,7 @@ apache (VirtualHost)
 RewriteEngine On
 RewriteRule /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 [L,PT]
 ```
+or do [#733](https://github.com/ufal/clarin-dspace/pull/733) instead
 
 OAI-PMH must be available on http.
 example defaul site from nginx conf:
