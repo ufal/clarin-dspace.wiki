@@ -1,5 +1,5 @@
 
-Read [Installation - Prerequisites](Installation----Prerequisites) before.
+Read [[Installation - Prerequisites|Installation----Prerequisites]] before.
 
 
 The following variables will be used in the following text:
@@ -15,11 +15,11 @@ export DSPACE_INSTALLATION_DIRECTORY=/opt/repository/installations
 
 ## Note for upgrading from lindat-repository (previous version based on DSpace 1.8.2)
 
-[Upgrading from lindat-repository](Upgrade From Lindat Repository) based on 1.8.2 version.
+[[Upgrading from lindat-repository|Upgrade From Lindat Repository]] based on 1.8.2 version.
 
 ## Note for Windows users
 
-Windows users should read [this](Working on Windows).
+Windows users should read [[this|Working on Windows]].
 
 ## Clone LINDAT DSpace from Git
 
