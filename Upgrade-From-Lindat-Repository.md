@@ -1,7 +1,7 @@
 # How to migrate
 
 1. backup your databases
-1. move local.conf directly to source directory to `local.properties`, diff and update it to the new local.conf version in `utilities/project_helpers/config/local.conf.dist`
+1. move local.conf in source directory root to `local.properties`, diff and update it to the new local.conf version from `utilities/project_helpers/config/local.conf.dist`
 1. starting/stopping is handled by {start,stop}_stack_example.sh which can be changed by renaming than to {start,stop}_stack.sh
 1. stop tomcat (if using the same version)
 1. deploy
