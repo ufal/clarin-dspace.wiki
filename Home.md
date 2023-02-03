@@ -56,3 +56,6 @@
 
 # Migration to DSpace7.2.1.
 * [[Migration to DSpace7.2.1.]]
+* Run DSpace7.2.1. in Docker
+* Start Matomo
+* Migration guide
