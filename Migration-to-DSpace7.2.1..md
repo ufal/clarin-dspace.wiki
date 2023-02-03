@@ -1,4 +1,4 @@
-## To update the DSpace to the CLARIN-DSpace this checklist must be done:
+This checklist must be done:
 ### Nginx
 - [ ] GÉANT Data Protection Code of Conduct redirection
 - [ ] Content negotiation
