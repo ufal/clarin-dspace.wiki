@@ -1,9 +1,25 @@
-### Dspace was run with following versions:
+## Overview
+This tutorial assumes using docker containers for deployment of dspace. Docker-compose files in this repository contain everything needed to start and run docker, including database, solr, matomo and backend. Angular front-end is contained in another repository.
+It was originally deployed on linux server with nginx and some simple configuration of nginx is necessary. 
+
+Currently dspace is run using docker-compose as follows:
+```
+docker-compose --env-file $ENVFILE -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
+docker-compose --env-file $ENVFILE -p dq-d7 -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
+```
+THIS MUST BE UPDATED TO BUILD IMAGES LOCALLY AND RUN LOCALLY, ABOVE COMMANDS PULL FROM DOCKER HUB
+
+Changes to configurations must be made, all of which are described on this page.
+
+### Versions:
+Dspace was run with following versions:
 - Linux Ubuntu 20.04.5 LTS
 - Docker version 20.10.23, build 7155243
+- docker-compose version 1.25.0
 
 
-This checklist must be done:
+## Checklist
+
 ### Nginx
 - [ ] GÉANT Data Protection Code of Conduct redirection
 - [ ] Content negotiation
