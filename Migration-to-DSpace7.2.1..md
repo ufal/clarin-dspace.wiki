@@ -1,3 +1,8 @@
+### Dspace was run with following versions:
+- Linux Ubuntu 20.04.5 LTS
+- Docker version 20.10.23, build 7155243
+
+
 This checklist must be done:
 ### Nginx
 - [ ] GÉANT Data Protection Code of Conduct redirection
