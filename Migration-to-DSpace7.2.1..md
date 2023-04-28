@@ -8,19 +8,32 @@ Dspace was originally deployed on linux server with nginx and some simple config
 
 Currently dspace is run using docker-compose as follows:
 ```
-docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
-docker-compose --env-file .env -p dq-d7 -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
-```
-environment file should contain the following:
+docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml -f docker/matomo-w-db.yml pull
+docker-compose --env-file .env -p dq-d7 -f docker/docker-compose.yml -f docker/docker-compose-rest.yml -f docker/matomo-w-db.yml up -d --no-build
+``
+
+To successfully run the commands, docker-compose files must be downloaded from repository above and .env file must be created.
+
+Such file should contain the following:
 
 ```
 DSPACE_UI_IMAGE=dataquest/dspace-angular:dspace-7_x
 DSPACE_REST_IMAGE=dataquest/dspace:dspace-7_x
 DOCKER_OWNER=dataquest
-DSPACE_REST_HOST=dev-5.pc
-REST_URL=http://dev-5.pc:8080/server
-UI_URL=http://dev-5.pc
+
+DSPACE_REST_HOST=exapmple.com
+REST_URL=http://anotherexample:12345/server
+UI_URL=http://example.com
 ```
+
+To add administrator and other users, use following commands, docker compose files and .env exactly the same as above.
+
+```
+docker-compose --env-file .env -p dq-d7 -f docker/cli.yml run --rm dspace-cli create-administrator -e test@test.edu -f firstname -l lastname -p password -c en -o organization
+docker-compose --env-file .env -p dq-d7 -f docker/cli.yml run --rm dspace-cli user --add -m user@test.edu -g givenname -s surname -l en -p user -o organization
+```
+
+Obviously, it is possible to change parameters like -e for email, -m for email, -f for first name, -g for given name, -s for surname, -l for last name, -p for password, -o for organization. Only use the arguments for command as specified above. Just modify values if needed.
 
 Changes to configurations must be made, all of which are described on this page.
 
