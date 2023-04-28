@@ -1,13 +1,26 @@
 ## Overview
-This tutorial assumes using docker containers for deployment of dspace. Docker-compose files in this repository contain everything needed to start and run docker, including database, solr, matomo and backend. Angular front-end is contained in another repository.
-It was originally deployed on linux server with nginx and some simple configuration of nginx is necessary. 
+This tutorial assumes using docker containers for deployment of dspace. Docker-compose files contain everything needed to start and run docker, including database, solr, matomo and backend. Docker-compose files referenced in command below can be found in repository:
+https://github.com/dataquest-dev/dspace-angular
+later on, they will be migrated to this one:
+https://github.com/ufal/dspace-angular
+
+Dspace was originally deployed on linux server with nginx and some simple configuration of nginx is necessary. 
 
 Currently dspace is run using docker-compose as follows:
 ```
-docker-compose --env-file $ENVFILE -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
-docker-compose --env-file $ENVFILE -p dq-d7 -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
+docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
+docker-compose --env-file .env -p dq-d7 -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
 ```
-THIS MUST BE UPDATED TO BUILD IMAGES LOCALLY AND RUN LOCALLY, ABOVE COMMANDS PULL FROM DOCKER HUB
+environment file should contain the following:
+
+```
+DSPACE_UI_IMAGE=dataquest/dspace-angular:dspace-7_x
+DSPACE_REST_IMAGE=dataquest/dspace:dspace-7_x
+DOCKER_OWNER=dataquest
+DSPACE_REST_HOST=dev-5.pc
+REST_URL=http://dev-5.pc:8080/server
+UI_URL=http://dev-5.pc
+```
 
 Changes to configurations must be made, all of which are described on this page.
 
@@ -18,7 +31,11 @@ Dspace was run with following versions:
 - docker-compose version 1.25.0
 
 
-## Checklist
+## necessary configuration
+
+
+
+## further possible configuration
 
 ### Nginx
 - [ ] GÉANT Data Protection Code of Conduct redirection
