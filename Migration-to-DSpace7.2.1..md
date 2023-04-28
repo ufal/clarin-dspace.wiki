@@ -10,7 +10,7 @@ Currently dspace is run using docker-compose as follows:
 ```
 docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml -f docker/matomo-w-db.yml pull
 docker-compose --env-file .env -p dq-d7 -f docker/docker-compose.yml -f docker/docker-compose-rest.yml -f docker/matomo-w-db.yml up -d --no-build
-``
+```
 
 To successfully run the commands, docker-compose files must be downloaded from repository above and .env file must be created.
 
