@@ -6,6 +6,7 @@ It uses Matomo for tracking:
 
 ### Setting up the Matomo
 - You can disable tracking Matomo statistics by setting up the property `matomo.track.enabled` to `false`
+
 Properly which must be set in the `clarin-dspace.cfg`:
 - matomo.track.enabled = true
 - matomo.auth.token = 14617af0061c8dac6852fde5140e6377
