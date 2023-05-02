@@ -42,9 +42,8 @@ This is common issue when you set up Matomo Docker in some special port, check t
 **How to fix:**
 1. Connect into Matomo Docker container console: `docker exec -it <CONTAINER_ID> /bin/bash`
 2. Install `nano`: Run commands `apt update`, then `apt install nano`
-3. Go into `config` directory: `cd /usr/src/matomo/config` or run the command `whereis config` and it will show you the path.
-4. Create a configuration file which overrides global settings, run the command: `nano config.ini.php`
-5. Update `config.init.php` file by adding there a code which is suggested in the error page, for me it is: 
+3. Go into `config` directory: `cd /var/www/html/config`.
+4. Update `config.init.php` file by adding there a code which is suggested in the error page, for me it is: 
 ![image](https://user-images.githubusercontent.com/90026355/235620725-de642a1c-ab23-42c5-916e-d393f4cbe741.png)
 
 
