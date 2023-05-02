@@ -28,4 +28,17 @@ Matomo is listening on the port `8135` (it is defined in the `matomo-w-db.yml`),
 2. Step - just check it and if everything is OK - next
 3. You have to set up database user - he's credentials are defined in the `matomo-w-db.yml` as default values of the properties: `MATOMO_DATABASE_USERNAME`, `MATOMO_DATABASE_PASSWORD`, `MATOMO_DATABASE_DBNAME` 
 ![image](https://user-images.githubusercontent.com/90026355/235616128-77cdd8d5-1225-4ab7-9ffd-f2f393055a67.png)
+4. Creating the tables - next
+5. Super user - it is admin user account which you will use in the Matomo - just define some - next
+6. Set up a Website - Just set up a name and URL for your Matomo - next
+7. JavaScript tracking code - it is just some suggestions - next
+8. Congratulations - next
+
+### Trusted host error
+You should see page like that: 
+![image](https://user-images.githubusercontent.com/90026355/235618063-9ffc5f45-f63a-4d6a-a787-92e038a53946.png)
+
+This is common issue when you set up Matomo Docker in some special port, check the issue, which is still not fixed: https://github.com/matomo-org/matomo/issues/9549
+
+
 
