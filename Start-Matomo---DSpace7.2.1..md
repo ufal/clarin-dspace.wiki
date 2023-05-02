@@ -45,6 +45,8 @@ This is common issue when you set up Matomo Docker in some special port, check t
 3. Go into `config` directory: `cd /var/www/html/config`.
 4. Update `config.init.php` file by adding there a code which is suggested in the error page, for me it is: 
 ![image](https://user-images.githubusercontent.com/90026355/235620725-de642a1c-ab23-42c5-916e-d393f4cbe741.png)
+5. Refresh Matomo web and log in
+6. 
 
 
 
