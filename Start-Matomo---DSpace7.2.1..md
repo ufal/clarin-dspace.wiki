@@ -39,6 +39,8 @@ You should see page like that:
 ![image](https://user-images.githubusercontent.com/90026355/235618063-9ffc5f45-f63a-4d6a-a787-92e038a53946.png)
 
 This is common issue when you set up Matomo Docker in some special port, check the issue, which is still not fixed: https://github.com/matomo-org/matomo/issues/9549
-
+**How to fix:**
+1. Connect into Matomo Docker container console: `docker exec -it <CONTAINER_ID> /bin/bash`
+2. 
 
 
