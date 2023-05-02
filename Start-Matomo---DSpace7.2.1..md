@@ -45,8 +45,15 @@ This is common issue when you set up Matomo Docker in some special port, check t
 3. Go into `config` directory: `cd /var/www/html/config`.
 4. Update `config.init.php` file by adding there a code which is suggested in the error page, for me it is: 
 ![image](https://user-images.githubusercontent.com/90026355/235620725-de642a1c-ab23-42c5-916e-d393f4cbe741.png)
-5. Refresh Matomo web and log in
-6. 
+5. Refresh Matomo web
+
+## Get authorization token for the `matomo.auth.token` property
+1. Log in with the superuser which you created
+2. Go to settings -> Personal -> Security And you should see such page:
+![image](https://user-images.githubusercontent.com/90026355/235643508-f506d36f-fdbd-45ba-a999-d463e96f80c9.png)
+3. Scroll down and you should see page section with `Auth tokens`, just create one and copy it into `matomo.auth.token` property
+That's it.
+
 
 
 
