@@ -22,3 +22,10 @@ It uses Matomo for tracking:
 - Run docker by the command `docker-compose --env-file $ENVFILE -p dq-d7 -f docker/matomo-w-db.yml up`
 - You can override default Matomo Docker envs in you `$ENVFILE`
 
+### Matomo installation
+Matomo is listening on the port `8135` (it is defined in the `matomo-w-db.yml`), so you can reach Matomo page on the e.g., `localhost:8135`.
+1. Step - next
+2. Step - just check it and if everything is OK - next
+3. You have to set up database user - he's credentials are defined in the `matomo-w-db.yml` as default values of the properties: `MATOMO_DATABASE_USERNAME`, `MATOMO_DATABASE_PASSWORD`, `MATOMO_DATABASE_DBNAME` 
+![image](https://user-images.githubusercontent.com/90026355/235616128-77cdd8d5-1225-4ab7-9ffd-f2f393055a67.png)
+
