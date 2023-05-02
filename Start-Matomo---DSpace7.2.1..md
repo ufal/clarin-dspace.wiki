@@ -9,7 +9,7 @@ It uses Matomo for tracking:
 
 Properly which must be set in the `clarin-dspace.cfg`:
 - matomo.track.enabled = true
-- matomo.auth.token = 14617af0061c8dac6852fde5140e6377
+- matomo.auth.token = <AUTH_TOKEN> // you will recieve this token after installation the Matomo
 - matomo.site.id = 1
 - matomo.tracker.bitstream.site_id = 1
 - matomo.tracker.oai.site_id = 1
