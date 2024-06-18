@@ -1,0 +1,1 @@
+Migration info is on [first page](https://github.com/dataquest-dev/DSpace/wiki#about-the-composition-of-this-project) and python repository linked there.
