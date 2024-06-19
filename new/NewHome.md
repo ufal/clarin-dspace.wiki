@@ -20,7 +20,7 @@ Dspace consists of several parts. First of all it is
 - Dspace backend (this repo) 
 - [Dspace frontend](https://github.com/ufal/dspace-angular)
 
-Both of those parts have installation and usage manual in this wiki in [[Installation]]
+Both of those parts have installation and usage manual in this wiki in [[NewInstallation]]
 
 Then there is [Python REST API](https://github.com/ufal/dspace-migrate). It can be used for
 data import to running dspace, tests and in general any interaction with running DSpace instance.
