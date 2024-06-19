@@ -5,7 +5,7 @@ Welcome to the DSpace wiki!
 Contents:
 - [Users](#Users)
 - [Developers](#Developers)
-- [[Installation]]
+- [[NewInstallation]]
 - [List of guides](#about-the-composition-of-this-project)
 
 # Users
