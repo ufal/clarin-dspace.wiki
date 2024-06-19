@@ -1,14 +1,14 @@
 # Installation
 
-* [Prerequisites](wiki/Installation----Prerequisites)
-* [Installation](wiki/Installation)
-* [Using Nginx instead of Apache](wiki/Using-Nginx)
-* [Using Supervisor to manage Shibboleth](wiki/Using-Supervisor)
+* [Prerequisites](Installation----Prerequisites)
+* [Installation](Installation)
+* [Using Nginx instead of Apache](Using-Nginx)
+* [Using Supervisor to manage Shibboleth](Using-Supervisor)
 
 # Selection of new features or modifications
 
 * [Fine-Grained Field Permissions](FineGrainedFieldPermissions)
-* [Handle subsystem](wiki/PIDs-Persistent-Identifiers#new-handle-subsystem-implementation-in-dspace)
+* [Handle subsystem](PIDs-Persistent-Identifiers#new-handle-subsystem-implementation-in-dspace)
 * [Controlpanel](Controlpanel)
 * [License Administration](License_administration)
 * [Backup](Backup)
