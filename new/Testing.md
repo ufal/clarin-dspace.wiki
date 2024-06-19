@@ -1,11 +1,11 @@
 There are many tests in dspace. Unit tests for both backend and frontend as well as integration tests. Then there are tests that run as Github actions.
 
 # UI test scenarios
-https://github.com/dataquest-dev/dspace-customers/issues/55
+TODO
 
 # Frontend Github actions tests
 
-Tests are run from [this docker compose](https://github.com/dataquest-dev/dspace-angular/blob/dtq-dev/docker/docker-compose-ci.yml). 
+Tests are run from [this docker compose](https://github.com/ufal/dspace-angular/blob/dtq-dev/docker/docker-compose-ci.yml). 
 In service `dspacedb` there is environment variable `LOADSQL` that loads SQL script which contains database dump. Tests will be run on this database.
 
 It is possible to change it by uploading it into [this release](https://github.com/dataquest-dev/DSpace/releases/tag/data).

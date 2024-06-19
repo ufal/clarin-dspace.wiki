@@ -24,4 +24,4 @@ InteliJ autogenerate import as `import {something} from ..` but DSpace has impor
 https://wiki.lyrasis.org/pages/viewpage.action?pageId=117735441#DSpace7TranslationInternationalization(i18n)Localization(l10n)-Syncingexistingtranslationswithchangestoen.json5
 
 # How to get one record in OAI-PMH
-http://dev-5.pc:88/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:dev-5.pc:11372/LRT-492
+http://$HOSTNAME/server/oai/request?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:$HOSTNAME:11372/LRT-492

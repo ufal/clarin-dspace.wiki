@@ -5,8 +5,7 @@ Also checkout
 
 # Database
 
-($INSTANCE is one number. On dev-5 it can be 5 or 6, see https://github.com/dataquest-dev/DSpace/wiki/Developing-dev-5/
-When deployed at customer, it is usally 0)
+($INSTANCE is one number. When deployed, it is usally 0)
 
 In order to connect to database, follow these steps:
 
@@ -61,7 +60,7 @@ How to harvest in the Docker
 
 Related issue: https://github.com/dataquest-dev/dspace-angular/issues/48
 
-0. go to [dspace-angular] - in our case /opt/actions-runner-dq-1/_work/dspace-angular/dspace-angular [[Dataquest]]
+0. go to [dspace-angular]
 1. remove entrypoint in the _docker/cli.yml_
 2. connect to the docker-cli: `docker-compose --env-file build-scripts/run/envs/.default -p dq-d7 -f docker/cli.yml run -v $(pwd)/build-scripts/import/assets:/assets --rm dspace-cli /bin/bash`
 3. create collection: `./dspace structure-builder -f /assets/test_community_collection.xml -o /assets/test_import_output.xml -e test@test.edu`
@@ -100,7 +99,7 @@ To add license to files which miss it, call `mvn license:format`.
 
 # Integration Test errors
 ### Expected object but was LinkedHashMap
-Use `Mathers.is` instead of `Matchers.hasItem`
+Use `Matchers.is` instead of `Matchers.hasItem`
 
 # Create endpoint for new table in DB
 
@@ -148,4 +147,4 @@ Note: If the service wants to catch the protected constructor of object, it mast
 </row>
 ```
 3. Do not forget about nginx and tomcat restrictions
-4. Try to upload big file following this steps: https://github.com/dataquest-dev/DSpace/wiki/For-users#uploading--files-which-are-bigger-than-maximum-upload-size
+4. Try to upload big file following [these steps](For-users#uploading--files-which-are-bigger-than-maximum-upload-size)

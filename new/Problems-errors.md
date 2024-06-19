@@ -2,10 +2,7 @@
 ## Solr memory
 DSpace uses solr for searches and for caching some data. If many users add extremely long text data or create items with extremely long descriptions (or other fields), solr might have trouble with memory and might crash.
 ### How to detect
-DSpace appears non-functional, impossible to find communities, collections, items.. when clicking on [Catalogue](http://dev-5.pc/community-list):
-![image](https://user-images.githubusercontent.com/88670521/217223557-ad66d58f-90f3-4116-96b8-764570b40458.png)
-
-site is just loading and no results are visible
+DSpace appears non-functional, impossible to find communities, collections, items.. when clicking on http://$HOSTNAME/community-list, site is just loading and no results are visible
 
 ### How to check in logs (in docker)
 Solr creates a file each time it crashes due to OOM (Out of Memory). It can be found by entering solr docker `docker exec -it dspacesolr /bin/bash`
@@ -27,7 +24,7 @@ Check and/or increase memory. To check, enter solr docker `docker exec -it dspac
 last line shows currently used memory and max memory. If it's low, it can be increased
 ##### Increase memory
 In our case, docker-compose-rest.yml must be modified. 
-https://github.com/dataquest-dev/dspace-angular/blob/bf743b702de6b09c292911d14f6771b42b37e5c9/docker/docker-compose-rest.yml#L116
+https://github.com/ufal/dspace-angular/blob/bf743b702de6b09c292911d14f6771b42b37e5c9/docker/docker-compose-rest.yml#L116
 Command `solr -f -m 4g` (where -m 4g is argument specifying 4GB of memory) can be modified to for example `solr -f -m 8g`. Then rerun deploy of dspace, preferably from github action on front-end repository. Similar procedure is to be expected when running outside of docker.
 
 ### FE Integration tests: http://127.0.0.1:8080/server/api/core/sites timed out on retry 6 of 5

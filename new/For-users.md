@@ -30,10 +30,16 @@ It means wrong path path was specified and the **file is not updating**!
 
 **Important:**
  
-- Do not forget to change upload limit size on Nginx (https://github.com/dataquest-dev/DSpace/wiki/Developing-dev-5#set-up-nginx)
+- Do not forget to change upload limit size and timeouts in Nginx (currently the suggest config is https://github.com/ufal/dockerized-nginx-with-shibboleth/blob/19d78a35c841216cd8c33ac9c37103df2c863fbe/nginx/conf/templates/default.conf.template#L74-L83 but check the lastest version)
 - Tomcat which is running on Docker could have limited size and therefore attempts to upload big file to _/temp_ directory would fail. In this case,
 increase size or create new volume.
-- If you want to test this functionality, you can check out [this page](Dataquest#create-big-file-in-tomcat)
+- If you want to test this functionality, you can:
+```
+# inside the dspace container
+cd /usr/local/tomcat/temp
+fallocate -l 5G big_file.bin
+# add the file via gui
+```
 
 # The Item Tombstones
 **NOTE**: The admin do not see the tombstone just the Item with the withdrawal message.

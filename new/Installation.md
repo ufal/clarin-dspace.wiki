@@ -4,7 +4,7 @@ configuring it, compiling, installing and running.
 ## Running dspace in docker
 Docker compose v2 is required. On Linux it does not always come default, so if necessary, install it with [official guide](https://docs.docker.com/compose/install/linux/).
 
-All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/dataquest-dev/dspace-angular) from github.
+All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from github.
 
 In order to run dspace in docker, `.env` file with environment variables is necessary. 
 
@@ -25,7 +25,7 @@ DSPACE_SSL=false
 FE_CMD=yarn start:dev
 
 #please do not edit following variables, unless you know what you are doing
-DOCKER_OWNER=dataquest
+DOCKER_OWNER=ufal
 DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
 DSPACE_REST_PORT=808$INSTANCE
@@ -47,7 +47,7 @@ DSPACE_SSL=true
 # NOTE!: line above is NECESSARY for localhost.
 
 #please do not edit following variables, unless you know what you are doing
-DOCKER_OWNER=dataquest
+DOCKER_OWNER=ufal
 DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
 DSPACE_REST_PORT=8$INSTANCE
@@ -63,7 +63,7 @@ It is possible you will need to change DSPACE_REST_PORT to something else, e.g.4
 
 In both versions, it is possible to modify first section of values. Instance is arbitrary number, but enables several dspace instances to run on the same machine. Be sure to use different project names (`-p` parameter for docker compose)! Also be sure to check if your machine has sufficient resources (CPU, RAM) for that. 
 
-DSPACE_VER refers to image tag, most are in this list: [[Developing-dev-5#multiple-instances-running-on-dev-5pc]]
+DSPACE_VER refers to image tag, most are in this list: [[dockerTags]]
 
 
 Then run commands for starting docker (you can replace `dspace-project-name` with something suitable for you):
@@ -104,7 +104,7 @@ Make sure you know and are able to access installed/extracted software.
 - git
 - Node.js, [version 16.20.0](https://nodejs.org/download/release/v16.20.0/node-v16.20.0-x64.msi)
 - yarn, install after node with command `npm install --global yarn` 
-  - We had issues, if user home folder contained accents (e.g. `C:/Users/Jonáš Kováčik`) so we recommend having home folder that does not contain any punctuation 
+  - We had issues, if user home folder contained accents (e.g. `C:/Users/Jonáš Kováčik`) so we recommend having home folder that does not contain any 
 
 ## Installation
 
@@ -128,7 +128,7 @@ Make sure you know and are able to access installed/extracted software.
 - copy solr cores `cp -R [dspace]/solr/* [solr]/server/solr/configsets`
 
 
-- download [frontend sources](https://github.com/dataquest-dev/dspace-angular)
+- download [frontend sources](https://github.com/ufal/dspace-angular)
 - use command `yarn install`
 
 ## Running dspace
@@ -228,5 +228,3 @@ There exists fear, that OAI might be unstable. Please check if OAI shows items a
 They should be visible in OAI interface. If something is wrong, either empty site or Error number and short description
 will be shown. Check logs of apache-tomcat, try folders `/dspace/log` and `tomcat/logs` (in docker it's usually `/usr/local/tomcat/logs`).
 
-
-[Inspired by clarin installation wiki](https://github.com/ufal/clarin-dspace/wiki/Installation)
