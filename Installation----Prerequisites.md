@@ -1,3 +1,4 @@
+# This is the old installation guide for v5 based code, be sure you really want to be reading this and not [[NewInstallation]]
 There are a few important prerequisites which should be prepared or answered before deployment:
 
 # Architecture of server/backups 
