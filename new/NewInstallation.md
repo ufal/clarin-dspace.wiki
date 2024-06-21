@@ -6,6 +6,11 @@ Docker compose v2 is required. On Linux it does not always come default, so if n
 
 All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from github.
 
+```
+git clone https://github.com/ufal/dspace-angular
+cd dspace-angular
+```
+
 In order to run dspace in docker, `.env` file with environment variables is necessary. 
 
 There are two basic scenarions, that require slightly different configuration. 
