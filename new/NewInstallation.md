@@ -76,6 +76,7 @@ Then run commands for starting docker (you can replace `dspace-project-name` wit
 docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
 docker-compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
 ```
+Now you should be able to open `$UI_URL` (http://localhost:4000/ if you haven't changed it) in you browser. It takes a while before everything starts.
 
 To add administrator and other users, use following commands, docker compose files and .env exactly the same as above.
 
