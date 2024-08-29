@@ -5,7 +5,9 @@
 * ufal/dspace-angular:dspace-7_x
 
 # UKrepo
-TODO
+* ufal/dspace:customer-uk
+* ufal/dspace-cli:customer-uk
+* ufal/dspace-angular:customer-uk
 
 # test images
 TODO
