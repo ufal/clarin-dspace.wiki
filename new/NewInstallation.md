@@ -33,9 +33,15 @@ FE_CMD=yarn start:dev
 DOCKER_OWNER=ufal
 DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
-DSPACE_REST_PORT=808$INSTANCE
-REST_URL=http://${DSPACE_HOST}:${DSPACE_REST_PORT}/server 
-UI_URL=http://${DSPACE_HOST}:4000
+
+DSPACE_REST_PORT=808${INSTANCE}
+UI_PORT=400${INSTANCE}
+
+DSPACE_REST_NAMESPACE=/server
+DSPACE_UI_NAMESPACE=/
+
+REST_URL=http://${DSPACE_HOST}:${DSPACE_REST_PORT}${DSPACE_REST_NAMESPACE}
+UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 ```
 
 ### Public
@@ -55,9 +61,15 @@ DSPACE_SSL=true
 DOCKER_OWNER=ufal
 DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
-DSPACE_REST_PORT=8$INSTANCE
-REST_URL=http://${DSPACE_HOST}:${DSPACE_REST_PORT}/server 
-UI_URL=http://${DSPACE_HOST}:${DSPACE_REST_PORT}
+
+DSPACE_REST_PORT=8${INSTANCE}
+UI_PORT=8${INSTANCE}
+
+DSPACE_REST_NAMESPACE=/server
+DSPACE_UI_NAMESPACE=/
+
+REST_URL=http://${DSPACE_HOST}:${DSPACE_REST_PORT}${DSPACE_REST_NAMESPACE}
+UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 
 # If you want to set up JAVA_OPTS
 # Server memory limit (4GB)
@@ -89,6 +101,9 @@ Obviously, it is possible to change parameters like -e for email, -m for email, 
 
 In folder with docker compose files (`docker` file in the above) it is also possible to have config.prod.yml file for frontend and local.cfg for backend.
 
+### Defining a custom namespace
+[[https://github.com/dataquest-dev/DSpace/wiki/Custom-namespace]]
+
 ### Avoiding deleting volumes
 The main rule is just to be careful. 
 When volume is mounted on another disk, Docker doesn't allow removal of volume. Instead, error is displayed: `Error response from daemon: remove <volume-name>: Unable to remove a directory outside of the local volume root /var/lib/docker: /<path-to-docker-storage>/volumes/test/_data`. It is possible to use this fact to add another layer of protection of volumes by placing them on another disk (which is sometimes necessary in any case, due to data size). It can be done simply by sym link `/var/lib/docker/volumes` to specified place on another disk. But be sure to test it before relying on it.
@@ -103,9 +118,9 @@ Make sure you know and are able to access installed/extracted software.
 
 - java JDK, [version 17.0.7](https://download.oracle.com/java/17/latest/jdk-17_windows-x64_bin.exe)
 - maven, [version 3.8.1](https://archive.apache.org/dist/maven/maven-3/3.8.1/binaries/)
-- ant, [version 1.10.13](https://dlcdn.apache.org//ant/binaries/apache-ant-1.10.13-bin.zip)
+- ant, [version 1.10.15](https://dlcdn.apache.org//ant/binaries/apache-ant-1.10.15-bin.zip)
 - postgres, [version 13.11](https://get.enterprisedb.com/postgresql/postgresql-13.11-1-windows-x64.exe)
-- solr, [version 8.11.2](https://dlcdn.apache.org/lucene/solr/8.11.2/solr-8.11.2.zip)
+- solr, [version 8.11.4](https://dlcdn.apache.org/lucene/solr/8.11.4/solr-8.11.4.zip)
 - tomcat, https://dlcdn.apache.org/tomcat/tomcat-9/
 - git
 - Node.js, [version 16.20.0](https://nodejs.org/download/release/v16.20.0/node-v16.20.0-x64.msi)

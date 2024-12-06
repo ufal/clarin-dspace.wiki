@@ -54,6 +54,15 @@ This is common issue when you set up Matomo Docker in some special port, check t
 3. Scroll down and you should see page section with `Auth tokens`, just create one and copy it into `matomo.auth.token` property
 That's it.
 
+# Custom dimension
+1. Go to settings
+![image](https://github.com/user-attachments/assets/5291d861-c3f8-4827-be25-983e2cf360cb)
+2. Stránky/Custom dimensions
+![image](https://github.com/user-attachments/assets/fd24b951-2d77-4fb4-94de-ef55367638b1)
+3. Configure a new dimension
+4. The ID of the new dimension must be added into `matomo.custom.dimension.handle.id` property in the `clarin-dspace.cfg` (only for handle dimension)
+
+
 
 
 
