@@ -4,6 +4,7 @@ It uses Matomo for tracking:
 - OAI harvesting
 - Bitstream downloads
 
+## BE Configuration
 ### Setting up the Matomo
 - You can disable tracking Matomo statistics by setting up the property `matomo.track.enabled` to `false`
 
@@ -16,7 +17,7 @@ It uses Matomo for tracking:
 
 **You must set Matomo API URL in the Spring Bean** - update the file `core-services.xml`, check: https://github.com/dataquest-dev/DSpace/pull/182/files#diff-39dd93aab2debd41b09d0508a15179c528a2a71a07b47f692ea5aec8c256935eR157 
 
-### How to run Matomo
+## How to run Matomo
 **By the Docker**:
 - You can use `dspace-angular/matomo-w-db.yml`
 - Run docker by the command `docker-compose --env-file $ENVFILE -p dq-d7 -f docker/matomo-w-db.yml up`
@@ -47,14 +48,29 @@ This is common issue when you set up Matomo Docker in some special port, check t
 ![image](https://user-images.githubusercontent.com/90026355/235620725-de642a1c-ab23-42c5-916e-d393f4cbe741.png)
 5. Refresh Matomo web
 
-## Get authorization token for the `matomo.auth.token` property
+### Get authorization token for the `matomo.auth.token` property
 1. Log in with the superuser which you created
 2. Go to settings -> Personal -> Security And you should see such page:
 ![image](https://user-images.githubusercontent.com/90026355/235643508-f506d36f-fdbd-45ba-a999-d463e96f80c9.png)
 3. Scroll down and you should see page section with `Auth tokens`, just create one and copy it into `matomo.auth.token` property
 That's it.
 
-# Custom dimension
+## FE Configuration
+Update mounted `config.prod.yml` in this way:
+```
+matomo:
+  hostUrl: http://your.matomo.instance/
+  siteId: 1
+```
+
+## nginx example (when Matomo run on http and DSpace on https)
+```
+location /repository/matomo/ {
+   proxy_pass http://dev-5.pc:8135/;
+}
+```
+
+## Custom dimension
 1. Go to settings
 ![image](https://github.com/user-attachments/assets/5291d861-c3f8-4827-be25-983e2cf360cb)
 2. Stránky/Custom dimensions

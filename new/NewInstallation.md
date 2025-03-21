@@ -241,7 +241,27 @@ To check second part, use command like
 
 ***
 
-# Please note
+## CRON jobs
+run-cli-command.sh = `sudo docker exec -w /dspace/bin dspace8 ./dspace "$@"`
+`chmod +x /path/to/run-cli-command-88.sh`
+```
+0 23 * * * cd /app && ./run-cli-command-88.sh oai import
+
+0 0 * * * cd /app && ./run-cli-command-88.sh index-discovery
+
+1 3 * * * cd /app && ./run-cli-command-88.sh subscription-send -f D
+
+2 3 * * 0 cd /app && ./run-cli-command-88.sh subscription-send -f W
+
+3 3 1 * * cd /app && ./run-cli-command-88.sh subscription-send -f M
+
+0 4 1 * * cd /app && ./run-cli-command-88.sh cleanup
+
+0 0 * * * cd /app && ./run-cli-command-88.sh health-report -e <YOUR_EMAIL>
+```
+
+
+# NOTE
 
 ## OAI
 

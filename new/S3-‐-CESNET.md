@@ -1,3 +1,4 @@
+
 1. Configure S3 in the `assetstore.cfg`
 2. `assetstore.s3.bucketName` that bucket must be already created in the S3
 3. Configure client to the CESNET (https:du.cesnet.cz/cs/navody/object_storage/cesnet_s3/start) I used WinSCP.
