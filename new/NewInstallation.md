@@ -6,7 +6,7 @@ Docker compose v2 is required. On Linux it does not always come default, so if n
 
 All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from github.
 
-```
+```sh
 git clone https://github.com/ufal/dspace-angular
 cd dspace-angular
 ```
@@ -21,7 +21,7 @@ After docker containers are started, don't forget to set up [Nginx](#nginx) as s
 
 When running on localhost, frontend MUST run in development mode. .env file example is here:
 
-```
+```sh
 INSTANCE=0
 DSPACE_HOST=localhost
 DSPACE_VER=dspace-7_x
@@ -47,7 +47,7 @@ UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 ### Public
 
 Example of .env in frontend:
-```
+```sh
 INSTANCE=0
 DSPACE_HOST=example.com
 DSPACE_VER=dspace-7_x
@@ -84,7 +84,7 @@ DSPACE_VER refers to image tag, most are in this list: [[Docker Tags]]
 
 
 Then run commands for starting docker (you can replace `dspace-project-name` with something suitable for you):
-```
+```sh
 docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
 docker-compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
 ```
@@ -92,7 +92,7 @@ Now you should be able to open `$UI_URL` (http://localhost:4000/ if you haven't 
 
 To add administrator and other users, use following commands, docker compose files and .env exactly the same as above.
 
-```
+```sh
 docker-compose --env-file .env -p dspace-project-name -f docker/cli.yml run --rm dspace-cli create-administrator -e test@test.edu -f firstname -l lastname -p password -c en -o organization
 docker-compose --env-file .env -p dspace-project-name -f docker/cli.yml run --rm dspace-cli user --add -m user@test.edu -g givenname -s surname -l en -p user -o organization
 ```
@@ -162,7 +162,7 @@ Make sure you know and are able to access installed/extracted software.
 
 ## Notes
 .env file can contain the following additional variables, to configure S3
-```
+```sh
 S3_STORAGE=1
 S3_ENABLED=true
 
