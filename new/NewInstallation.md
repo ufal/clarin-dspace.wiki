@@ -1,8 +1,9 @@
-There are two ways to install dspace. First is in docker, which is
-easier and preferred. Second consists of downloading all necessary software, matching versions,
+There are two ways to install DSpace. First is in Docker, which is
+easier and preferred. The second consists of downloading all necessary software, matching versions,
 configuring it, compiling, installing and running. 
-## Running dspace in docker
-Docker compose v2 is required. On Linux it does not always come default, so if necessary, install it with [official guide](https://docs.docker.com/compose/install/linux/).
+# RUNNING DSPACE IN DOCKER
+* Install [Docker Desktop](https://www.docker.com/get-started/)
+* Docker compose v2 is required. On Linux, it does not always come by default, so if necessary, install it with [official guide](https://docs.docker.com/compose/install/linux/).
 
 All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from github.
 
@@ -11,15 +12,19 @@ git clone https://github.com/ufal/dspace-angular
 cd dspace-angular
 ```
 
-In order to run dspace in docker, `.env` file with environment variables is necessary. 
+* All necessary files are in the frontend repository, so first, checkout [the repository](https://github.com/dataquest-dev/dspace-angular) from GitHub.
 
-There are two basic scenarions, that require slightly different configuration. 
+* In order to run DSpace in Docker, `.env` file in the front-end root folder (`dspace-angular/`) with environment variables is necessary. There are two basic scenarios that require slightly different configurations - the example of .env file for each scenario is specified below. (Localhost/Public)
 
-After docker containers are started, don't forget to set up [Nginx](#nginx) as specified below, in order to be able to access DSpace from remote hosts.
+* After setting up `.env` file, run Docker and create users.
 
-### Localhost
+* After Docker containers are started, don't forget to [set up Nginx as specified below](#nginx), in order to be able to access DSpace from remote hosts.
 
-When running on localhost, frontend MUST run in development mode. .env file example is here:
+<hr>
+
+### a) Localhost `.env` set-up
+
+When running on localhost, the frontend MUST run in development mode. The .env file example is here:
 
 ```sh
 INSTANCE=0
@@ -29,7 +34,7 @@ DSPACE_SSL=false
 
 FE_CMD=yarn start:dev
 
-#please do not edit following variables, unless you know what you are doing
+#please do not edit the following variables unless you know what you are doing
 DOCKER_OWNER=ufal
 DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
@@ -44,7 +49,7 @@ REST_URL=http://${DSPACE_HOST}:${DSPACE_REST_PORT}${DSPACE_REST_NAMESPACE}
 UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 ```
 
-### Public
+### b) Public `.env` set-up
 
 Example of .env in frontend:
 ```sh
@@ -53,11 +58,11 @@ DSPACE_HOST=example.com
 DSPACE_VER=dspace-7_x
 DSPACE_SSL=true
 
-# If you want to run front-end in development mode, uncomment next line
+# If you want to run the front-end in development mode, uncomment the next line
 # FE_CMD=yarn start:dev
-# NOTE!: line above is NECESSARY for localhost.
+# NOTE!: The line above is NECESSARY for localhost.
 
-#please do not edit following variables, unless you know what you are doing
+#please do not edit the following variables unless you know what you are doing
 DOCKER_OWNER=ufal
 DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
@@ -76,47 +81,64 @@ UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 # JAVA_OPTS=-Xmx4g
 ```
 
-It is possible you will need to change DSPACE_REST_PORT to something else, e.g.443. Feel free to leave out $INSTANCE part and just use port number.
+<hr>
 
-In both versions, it is possible to modify first section of values. Instance is arbitrary number, but enables several dspace instances to run on the same machine. Be sure to use different project names (`-p` parameter for docker compose)! Also be sure to check if your machine has sufficient resources (CPU, RAM) for that. 
+You may need to change DSPACE_REST_PORT to something else, e.g.443. Feel free to leave out the $INSTANCE part and just use the port number.
+
+In both versions, it is possible to modify the first section of values. An instance is an arbitrary number, but enables several DSpace instances to run on the same machine. Be sure to use different project names (`-p` parameter for Docker Compose)! Also, be sure to check if your machine has sufficient resources (CPU, RAM) for that. 
 
 DSPACE_VER refers to image tag, most are in this list: [[Docker Tags]]
 
+<br>
 
-Then run commands for starting docker (you can replace `dspace-project-name` with something suitable for you):
+### Run Docker
+
+After setting up `.env` file, run the commands for starting Docker (you can replace `dspace-project-name` with something suitable for you):
 ```sh
-docker-compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
-docker-compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
+docker compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
+```
+```sh
+docker compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
+>>>>>>> 1877e70dd8e83c0f6a6ce94efcfd61d15c2bb7d0:new/Installation.md
 ```
 Now you should be able to open `$UI_URL` (http://localhost:4000/ if you haven't changed it) in you browser. It takes a while before everything starts.
 
-To add administrator and other users, use following commands, docker compose files and .env exactly the same as above.
+To add administrator and other users, use the following commands, docker compose files and .env exactly the same as above.
 
 ```sh
-docker-compose --env-file .env -p dspace-project-name -f docker/cli.yml run --rm dspace-cli create-administrator -e test@test.edu -f firstname -l lastname -p password -c en -o organization
-docker-compose --env-file .env -p dspace-project-name -f docker/cli.yml run --rm dspace-cli user --add -m user@test.edu -g givenname -s surname -l en -p user -o organization
+docker compose --env-file .env -p dspace-project-name -f docker/cli.yml -f docker/docker-compose-rest.yml run --rm dspace-cli create-administrator -e test@test.edu -f firstname -l lastname -p password -c en -o organization
+```
+```sh
+docker compose --env-file .env -p dspace-project-name -f docker/cli.yml -f docker/docker-compose-rest.yml run --rm dspace-cli user --add -m user@test.edu -g firstname -s lastname -p user -c en -o organization
 ```
 
-Obviously, it is possible to change parameters like -e for email, -m for email, -f for first name, -g for given name, -s for surname, -l for last name, -p for password, -o for organization. Only use the arguments for command as specified above. Just modify values if needed.
+Obviously, it is possible to change parameters like -e for email, -m for email, -f for first name, -g for given name, -s for surname, -l for last name, -p for password, -o for organization. Only use the arguments for the command as specified above. Just modify values if needed.
 
-In folder with docker compose files (`docker` file in the above) it is also possible to have config.prod.yml file for frontend and local.cfg for backend.
+In the folder with Docker compose files (`docker` file in the above) it is also possible to have a config.prod.yml file for the front-end and a local.cfg file for the back-end.
+
+<br>
 
 ### Defining a custom namespace
 [[https://github.com/dataquest-dev/DSpace/wiki/Custom-namespace]]
 
+<br>
+
 ### Avoiding deleting volumes
 The main rule is just to be careful. 
-When volume is mounted on another disk, Docker doesn't allow removal of volume. Instead, error is displayed: `Error response from daemon: remove <volume-name>: Unable to remove a directory outside of the local volume root /var/lib/docker: /<path-to-docker-storage>/volumes/test/_data`. It is possible to use this fact to add another layer of protection of volumes by placing them on another disk (which is sometimes necessary in any case, due to data size). It can be done simply by sym link `/var/lib/docker/volumes` to specified place on another disk. But be sure to test it before relying on it.
+When volume is mounted on another disk, Docker doesn't allow the removal of the volume. Instead, error is displayed: `Error response from daemon: remove <volume-name>: Unable to remove a directory outside of the local volume root /var/lib/docker: /<path-to-docker-storage>/volumes/test/_data`. It is possible to use this fact to add another layer of protection of volumes by placing them on another disk (which is sometimes necessary in any case, due to data size). It can be done simply by sym link `/var/lib/docker/volumes` to a specified place on another disk. But be sure to test it before relying on it.
 
-## Running dspace without docker
-There are [original installation instructions from vanilla dspace](https://wiki.lyrasis.org/display/DSDOC7x/Installing+DSpace).
-However, they are quite long and extensive and some parts are not necessary. They also list several possible versions, so here is shortened list. Consult the original instructions, if anything is unclear.
+<br>
 
+# RUNNING DSPACE WITHOUT DOCKER
+There are [original installation instructions from vanilla DSpace](https://wiki.lyrasis.org/display/DSDOC7x/Installing+DSpace).
+However, they are quite long and extensive and some parts are not necessary. They also list several possible versions, so here is a shortened list. Consult the original instructions if anything is unclear.
 
-## Required software
-Make sure you know and are able to access installed/extracted software.
+<br>
 
-- java JDK, [version 17.0.7](https://download.oracle.com/java/17/latest/jdk-17_windows-x64_bin.exe)
+### Required software
+Make sure you know and are able to access the installed/extracted software.
+
+- Java JDK, [version 17.0.7](https://download.oracle.com/java/17/latest/jdk-17_windows-x64_bin.exe)
 - maven, [version 3.8.1](https://archive.apache.org/dist/maven/maven-3/3.8.1/binaries/)
 - ant, [version 1.10.15](https://dlcdn.apache.org//ant/binaries/apache-ant-1.10.15-bin.zip)
 - postgres, [version 13.11](https://get.enterprisedb.com/postgresql/postgresql-13.11-1-windows-x64.exe)
@@ -125,25 +147,27 @@ Make sure you know and are able to access installed/extracted software.
 - git
 - Node.js, [version 16.20.0](https://nodejs.org/download/release/v16.20.0/node-v16.20.0-x64.msi)
 - yarn, install after node with command `npm install --global yarn` 
-  - We had issues, if user home folder contained accents (e.g. `C:/Users/Tomáš Marný`) so we recommend having home folder that does not contain any 
+  - We had issues, if user's home folder contained accents (e.g. `C:/Users/Tomáš Marný`), so we recommend having a home folder that does not contain accents. 
 
-## Installation
+<br>
 
-- create database
-  - go to database installation folder
+### Installation
+
+- create a database
+  - go to the database installation folder
   - `createuser --username=postgres --no-superuser --pwprompt dspace`
   - `createdb --username=postgres --owner=dspace --encoding=UNICODE dspace`
   - `psql --username=postgres -c "CREATE EXTENSION pgcrypto;" dspace`
-- download dspace sources (this repo)
+- download DSpace sources (this repo)
 - edit configuration in `dspace/config/clarin-dspace.cfg` (and other configs)
-- use command `mvn clean install` in repo root
+- use the command `mvn clean install` in the repo root
 - (go to `/dspace/target/dspace-installer`)
 - use command `ant fresh_install` in `<dspace-repo>/dspace/target/dspace-installer`
-  - above command creates dspace installation in new folder. By default it is `C:/dspace` or `/dspace`.
+  - above command creates dspace installation in a new folder. By default, it is `C:/dspace` or `/dspace`.
   - locate it and make sure this command created it.
   - from now on, we will refer to it as `<dspace-installation-folder>`
-- (go to dspace installation folder )
-- use command `bin/dspace database migrate force` in `<dspace-installation-folder>`
+- (go to DSpace installation folder )
+- use the command `bin/dspace database migrate force` in `<dspace-installation-folder>`
 - create admin `bin/dspace create-administrator` in `<dspace-installation-folder>`
 - copy everything from `webapps/*` to `<tomcat>\webapps`
 - copy solr cores `cp -R [dspace]/solr/* [solr]/server/solr/configsets`
@@ -152,16 +176,20 @@ Make sure you know and are able to access installed/extracted software.
 - download [frontend sources](https://github.com/ufal/dspace-angular)
 - use command `yarn install`
 
-## Running dspace
+<br>
+
+### Running DSpace
 
 - make sure your database is running (it should be automatically)
 - (go to frontend sources)
-- use command `yarn start` in `<frontend-source>`
+- use the command `yarn start` in `<frontend-source>`
 - start solr by `solr start`
 - start tomcat by using `catalina run`
 
-## Notes
-.env file can contain the following additional variables, to configure S3
+<br>
+
+### Notes
+The .env file can contain the following additional variables to configure S3
 ```sh
 S3_STORAGE=1
 S3_ENABLED=true
@@ -173,11 +201,13 @@ S3_ACCESS=myaccestoken
 S3_SECRET=mysecretpasswordtoken
 S3_REGION_NAME=us-east-1
 ```
-This should be valid since version 7.5. First two must remain as is, in order to enable S3. The rest can (should) be modified.
+This should be valid since version 7.5. The first two must remain as is, in order to enable S3. The rest can (should) be modified.
+
+<br>
 
 # Nginx
 
-Whole server block should look like this:
+The whole server block should look like this:
 
 ```nginx
 
@@ -199,24 +229,26 @@ server {
 ```
 
 This assumes the following:
-- Dspace is run in docker
-- backend runs on port 8080
-- frontend runs on port 4000
+- DSpace is run in Docker
+- The back-end runs on port 8080
+- The front-end runs on port 4000
 - settings in .env or config state following addresses:
   - DSPACE_UI_URL: dspace.url
   - DSPACE_REST_URL: dspace.url/server/
 
-Of course, if some ports are different, change them in cofiguration. 
+Of course, if some ports are different, change them in configuration. 
+
+<br>
 
 ## CMDI data for machines
-Returning just cmdi metadata must be ensured in clarin installations Add this to `location /` block from above. 
+Returning just the cmdi metadata must be ensured in Clarin installations. Add this to the `location /` block from above. 
 
 ```nginx
 
-# placed in location block of dspace frontend
+# placed in location block of DSpace frontend
 
 # redirect .../handle/123456/123456?format=cmdi to .../cmdi/oai-metadata... which returns just XML file with metadata
-# ? at the end of redirect stops nginx from appending original parameters
+# ? at the end of the redirect stops nginx from appending original parameters
 if ($query_string ~* "format=cmdi"){
     rewrite ^/(.*)handle/(.*)$ http://$http_host/server/cmdi/oai-metadata?metadataPrefix=cmdi&handle=$2? redirect;
 }
@@ -231,15 +263,17 @@ if ($http_accept ~ "(.*cmdi.xml*)"){
 ```
 
 ### Check
-To check first part, use command like 
+To check the first part, use a command like 
 
 `curl -k https://dspacehost.com/handle/1234/56789?format=cmdi -L`
 
-To check second part, use command like 
+To check the second part, use a command like 
 
 `curl -k https://dspacehost.com/handle/1234/56789 -L -H "Accept: application/x-cmdi+xml"`
 
 ***
+
+<br>
 
 ## CRON jobs
 run-cli-command.sh = `sudo docker exec -w /dspace/bin dspace8 ./dspace "$@"`
@@ -261,11 +295,13 @@ run-cli-command.sh = `sudo docker exec -w /dspace/bin dspace8 ./dspace "$@"`
 ```
 
 
+<br>
+
 # NOTE
 
 ## OAI
 
-There exists fear, that OAI might be unstable. Please check if OAI shows items after adding (or harvesting) many of them.
-They should be visible in OAI interface. If something is wrong, either empty site or Error number and short description
+There exists a fear that OAI might be unstable. Please check if OAI shows items after adding (or harvesting) many of them.
+They should be visible in the OAI interface. If something is wrong, either an empty site or an Error number and a short description
 will be shown. Check logs of apache-tomcat, try folders `/dspace/log` and `tomcat/logs` (in docker it's usually `/usr/local/tomcat/logs`).
 

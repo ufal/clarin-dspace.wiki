@@ -54,6 +54,10 @@ This is common issue when you set up Matomo Docker in some special port, check t
 ![image](https://user-images.githubusercontent.com/90026355/235643508-f506d36f-fdbd-45ba-a999-d463e96f80c9.png)
 3. Scroll down and you should see page section with `Auth tokens`, just create one and copy it into `matomo.auth.token` property
 That's it.
+**NOTE:**
+The `Secure use only` must be set to `No`
+![image](https://github.com/user-attachments/assets/3f009d1b-3be2-42de-a3d9-5c801e77dcd9)
+
 
 ## FE Configuration
 Update mounted `config.prod.yml` in this way:
