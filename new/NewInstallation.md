@@ -99,7 +99,6 @@ docker compose --env-file .env -f docker/docker-compose.yml -f docker/docker-com
 ```
 ```sh
 docker compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
->>>>>>> 1877e70dd8e83c0f6a6ce94efcfd61d15c2bb7d0:new/Installation.md
 ```
 Now you should be able to open `$UI_URL` (http://localhost:4000/ if you haven't changed it) in you browser. It takes a while before everything starts.
 
