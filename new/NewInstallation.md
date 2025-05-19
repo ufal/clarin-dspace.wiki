@@ -89,6 +89,8 @@ In both versions, it is possible to modify the first section of values. An insta
 
 DSPACE_VER refers to image tag, most are in this list: [[Docker Tags]]
 
+If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.env` where `a.b.c.d` is the IP on the interface that you reverse proxy can reach
+
 <br>
 
 ### Run Docker
