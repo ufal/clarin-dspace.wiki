@@ -65,6 +65,7 @@ Update mounted `config.prod.yml` in this way:
 matomo:
   hostUrl: http://your.matomo.instance/
   siteId: 1
+  dimensionId: 1
 ```
 
 ## nginx example (when Matomo run on http and DSpace on https)
@@ -79,8 +80,8 @@ location /repository/matomo/ {
 ![image](https://github.com/user-attachments/assets/5291d861-c3f8-4827-be25-983e2cf360cb)
 2. Stránky/Custom dimensions
 ![image](https://github.com/user-attachments/assets/fd24b951-2d77-4fb4-94de-ef55367638b1)
-3. Configure a new dimension
-4. The ID of the new dimension must be added into `matomo.custom.dimension.handle.id` property in the `clarin-dspace.cfg` (only for handle dimension)
+3. Configure a new dimension in scope `action`. Note: the dimension is per site. You should configure it for "theme site" and "bitstream site".
+4. The ID of the new dimension must be added into `matomo.custom.dimension.handle.id` property in the `clarin-dspace.cfg` (only for handle dimension) and `config.prod.yml`
 
 
 
