@@ -4,7 +4,24 @@
 **Clarin Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
 Administrator user can specify some parameters (License Agreement parameters), user is forced to perform during item download.  
 User, who is downloading file, might be forced to click the License Agreement button, and moreover, user might be asked to fill some additional information identifying the downloader, such as user name, organization, country etc.
-Thus, the user who is downloading file is more aware of the license related to this item, and on the other hand, the submitter can effectively control who is downloading files. Finally, this information is also used by the Item Download statistics.
+Thus, the user who is downloading file is more aware of the license related to this item, and on the other hand, the submitter can effectively control the file download process, and be aware of who is downloading files. Finally, this information is also useful for the Item Download statistics.
+
+Clarin License Parameters
+
+* **License Name**
+  - unique name of the license
+* **License Definition URL**
+  - the URL link of the license, where the license can be viewed, or downloaded
+* **License Required Confirmation**
+  - specifies the way user should confirm the license agreement during the item file download
+  - available options:
+    - **Not required**    - any user, even not authenticated, can download file. No license confirmation is not required.
+    - **Ask only once**   - only authenticated user can download file. 
+                            User is required to confirm the license only the first time the file is downloaded.
+    - **Ask Always**      - only authenticated user can download file. 
+                            User is required to confirm the license every time the file is downloaded.
+    - **Allow anonymous** - any user, even not authenticated, can download file. 
+                            This option requires the license confirmation every time the file is downloaded.
        
 
 License administration
