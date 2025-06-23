@@ -1,6 +1,11 @@
 {{toc}}
 
-# Clarin Licenses
+# Clarin Licenses UI
+**Clarin Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
+Administrator user can specify some parameters (License Agreement parameters), user is forced to perform during item download.  
+User, who is downloading file, might be forced to click the License Agreement button, and moreover, user might be asked to fill some information identifying the downloader, such as user name, organization, country etc.
+Thus, the user who is downloading file is more aware of the license related to this item, and on the other hand, the submitter can control who is downloading file. Finally, this information is also used by the item downloading statistics.
+       
 
 License administration
 ======================
