@@ -1,5 +1,7 @@
 {{toc}}
 
+# Clarin Licenses
+
 License administration
 ======================
 
