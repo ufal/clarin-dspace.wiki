@@ -22,6 +22,42 @@ Clarin License Parameters
                             User is required to confirm the license every time the file is downloaded.
     - **Allow anonymous** - any user, even not authenticated, can download file. 
                             This option requires the license confirmation every time the file is downloaded.
+* **License Labels**
+  - specifies the scope of the usage
+  - available options:
+    - **PUB** (Publicly Available)
+    - **ACA** (Academic Use)
+    - **RES** (Restricted Use)
+* **Extended License Labels**
+  - specifies additional license parameters, like type of the license etc. This is a multi-select option.
+  - available options:
+    - **BY** (Attribution Required)
+    - **SA** (Share Alike)
+    - **NC** (Noncommercial)
+    - **ReD** (Redeposit Modified)
+    - **ND** (No Derivative Works)
+    - **Inf** (Inform Before Use)
+    - **CC** (Distributed under Creative Commons)
+    - **ZERO** (No Copyright)
+    - **GPLv3** (GNU General Public License, version 3.0)
+    - **GPLv2** (GNU General Public License, version 2.0)
+    - **BSD** (BSD)
+    - **MIT** (The MIT License)
+    - **OSI** (The Open Source Initiative)
+* **Additional Required User Info**
+  - specifies the way the file is downloaded, or the information user must fill in during the license confirmation.
+    This is a multi-select option.
+  - available options:
+    - **The user will receive an email with download instructions**
+    - **User Name**
+    - **Date of birth**
+    - **Address**
+    - **Country**
+    - **Ask user for another email address**
+    - **Ask user for organization (optional)**
+    - **Ask user for organization (mandatory)**
+    - **Ask user for his intentions with the item**
+    - **Ask for the name and seat (address) of user's academic**
        
 
 License administration
