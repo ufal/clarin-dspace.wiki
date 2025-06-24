@@ -6,7 +6,12 @@ Administrator user can specify some parameters (License Agreement parameters) th
 User, who is downloading file, can be forced to click the License Agreement button, and moreover, user can be asked to fill in some additional information identifying the downloader, such as user name, organization, country etc.
 Thus, the user who is downloading file is more aware of the license related to this item, and the submitter user can effectively control the file downloading process, and be notified of who is downloading the file. Finally. Moreover this information is also useful for the Item Download statistics.
 
-## Clarin License Agreement Options
+## Clarin License Definition Options
+
+These options define the way the Clarin License is confirmed by the user who's downloading files from the item.
+The options also define fields visible in the Clarin License Agreement dialog.
+
+### Options:
 
 * **License Name**
   - unique name of the license
@@ -137,7 +142,7 @@ Also, the item should be related to a license that require the License confirmat
 Then, the License Agreement Dialog is open:
 ![Screenshot 2025-06-24 at 14 46 16](https://github.com/user-attachments/assets/f0910fa2-e059-4c2d-8474-fc442c728e48)
 
-Some properties of this dialog are read-only, and filled in automatically by the system, particularly: **"Signer"**, **"User ID"**, **"Item Handle"**, **"Bitstream"** name and  **"IP Address"**, the others are those selected by admin in Clarin License definition: **"User Name"**, **"Country"** and **"Organization"**.
+Some properties of this dialog are read-only, and filled in automatically by the system, particularly: **"Signer"**, **"User ID"**, **"Item Handle"**, **"Bitstream name"** and **"IP Address"**, the others are those selected by admin in Clarin License definition: **"User Name"**, **"Country"** and **"Organization"**.
 
 User needs to fill-in the required fields and the license can be confirmed finally, by clicking the **"I Agree"** button below.
 
