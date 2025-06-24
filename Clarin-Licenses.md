@@ -2,9 +2,9 @@
 
 # Clarin Licenses UI
 **Clarin Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
-Administrator user can specify some parameters (License Agreement parameters), user is forced to perform during item download.  
+Administrator user can specify some parameters (License Agreement parameters) that user is forced to perform during item download.  
 User, who is downloading file, might be forced to click the License Agreement button, and moreover, user might be asked to fill some additional information identifying the downloader, such as user name, organization, country etc.
-Thus, the user who is downloading file is more aware of the license related to this item, and on the other hand, the submitter can effectively control the file download process, and be aware of who is downloading files. Finally, this information is also useful for the Item Download statistics.
+Thus, the user who is downloading file is more aware of the license related to this item, and the submitter can effectively control the file downloading process, and be aware of who is downloading files. Finally, this information is also useful for the Item Download statistics.
 
 Clarin License Parameters
 
@@ -48,16 +48,16 @@ Clarin License Parameters
   - specifies the way the file is downloaded, or the information user must fill in during the license confirmation.
     This is a multi-select option.
   - available options:
-    - **The user will receive an email with download instructions**
-    - **User Name**
-    - **Date of birth**
-    - **Address**
-    - **Country**
-    - **Ask user for another email address**
-    - **Ask user for organization (optional)**
-    - **Ask user for organization (mandatory)**
-    - **Ask user for his intentions with the item**
-    - **Ask for the name and seat (address) of user's academic**
+    - **The user will receive an email with download instructions** - user can not download file from the UI directly, but receives the download instructions in e-mail
+    - **User Name**                                  - user is asked to fill in user name (required field), in License Confirmation dialog                                
+    - **Date of birth**                              - user is asked to fill in date of birth (required field)
+    - **Address**                                    - user is asked to fill in address (required field)
+    - **Country**                                    - user is asked to fill in country (required field)
+    - **Ask user for another email address**         - user is asked to fill in e-mail address (required field). This e-mail address is also used when the e-mail is sent with file download instructions (option 1 is selected) 
+    - **Ask user for organization (optional)**       - user is asked fill in organization (optional field)
+    - **Ask user for organization (mandatory)**      - user is asked to fill in organization (required field)  
+    - **Ask user for his intentions with the item** - user is asked to fill in his/her intention with the files (required field)  
+    - **Ask for the name and seat (address) of user's academic** - user is asked to fill in more detail about his/her location (required field)  
        
 
 License administration
