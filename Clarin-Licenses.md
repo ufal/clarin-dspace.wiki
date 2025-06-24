@@ -15,12 +15,12 @@ Clarin License Parameters
 * **License Required Confirmation**
   - specifies the way user should confirm the license agreement during the item file download
   - available options:
-    - **Not required**    - any user, even not authenticated, can download file. No license confirmation is not required.
-    - **Ask only once**   - only authenticated user can download file. 
+    - **Not Required**    - any user, even not authenticated, can download file. No license confirmation is required.
+    - **Ask Only Once**   - only authenticated user can download file. 
                             User is required to confirm the license only the first time the file is downloaded.
     - **Ask Always**      - only authenticated user can download file. 
                             User is required to confirm the license every time the file is downloaded.
-    - **Allow anonymous** - any user, even not authenticated, can download file. 
+    - **Allow Anonymous** - any user, even not authenticated, can download file. 
                             This option requires the license confirmation every time the file is downloaded.
 * **License Labels**
   - specifies the scope of the usage
@@ -48,7 +48,7 @@ Clarin License Parameters
   - specifies the way the file is downloaded, or the information user must fill in during the license confirmation.
     This is a multi-select option.
   - available options:
-    - **The user will receive an email with download instructions** - user can not download file from the UI directly, but receives the download instructions in e-mail
+    - **The user will receive an email with download instructions** - user can not download file from the UI directly, but receives the file download instructions in e-mail
     - **User Name**                                  - user is asked to fill in user name (required field), in License Confirmation dialog                                
     - **Date of birth**                              - user is asked to fill in date of birth (required field)
     - **Address**                                    - user is asked to fill in address (required field)
@@ -57,8 +57,16 @@ Clarin License Parameters
     - **Ask user for organization (optional)**       - user is asked fill in organization (optional field)
     - **Ask user for organization (mandatory)**      - user is asked to fill in organization (required field)  
     - **Ask user for his intentions with the item** - user is asked to fill in his/her intention with the files (required field)  
-    - **Ask for the name and seat (address) of user's academic** - user is asked to fill in more detail about his/her location (required field)  
-       
+    - **Ask for the name and seat (address) of user's academic** - user is asked to fill in more detail about his/her location (required field)
+
+Notes:
+
+- when user is Admin, or has admin permissions for the item - no License Confirmation dialog is shown on file download
+- when user is item's Submitter - no License Confirmation dialog is shown on file download
+- **"Ask Only Once"** and **"Ask Always"** options work for authenticated users only
+- when the **"Allow Anonymous"** option is selected - any user (anonymous or authenticated) will always be asked to confirm the License Confirmation dialog (unless the user is Admin or item's Submitter)
+- when the **Allow Anonymous** and the **The user will receive an email with download instructions** options are selected the **Ask user for another email address** option must be selected too. Otherwise there is no way to send the download file instructions to an unknown anonymous  user
+
 
 License administration
 ======================
