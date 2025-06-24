@@ -1,7 +1,6 @@
 # Clarin Licenses UI
 **Clarin Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
-Administrator user can specify some parameters (License Agreement parameters) that user is forced to fill in during file download.  
-User downloading a file can be forced to click the License Agreement button, and moreover, can be asked to fill in some additional information identifying the downloader, such as full name, organization, country, use case, etc.
+Administrator user can specify some parameters (License Agreement parameters) that user is forced to fill in during file download. User downloading a file can be forced to click the License Agreement button, and moreover, can be asked to fill in some additional information identifying the downloader, such as full name, organization, country, use case, etc.
 
 Thus the user who is downloading file is more aware of the license related to this item, and the submitter user can effectively control the file downloading process, and be notified of who is downloading the file. Finally. Moreover this information is also useful for the Item Download statistics.
 
