@@ -1,20 +1,22 @@
-# Clarin Licenses UI
-**Clarin Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
-Administrator user can specify some parameters (License Agreement parameters) that user is forced to fill in during file download. User downloading a file can be forced to click the License Agreement button, and moreover, can be asked to fill in some additional information identifying the downloader, such as full name, organization, country, use case, etc.
+# Clarin-DSpace Licenses UI
+**Clarin-DSpace Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
+Administrator user can specify some parameters (License Agreement parameters) that user is forced to fill in during file download. 
+
+User downloading a file can be forced to click the License Agreement button, and moreover, can be asked to fill in some additional information identifying the downloader, such as full name, organization, country, use case, etc.
 
 Thus the user who is downloading file is more aware of the license related to this item, and the submitter user can effectively control the file downloading process, and be notified of who is downloading the file. Finally. Moreover this information is also useful for the Item Download statistics.
 
-## Clarin License Definition Options
+## Clarin-DSpace License Definition Options
 
-These options define the way the Clarin License is confirmed by the user who's downloading files from the item.
-The options also define fields visible in the Clarin License Agreement dialog.
+These options define the way the Clarin-DSpace User License is confirmed by the user downloading files from the item.
+The options also define fields visible in the Clarin-DSpace License Agreement dialog.
 
 ### Options:
 
 * **License Name**
   - unique name of the license
 * **License Definition URL**
-  - the URL link of the license, where the license can be viewed, or downloaded
+  - the URL link of the license, where the full text of the license can be viewed, or downloaded
 * **License Required Confirmation**
   - specifies the way user should confirm the license agreement during the item file download
   - available options:
@@ -48,6 +50,7 @@ The options also define fields visible in the Clarin License Agreement dialog.
     - **MIT** (The MIT License)
     - **OSI** (The Open Source Initiative)
 * **Additional Required User Info**
+  - **optional** – used only when additional info or email verification is required
   - specifies the way the file is downloaded, or the information user must fill in during the license confirmation.
     This is a multi-select option.
   - available options:
@@ -71,9 +74,9 @@ Notes:
 - when the **Allow Anonymous** and the **The user will receive an email with download instructions** options are selected - the **Ask user for another email address** option must be selected too. Otherwise there is no way to send the download file instructions to an unknown anonymous  user
 
 
-# Clarin License Administration
+# Clarin-DSpace License Administration
 
-With the new license GUI performing different operations on UFAL utilities database becomes very easy. Following are some instructions how to deal with licenses. This feature is only available for Admin user.
+With the new license GUI performing different operations on the database of licensing information becomes very easy. Following are some instructions how to deal with licenses. This feature is only available for Admin user.
 
 ## View License(s) Information
 
@@ -129,7 +132,7 @@ lr.download.email.cc.hamledt_3.0_license_terms = email@example.com,email2@exampl
 
 lr.cfg is interpolated so you can use variables from local.properties. such as `${lr.hamledt.cc.email}`
 
-# Clarin License Agreement Dialog
+# Clarin-DSpace License Agreement Dialog
 
 This dialog opens when non Admin user and non Item Submitter, clicks the **Download file** button.
 ![Screenshot 2025-06-24 at 14 44 39](https://github.com/user-attachments/assets/889d40d9-0306-4cf9-99a5-4487dff96f92)
@@ -146,7 +149,7 @@ User needs to fill-in the required fields and the license can be confirmed final
 
 Note that, when Admin user or item's Submitter are downloading files, no License Agreement dialog is open, and files are downloaded immediately. Files are also downloaded immediately for other users, when the **License Required Confirmation** option is set to **Not Required**.
 
-# Clarin License implementation details
+# Clarin-DSpace License implementation details
 TODO:
 - what are the relevant db tables and/or entities (generate ER/UML diagram either as an image or as a mermaid diagram)
   - how to define a new field for the license confirmation page
