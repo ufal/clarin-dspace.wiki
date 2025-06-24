@@ -1,4 +1,16 @@
 # Clarin-DSpace Licenses UI
+
+## Public License Selector
+
+In the submission workflow, interactive filling-in of a form, there is a Licensing step, where the submitter assigns an End User License to the submited dataset. The license is either a public license (which allows redistribution, so there is no point in requiring it's signature) or another license, which can have various restrictions. To support both of these options we have developed 2 solutions. If a user already knows the exact license needed and it is already in the list of supported licenses in the repository, it can be directly picked from a list. Otherwise they can use the following workflow.
+
+For the first step we have developed the [Public License Selector](https://github.com/ufal/public-license-selector), which guides users through simple questions, picking the best fitting license to their dataset (data or software), if it is suitable.
+
+If a public license turns out to be unsuitable, there is an option to define a custom license and set it's atributes and conditions in the CLARIN-DSpace Licensing Module, which is one of key extensions of CLARIN-DSpace over the main DSpace.
+
+
+## CLARIN-DSpace Licensing module
+
 **Clarin-DSpace Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
 Administrator user can specify some parameters (License Agreement parameters) that user is forced to fill in during file download. 
 
@@ -153,9 +165,10 @@ Note that, when Admin user or item's Submitter are downloading files, no License
 TODO:
 - what are the relevant db tables and/or entities (generate ER/UML diagram either as an image or as a mermaid diagram)
   - how to define a new field for the license confirmation page
+  - point to the code (in the current v7.6 version) where it is implemented, both frontend abd backend
 - update the images to match the current ui
   - with v7 labels can be created via the ui
-- mention the license selector (in submission)
+- add screenshots for the license selector section
 - adding a license text to the frontend (the license url is /repository/something)
 
  
