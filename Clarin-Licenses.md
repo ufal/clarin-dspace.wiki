@@ -135,7 +135,7 @@ lr.cfg is interpolated so you can use variables from local.properties. such as `
 
 This dialog opens when non Admin user and non Item Submitter, clicks the **Download file** button.
 ![Screenshot 2025-06-24 at 14 44 39](https://github.com/user-attachments/assets/889d40d9-0306-4cf9-99a5-4487dff96f92)
-Also, the item should be related to a license that require the License confirmation, e.g. when the following options are set for the license:
+Also, the item containing files should be related to a license that require the License cnfirmation, e.g. when the following options are set for the license (in the License definition):
 - **License Required Confirmation** = "Ask Always"
 - **Additional Required User Info** = "User Name" + "Country" + "Organization"
 
@@ -145,6 +145,8 @@ Then, the License Agreement Dialog is open:
 Some properties of this dialog are read-only, and filled in automatically by the system, particularly: **"Signer"**, **"User ID"**, **"Item Handle"**, **"Bitstream name"** and **"IP Address"**, the others are those selected by admin in Clarin License definition: **"User Name"**, **"Country"** and **"Organization"**.
 
 User needs to fill-in the required fields and the license can be confirmed finally, by clicking the **"I Agree"** button below.
+
+Note that, when Admin user or item's Submitter are downloading files, no License Agreement dialog is open, and files are downloaded immediately. Files are also downloaded immediately for other users, when the **License Required Confirmation** option is set to **Not Required**.
 
 
  
