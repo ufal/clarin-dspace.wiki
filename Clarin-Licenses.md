@@ -6,7 +6,7 @@ Administrator user can specify some parameters (License Agreement parameters) th
 User, who is downloading file, can be forced to click the License Agreement button, and moreover, user can be asked to fill in some additional information identifying the downloader, such as user name, organization, country etc.
 Thus, the user who is downloading file is more aware of the license related to this item, and the submitter user can effectively control the file downloading process, and be notified of who is downloading the file. Finally. Moreover this information is also useful for the Item Download statistics.
 
-Clarin License Parameters
+## Clarin License Parameters
 
 * **License Name**
   - unique name of the license
