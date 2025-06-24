@@ -139,7 +139,7 @@ Then, the License Agreement Dialog is open:
 
 Some properties of this dialog are read-only, and filled in automatically by the system, particularly: **"Signer"**, **"User ID"**, **"Item Handle"**, **"Bitstream"** name and  **"IP Address"**, the others are those selected by admin in Clarin License definition: **"User Name"**, **"Country"** and **"Organization"**.
 
-User need to fill-in the required fields and the license can be confirmed finally, by clicking the **"I Agree"** button.
+User needs to fill-in the required fields and the license can be confirmed finally, by clicking the **"I Agree"** button below.
 
 
  
