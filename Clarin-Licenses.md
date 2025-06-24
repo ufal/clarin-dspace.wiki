@@ -125,3 +125,4 @@ lr.download.email.cc.hamledt_3.0_license_terms = email@example.com,email2@exampl
 ```
 
 lr.cfg is interpolated so you can use variables from local.properties. such as `${lr.hamledt.cc.email}`
+
