@@ -64,8 +64,8 @@ Notes:
 - when user is Admin, or has admin permissions for the item - no License Confirmation dialog is shown on file download
 - when user is item's Submitter - no License Confirmation dialog is shown on file download
 - **"Ask Only Once"** and **"Ask Always"** options work for authenticated users only
-- when the **"Allow Anonymous"** option is selected - any user (anonymous or authenticated) will always be asked to confirm the License Confirmation dialog (unless the user is Admin or item's Submitter)
-- when the **Allow Anonymous** and the **The user will receive an email with download instructions** options are selected the **Ask user for another email address** option must be selected too. Otherwise there is no way to send the download file instructions to an unknown anonymous  user
+- when the **"Allow Anonymous"** option is selected - any user (anonymous or authenticated) is always asked to confirm the License Confirmation dialog on file download (unless the user is Admin or item's Submitter)
+- when the **Allow Anonymous** and the **The user will receive an email with download instructions** options are selected - the **Ask user for another email address** option must be selected too. Otherwise there is no way to send the download file instructions to an unknown anonymous  user
 
 
 License administration
