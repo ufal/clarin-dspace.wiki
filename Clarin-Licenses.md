@@ -22,7 +22,7 @@ Thus, the user who is downloading file is more aware of the license related to t
                             User is required to confirm the license every time the file is downloaded.
     - **Allow Anonymous** - any user, even not authenticated, can download file. 
                             This option requires the license confirmation every time the file is downloaded.
-* **License Labels**
+* **License Label**
   - specifies the scope of the usage
   - available options:
     - **PUB** (Publicly Available)
