@@ -146,5 +146,13 @@ User needs to fill-in the required fields and the license can be confirmed final
 
 Note that, when Admin user or item's Submitter are downloading files, no License Agreement dialog is open, and files are downloaded immediately. Files are also downloaded immediately for other users, when the **License Required Confirmation** option is set to **Not Required**.
 
+# Clarin License implementation details
+TODO:
+- what are the relevant db tables and/or entities (generate ER/UML diagram either as an image or as a mermaid diagram)
+  - how to define a new field for the license confirmation page
+- update the images to match the current ui
+  - with v7 labels can be created via the ui
+- mention the license selector (in submission)
+- adding a license text to the frontend (the license url is /repository/something)
 
  
