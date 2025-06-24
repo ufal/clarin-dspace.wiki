@@ -18,12 +18,12 @@ User downloading a file can be forced to click the License Agreement button, and
 
 Thus the user who is downloading file is more aware of the license related to this item, and the submitter user can effectively control the file downloading process, and be notified of who is downloading the file. Finally. Moreover this information is also useful for the Item Download statistics.
 
-## Clarin-DSpace License Definition Options
+### Clarin-DSpace License Definition Options
 
 These options define the way the Clarin-DSpace User License is confirmed by the user downloading files from the item.
 The options also define fields visible in the Clarin-DSpace License Agreement dialog.
 
-### Options:
+#### Options:
 
 * **License Name**
   - unique name of the license
