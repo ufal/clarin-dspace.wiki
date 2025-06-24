@@ -1,5 +1,3 @@
-{{toc}}
-
 # Clarin Licenses UI
 **Clarin Licenses UI** allows submitter to enforce stricter terms on the usage of the files related to individual items.
 Administrator user can specify some parameters (License Agreement parameters) that user is forced to fill in during file download.  
