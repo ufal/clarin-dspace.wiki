@@ -166,6 +166,7 @@ TODO:
 - what are the relevant db tables and/or entities (generate ER/UML diagram either as an image or as a mermaid diagram)
   - how to define a new field for the license confirmation page
   - point to the code (in the current v7.6 version) where it is implemented, both frontend abd backend
+  - we always use allow anonymous with send_token and extra_email. Should anything else be allowed?
 - update the images to match the current ui
   - with v7 labels can be created via the ui
 - add screenshots for the license selector section
