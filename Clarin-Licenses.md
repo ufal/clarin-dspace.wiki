@@ -177,16 +177,20 @@ TODO:
 ```mermaid
 ---
 title: Clarin Licenses Class Diagram
+config:
+  class:
+    hideEmptyMembersBox: true
 ---
 classDiagram
-direction LR
-class ClarinLicense
-class ClarinLicenseLabel
+class ClarinLicense:::orange
+class ClarinLicenseLabel:::orange 
 class ClarinUserRegistration
 class ClarinLicenseResourceMapping
 class Bitstream
 class ClarinLicenseResourceUserAllowance
 class ClarinUserMetadata
+class EPerson
+classDef orange fill:#f96
 
 ClarinLicenseLabel "1" *--> "licenses *" ClarinLicense
 ClarinLicense "1" *--> "labels *" ClarinLicenseLabel
@@ -194,6 +198,7 @@ ClarinLicense "1" *--> "resourceMappings *" ClarinLicenseResourceMapping
 ClarinUserRegistration "1" *--> "licenses *" ClarinLicense
 ClarinUserRegistration "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
 ClarinUserRegistration "1" *--> "userMetadata *" ClarinUserMetadata
+EPerson "1" *--> "*" ClarinUserRegistration
 ClarinLicenseResourceMapping "1" *--> "bitstream 1" Bitstream
 ClarinLicenseResourceMapping "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
 ClarinLicenseResourceUserAllowance "1" *--> "userMetadata *" ClarinUserMetadata
