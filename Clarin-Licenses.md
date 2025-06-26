@@ -172,4 +172,27 @@ TODO:
 - add screenshots for the license selector section
 - adding a license text to the frontend (the license url is /repository/something)
 
- 
+# Entity Class Diagram
+
+```mermaid
+classDiagram
+direction BT
+
+class ClarinLicense
+class ClarinLicenseLabel
+class ClarinUserRegistration
+class ClarinLicenseResourceMapping
+class Bitstream
+class ClarinLicenseResourceUserAllowance
+class ClarinUserMetadata
+
+ClarinLicenseLabel "1" *--> "licenses *" ClarinLicense
+ClarinLicense "1" *--> "labels *" ClarinLicenseLabel
+ClarinLicense "1" *--> "resourceMappings *" ClarinLicenseResourceMapping
+ClarinUserRegistration "1" *--> "licenses *" ClarinLicense
+ClarinUserRegistration "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
+ClarinUserRegistration "1" *--> "userMetadata *" ClarinUserMetadata
+ClarinLicenseResourceMapping "1" *--> "bitstream 1" Bitstream
+ClarinLicenseResourceMapping "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
+ClarinLicenseResourceUserAllowance "1" *--> "userMetadata *" ClarinUserMetadata
+```
