@@ -88,26 +88,26 @@ Notes:
 
 # Clarin-DSpace License Administration
 
-With the new license GUI performing different operations on the database of licensing information becomes very easy. Following are some instructions how to deal with licenses. This feature is only available for Admin user.
+With the new license UI performing different operations on the database of licensing information becomes very easy. Following are some instructions how to deal with licenses. This feature is only available for Admin user.
 
 ## View License(s) Information
 
 The Licenses Administration UI can be accessed from the Management panel, see picture below:
 ![Screenshot 2025-06-26 at 14 15 45](https://github.com/user-attachments/assets/7ae75f9b-66ef-4871-840d-c6625ae24011)
 
-On the first screen you will see the list of all available licenses from where you can select licenses to add or delete.
+On the first screen you will see the list of all available licenses from where you can select a license to edit/delete or define a new license.
 ![Screenshot 2025-06-26 at 14 14 00](https://github.com/user-attachments/assets/c33f9e3d-dfd9-4b7b-8571-2041fcdb1f6f)
 
 ## Adding New License
 
-A new license can be added directly from the License Management screen by clicking the “Define License” tab.
-![](docs/images/define_license.png)
+A new license can be added directly from the License Administration screen by clicking the “Define” -> "Define License" button.
+![Screenshot 2025-06-26 at 14 25 49](https://github.com/user-attachments/assets/61acb861-2594-4653-8084-b4965e01e60d)
 
 It is also possible to add a new license from Item Submission and Edit Item screens.
 
 ## Modifying License(s) Information
 
-To modify an existing license goto the License Management screen select the license(s) and click edit.
+To modify an existing license goto the License Administration screen select the license(s) and click edit.
 ![](docs/images/edit_license.png)
 
 After updating the information click update or cancel to discard all changes.
