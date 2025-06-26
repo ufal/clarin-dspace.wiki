@@ -184,11 +184,11 @@ config:
 classDiagram
 class ClarinLicense:::orange
 class ClarinLicenseLabel:::orange 
-class ClarinUserRegistration
-class ClarinLicenseResourceMapping
+class ClarinUserRegistration:::orange 
+class ClarinLicenseResourceMapping:::orange 
 class Bitstream
-class ClarinLicenseResourceUserAllowance
-class ClarinUserMetadata
+class ClarinLicenseResourceUserAllowance:::orange 
+class ClarinUserMetadata:::orange 
 class EPerson
 classDef orange fill:#f96
 
