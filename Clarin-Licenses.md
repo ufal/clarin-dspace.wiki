@@ -100,21 +100,20 @@ On the first screen you will see the list of all available licenses from where y
 
 ## Adding New License
 
-A new license can be added directly from the License Administration screen by clicking the “Define” -> "Define License" button.
+A new license can be added directly from the License Administration screen by clicking the “Define” -> "Define License".
 
 It is also possible to add a new license from Item Submission and Edit Item screens.
 
 ## Modifying License(s) Information
 
-To modify an existing license goto the License Administration screen select the license(s) and click "Edit License".
+To modify an existing license goto the License Administration screen select the license and click "Edit License".
 ![Screenshot 2025-06-26 at 14 33 38](https://github.com/user-attachments/assets/875f9e99-583d-4c86-8c61-4c9276861cd8)
 
 After updating the information click update or cancel to discard all changes.
 
 ## Deleting License(s)
 
-To delete a license select the license(s) and click delete.
-![](docs/images/delete_license.png)
+To delete a license select the license and click "Delete License".
 
 Before confirming the delete operation make sure that no bitstream is using this license otherwise it will remove the license from the bitstream as well. This will not effect the meta-data of item.
 
