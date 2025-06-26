@@ -92,8 +92,10 @@ With the new license GUI performing different operations on the database of lice
 
 ## View License(s) Information
 
-The Licenses GUI can be accessed from the Administrative navigation panel, see picture below:
-![](docs/images/administration_panel.png)
+The Licenses GUI can be accessed from the Management panel, see picture below:
+
+![Screenshot 2025-06-26 at 14 15 45](https://github.com/user-attachments/assets/7ae75f9b-66ef-4871-840d-c6625ae24011)
+
 
 On the first screen you will see the list of all available licenses from where you can select licenses to add or delete.
 ![](docs/images/license_management.png)
