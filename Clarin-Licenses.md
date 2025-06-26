@@ -206,7 +206,7 @@ ClarinLicense "1" *--> "resourceMappings *" ClarinLicenseResourceMapping
 ClarinUserRegistration "1" *--> "licenses *" ClarinLicense
 ClarinUserRegistration "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
 ClarinUserRegistration "1" *--> "userMetadata *" ClarinUserMetadata
-EPerson "1" *--> "*" ClarinUserRegistration
+EPerson "0..1" *--> "*" ClarinUserRegistration
 ClarinLicenseResourceMapping "1" *--> "bitstream 1" Bitstream
 ClarinLicenseResourceMapping "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
 ClarinLicenseResourceUserAllowance "1" *--> "userMetadata *" ClarinUserMetadata
