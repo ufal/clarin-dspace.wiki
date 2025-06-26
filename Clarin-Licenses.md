@@ -175,9 +175,11 @@ TODO:
 # Entity Class Diagram
 
 ```mermaid
+---
+title: Clarin Licenses Class Diagram
+---
 classDiagram
-direction BT
-
+direction LR
 class ClarinLicense
 class ClarinLicenseLabel
 class ClarinUserRegistration
