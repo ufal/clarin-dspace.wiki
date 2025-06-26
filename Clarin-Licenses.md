@@ -96,19 +96,18 @@ The Licenses Administration UI can be accessed from the Management panel, see pi
 ![Screenshot 2025-06-26 at 14 15 45](https://github.com/user-attachments/assets/7ae75f9b-66ef-4871-840d-c6625ae24011)
 
 On the first screen you will see the list of all available licenses from where you can select a license to edit/delete or define a new license.
-![Screenshot 2025-06-26 at 14 14 00](https://github.com/user-attachments/assets/c33f9e3d-dfd9-4b7b-8571-2041fcdb1f6f)
+![Screenshot 2025-06-26 at 14 32 59](https://github.com/user-attachments/assets/7eccf939-da57-4d70-a97b-564c6f4756da)
 
 ## Adding New License
 
 A new license can be added directly from the License Administration screen by clicking the “Define” -> "Define License" button.
-![Screenshot 2025-06-26 at 14 25 49](https://github.com/user-attachments/assets/61acb861-2594-4653-8084-b4965e01e60d)
 
 It is also possible to add a new license from Item Submission and Edit Item screens.
 
 ## Modifying License(s) Information
 
-To modify an existing license goto the License Administration screen select the license(s) and click edit.
-![](docs/images/edit_license.png)
+To modify an existing license goto the License Administration screen select the license(s) and click "Edit License".
+![Screenshot 2025-06-26 at 14 33 38](https://github.com/user-attachments/assets/875f9e99-583d-4c86-8c61-4c9276861cd8)
 
 After updating the information click update or cancel to discard all changes.
 
