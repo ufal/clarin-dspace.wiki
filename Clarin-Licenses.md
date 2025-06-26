@@ -107,9 +107,9 @@ It is also possible to add a new license from Item Submission and Edit Item scre
 ## Modifying License(s) Information
 
 To modify an existing license goto the License Administration screen select the license and click "Edit License".
-![Screenshot 2025-06-26 at 14 33 38](https://github.com/user-attachments/assets/875f9e99-583d-4c86-8c61-4c9276861cd8)
+![Screenshot 2025-06-26 at 15 03 58](https://github.com/user-attachments/assets/2f9df30d-dd06-4fc6-88a7-a8e8692e78ab)
 
-After updating the information click update or cancel to discard all changes.
+After updating the license information click "Save" or close the dialog window to cancel changes.
 
 ## Deleting License(s)
 
@@ -119,15 +119,15 @@ Before confirming the delete operation make sure that no bitstream is using this
 
 ## Attaching License to Items
 
-To attach a license to an item (or all bitstreams of an item in our case) goto Edit Item screen and click on License tab. If no license is currently attached to the item a message will be displayed “No license is attached with this item.”
-![](docs/images/attach_license.png)
+To attach a license to an item (or all bitstreams of an item in our case) goto Edit Item screen and click on License tab.
+![Screenshot 2025-06-26 at 15 02 51](https://github.com/user-attachments/assets/1d7f54f6-cb74-4dee-ad67-e683b4c750f3)
 
-Select the desired license from the list and click update. This will attach the license with all the bitstreams of the item and it will also update the meta-data of the Item.
+Select the desired license from the licenses list and click "Update". This will attach the license with all the bitstreams of the item and it will also update the meta-data of the Item.
+![Screenshot 2025-06-26 at 15 03 08](https://github.com/user-attachments/assets/84f0686a-3928-47f0-b704-83ea38b0ee3f)
 
 ## Detaching License from Items
 
-If a license is already attached to the item a “Remove License” button will be visible in “Edit Item -\> License” tab. Click this button to remove the license from this item, it will remove the license from all bitstreams and it will also update the meta-data for item.
-![](docs/images/detach_license.png)
+If a license is already attached to the item a “Remove License” link will be visible in “Edit Item -\> License” tab. Click this link to remove the license from this item, and click "Update". It will remove the license from all bitstreams and it will also update the meta-data for item.
 
 **If an Item’s meta-data is not consistent with the License attached to its bitstreams. Simply, detach the license from that item and update the license as describe above. This will make the data consistent every where.**
 
