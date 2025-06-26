@@ -95,7 +95,7 @@ With the new license UI performing different operations on the database of licen
 The Licenses Administration UI can be accessed from the Management panel, see picture below:
 ![Screenshot 2025-06-26 at 14 15 45](https://github.com/user-attachments/assets/7ae75f9b-66ef-4871-840d-c6625ae24011)
 
-On the first screen you will see the list of all available licenses from where you can select a license to edit/delete or define a new license.
+On the first screen you will see the list of all available licenses from where you can select a license to edit/delete or define a new license:
 ![Screenshot 2025-06-26 at 14 32 59](https://github.com/user-attachments/assets/7eccf939-da57-4d70-a97b-564c6f4756da)
 
 ## Adding New License
@@ -106,7 +106,7 @@ It is also possible to add a new license from Item Submission and Edit Item scre
 
 ## Modifying License(s) Information
 
-To modify an existing license goto the License Administration screen select the license and click "Edit License".
+To modify an existing license goto the License Administration screen select the license and click "Edit License":
 ![Screenshot 2025-06-26 at 15 03 58](https://github.com/user-attachments/assets/2f9df30d-dd06-4fc6-88a7-a8e8692e78ab)
 
 After updating the license information click "Save" or close the dialog window to cancel changes.
@@ -119,11 +119,12 @@ Before confirming the delete operation make sure that no bitstream is using this
 
 ## Attaching License to Items
 
-To attach a license to an item (or all bitstreams of an item in our case) goto Edit Item screen and click on License tab.
+To attach a license to an item (or all bitstreams of an item in our case) goto Edit Item screen and click on License tab:
 ![Screenshot 2025-06-26 at 15 02 51](https://github.com/user-attachments/assets/1d7f54f6-cb74-4dee-ad67-e683b4c750f3)
 
-Select the desired license from the licenses list and click "Update". This will attach the license with all the bitstreams of the item and it will also update the meta-data of the Item.
+Select the desired license from the licenses list and click "Update":
 ![Screenshot 2025-06-26 at 15 03 08](https://github.com/user-attachments/assets/84f0686a-3928-47f0-b704-83ea38b0ee3f)
+This will attach the license with all the bitstreams of the item and it will also update the meta-data of the Item.
 
 ## Detaching License from Items
 
@@ -144,7 +145,7 @@ lr.cfg is interpolated so you can use variables from local.properties. such as `
 
 # Clarin-DSpace License Agreement Dialog
 
-This dialog opens when non Admin user and non Item Submitter, clicks the **Download file** button.
+This dialog opens when non Admin user and non Item Submitter, clicks the **Download file** button:
 ![Screenshot 2025-06-24 at 14 44 39](https://github.com/user-attachments/assets/889d40d9-0306-4cf9-99a5-4487dff96f92)
 Also, the item containing files should be related to a license that require the License cnfirmation, e.g. when the following options are set for the license (in the License definition):
 - **License Required Confirmation** = "Ask Always"
