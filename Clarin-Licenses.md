@@ -183,14 +183,22 @@ config:
 ---
 classDiagram
 class ClarinLicense:::orange
-class ClarinLicenseLabel:::orange 
-class ClarinUserRegistration:::orange 
-class ClarinLicenseResourceMapping:::orange 
+class ClarinLicenseLabel:::orange
+class ClarinUserRegistration:::orange
+class ClarinLicenseResourceMapping:::orange
 class Bitstream
-class ClarinLicenseResourceUserAllowance:::orange 
-class ClarinUserMetadata:::orange 
+class ClarinLicenseResourceUserAllowance:::orange
+class ClarinUserMetadata:::orange
 class EPerson
+
 classDef orange fill:#f96
+
+click ClarinLicense href "https://github.com/ufal/clarin-dspace/blob/clarin-v7/dspace-api/src/main/java/org/dspace/content/clarin/ClarinLicense.java"
+click ClarinLicenseLabel href "https://github.com/ufal/clarin-dspace/blob/clarin-v7/dspace-api/src/main/java/org/dspace/content/clarin/ClarinLicenseLabel.java"
+click ClarinUserRegistration href "https://github.com/ufal/clarin-dspace/blob/clarin-v7/dspace-api/src/main/java/org/dspace/content/clarin/ClarinUserRegistration.java"
+click ClarinLicenseResourceMapping href "https://github.com/ufal/clarin-dspace/blob/clarin-v7/dspace-api/src/main/java/org/dspace/content/clarin/ClarinLicenseResourceMapping.java"
+click ClarinLicenseResourceUserAllowance href "https://github.com/ufal/clarin-dspace/blob/clarin-v7/dspace-api/src/main/java/org/dspace/content/clarin/ClarinLicenseResourceUserAllowance.java"
+click ClarinUserMetadata href "https://github.com/ufal/clarin-dspace/blob/clarin-v7/dspace-api/src/main/java/org/dspace/content/clarin/ClarinUserMetadata.java"
 
 ClarinLicenseLabel "1" *--> "licenses *" ClarinLicense
 ClarinLicense "1" *--> "labels *" ClarinLicenseLabel
