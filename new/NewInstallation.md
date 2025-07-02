@@ -272,6 +272,9 @@ To check the second part, use a command like
 
 ***
 
+## TODO shibboleth configuration
+start from https://github.com/ufal/clarin-dspace/issues/1032#issuecomment-2066469795
+
 <br>
 
 ## CRON jobs
