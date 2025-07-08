@@ -160,17 +160,6 @@ User needs to fill-in the required fields and the license can be confirmed final
 
 Note that, when Admin user or item's Submitter are downloading files, no License Agreement dialog is open, and files are downloaded immediately. Files are also downloaded immediately for other users, when the **License Required Confirmation** option is set to **Not Required**.
 
-# Clarin-DSpace License implementation details
-TODO:
-- what are the relevant db tables and/or entities (generate ER/UML diagram either as an image or as a mermaid diagram)
-  - how to define a new field for the license confirmation page
-  - point to the code (in the current v7.6 version) where it is implemented, both frontend abd backend
-  - we always use allow anonymous with send_token and extra_email. Should anything else be allowed?
-- update the images to match the current ui
-  - with v7 labels can be created via the ui
-- add screenshots for the license selector section
-- adding a license text to the frontend (the license url is /repository/something)
-
 # Entity Class Diagram
 
 ```mermaid
@@ -210,3 +199,12 @@ ClarinLicenseResourceMapping "1" *--> "bitstream 1" Bitstream
 ClarinLicenseResourceMapping "1" *--> "resourceUserAllowances *" ClarinLicenseResourceUserAllowance
 ClarinLicenseResourceUserAllowance "1" *--> "userMetadata *" ClarinUserMetadata
 ```
+
+# TODOs:
+
+- how to define a new field for the license confirmation page
+- we always use allow anonymous with send_token and extra_email. Should anything else be allowed?
+- update the images to match the current ui
+  - with v7 labels can be created via the ui
+- add screenshots for the license selector section
+- adding a license text to the frontend (the license url is /repository/something)
