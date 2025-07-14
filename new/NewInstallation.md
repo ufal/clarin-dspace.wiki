@@ -300,7 +300,7 @@ run-cli-command.sh = `sudo docker exec -w /dspace/bin dspace8 ./dspace "$@"`
 ```
 0 23 * * * cd /app && ./run-cli-command-88.sh oai import
 
-0 0 * * * cd /app && ./run-cli-command-88.sh index-discovery
+20 0 * * * cd /app && ./run-cli-command-88.sh index-discovery
 
 1 3 * * * cd /app && ./run-cli-command-88.sh subscription-send -f D
 
@@ -310,7 +310,7 @@ run-cli-command.sh = `sudo docker exec -w /dspace/bin dspace8 ./dspace "$@"`
 
 0 4 1 * * cd /app && ./run-cli-command-88.sh cleanup
 
-0 0 * * * cd /app && ./run-cli-command-88.sh health-report -e <YOUR_EMAIL>
+30 0 * * * cd /app && ./run-cli-command-88.sh health-report -e <YOUR_EMAIL>
 ```
 
 or
@@ -321,7 +321,7 @@ RUNCMD="docker compose -p lindatrepo exec dspace /dspace/bin/dspace"
 
 0 23 * * * root $RUNCMD oai import
 
-0 0 * * * root $RUNCMD index-discovery
+20 0 * * * root $RUNCMD index-discovery
 
 1 3 * * * root $RUNCMD subscription-send -f D
 
@@ -331,8 +331,11 @@ RUNCMD="docker compose -p lindatrepo exec dspace /dspace/bin/dspace"
 
 0 4 1 * * root $RUNCMD cleanup -v
 
-0 0 * * * root $RUNCMD health-report -e <YOUR_EMAIL>
+30 0 * * * root $RUNCMD health-report -e <YOUR_EMAIL>
 ```
+
+### NOTE
+*Avoid running any /dspace/bin/dspace commands around midnight. That's when log rotation happens and we've seen log lost (probably due to multiple log rotations)*
 
 
 <br>
