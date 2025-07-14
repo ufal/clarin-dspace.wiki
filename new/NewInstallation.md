@@ -237,6 +237,8 @@ This assumes the following:
 
 Of course, if some ports are different, change them in configuration. 
 
+TODO: document necessary headers (such as X-Forwarded-Proto and X-Forwarded-Port) and ref  https://github.com/dataquest-dev/DSpace/issues/536
+
 <br>
 
 ## CMDI data for machines
