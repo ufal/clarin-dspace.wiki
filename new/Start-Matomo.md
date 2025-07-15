@@ -20,7 +20,7 @@ It uses Matomo for tracking:
 ## How to run Matomo
 **By the Docker**:
 - You can use `dspace-angular/matomo-w-db.yml`
-- Run docker by the command `docker-compose --env-file $ENVFILE -p dq-d7 -f docker/matomo-w-db.yml up`
+- Run docker by the command `docker compose --env-file $ENVFILE -p dq-d7 -f docker/matomo-w-db.yml up`
 - You can override default Matomo Docker envs in you `$ENVFILE`
 
 ### Matomo installation
