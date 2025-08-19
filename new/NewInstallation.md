@@ -115,8 +115,7 @@ S3_UPLOAD_BY_PARTS_ENABLED=false
 
 <hr>
 
-You may need to change DSPACE_REST_PORT to something else, e.g.443. Feel free to leave out the $INSTANCE part and just use the port number.
-
+You may need to change DSPACE_REST_PORT to something else, e.g.443. Feel free to leave out the $INSTANCE part and just use the port number. Remember to replace S3_BUCKET, S3_ACCESS, S3_SECRET and S3_ENDPOINT with your own configuration values.
 In both versions, it is possible to modify the first section of values. An instance is an arbitrary number, but enables several DSpace instances to run on the same machine. Be sure to use different project names (`-p` parameter for Docker Compose)! Also, be sure to check if your machine has sufficient resources (CPU, RAM) for that. 
 
 DSPACE_VER refers to image tag, most are in this list: [[Docker Tags]]
