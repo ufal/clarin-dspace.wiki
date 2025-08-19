@@ -51,11 +51,11 @@ UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 # ===== S3 Storage =====
 S3_STORAGE=1
 S3_ENABLED=true
-S3_BUCKET=mkuchtiak-dspace
+S3_BUCKET=YOUR_BUCKET_NAME          # replace with your S3 bucket
 S3_SUBFOLDER=assetstore
-S3_ACCESS=XXXX
-S3_SECRET=XXXXXX
-S3_ENDPOINT=https://s3.cl4.du.cesnet.cz
+S3_ACCESS=YOUR_ACCESS_KEY           # replace with your S3 access key
+S3_SECRET=YOUR_SECRET_KEY           # replace with your S3 secret key
+S3_ENDPOINT=YOUR_S3_ENDPOINT_URL    # replace with your S3 endpoint URL like s3.cl4.du.cesnet.cz
 S3_RELATIVE_PATH=true
 S3_PATH_STYLE_ACCESS=false
 
@@ -95,11 +95,11 @@ UI_URL=http://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
 # ===== S3 Storage =====
 S3_STORAGE=1
 S3_ENABLED=true
-S3_BUCKET=mkuchtiak-dspace
+S3_BUCKET=YOUR_BUCKET_NAME          # replace with your S3 bucket
 S3_SUBFOLDER=assetstore
-S3_ACCESS=XXXX
-S3_SECRET=XXXXXX
-S3_ENDPOINT=https://s3.cl4.du.cesnet.cz
+S3_ACCESS=YOUR_ACCESS_KEY           # replace with your S3 access key
+S3_SECRET=YOUR_SECRET_KEY           # replace with your S3 secret key
+S3_ENDPOINT=YOUR_S3_ENDPOINT_URL    # replace with your S3 endpoint URL like s3.cl4.du.cesnet.cz
 S3_RELATIVE_PATH=true
 S3_PATH_STYLE_ACCESS=false
 
