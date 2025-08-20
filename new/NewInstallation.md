@@ -116,6 +116,39 @@ If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.
 
 <br>
 
+
+## Example: S3 configuration in public .env
+```
+INSTANCE=0
+DSPACE_HOST=example.com
+DSPACE_VER=dspace-7_x
+DSPACE_SSL=true
+
+DOCKER_OWNER=ufal
+DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
+DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
+
+DSPACE_REST_PORT=443
+UI_PORT=8443
+
+DSPACE_REST_NAMESPACE=/server
+DSPACE_UI_NAMESPACE=/
+
+REST_URL=https://${DSPACE_HOST}:${DSPACE_REST_PORT}${DSPACE_REST_NAMESPACE}
+UI_URL=https://${DSPACE_HOST}:${UI_PORT}${DSPACE_UI_NAMESPACE}
+
+S3_STORAGE=1
+S3_ENABLED=true
+S3_BUCKET=my-dspace-bucket
+S3_SUBFOLDER=assetstore
+S3_ACCESS=AKIAIOSFODNN7EXAMPLE
+S3_SECRET=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+S3_ENDPOINT=https://s3.amazonaws.com
+S3_RELATIVE_PATH=true
+S3_PATH_STYLE_ACCESS=false
+S3_REGION_NAME=us-east-1
+```
+
 ### Run Docker
 
 After setting up `.env` file, run the commands for starting Docker (you can replace `dspace-project-name` with something suitable for you):
