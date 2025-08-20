@@ -117,7 +117,7 @@ If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.
 <br>
 
 
-## Example: S3 configuration in a public `.env` file
+### Example: S3 configuration in a public `.env` file
 ```
 INSTANCE=0
 DSPACE_HOST=example.com
