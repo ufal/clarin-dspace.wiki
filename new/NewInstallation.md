@@ -116,7 +116,6 @@ If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.
 
 <br>
 
-
 ### Example: Public `.env` file
 ```
 INSTANCE=0
