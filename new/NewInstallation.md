@@ -395,11 +395,11 @@ RUNCMD="docker compose -p lindatrepo exec dspace /dspace/bin/dspace"
 
 <br>
 
-# NOTE
+# NOTES
 
 ## OAI
 
-There exists a fear that OAI might be unstable. Please check if OAI shows items after adding (or harvesting) many of them.
+Please check if OAI shows items after adding (or harvesting) many of them.
 They should be visible in the OAI interface. If something is wrong, either an empty site or an Error number and a short description
 will be shown. Check logs of apache-tomcat, try folders `/dspace/log` and `tomcat/logs` (in docker it's usually `/usr/local/tomcat/logs`).
 
