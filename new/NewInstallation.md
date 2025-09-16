@@ -148,6 +148,8 @@ S3_PATH_STYLE_ACCESS=false
 S3_REGION_NAME=us-east-1
 ```
 
+or check [lindat .env file sample](Samples#lindat-env-file)
+
 ### Run Docker
 
 After setting up `.env` file, run the commands for starting Docker (you can replace `dspace-project-name` with something suitable for you):
