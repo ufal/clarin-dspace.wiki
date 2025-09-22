@@ -12,7 +12,7 @@ git clone https://github.com/ufal/dspace-angular
 cd dspace-angular
 ```
 
-* All necessary files are in the frontend repository, so first, checkout [the repository](https://github.com/dataquest-dev/dspace-angular) from GitHub.
+* All necessary files are in the frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from GitHub.
 
 * In order to run DSpace in Docker, `.env` file in the front-end root folder (`dspace-angular/`) with environment variables is necessary. There are two basic scenarios that require slightly different configurations - the example of .env file for each scenario is specified below. (Localhost/Public)
 
@@ -175,7 +175,9 @@ In the folder with Docker compose files (`docker` file in the above) it is also 
 <br>
 
 ### Defining a custom namespace
-[[https://github.com/dataquest-dev/DSpace/wiki/Custom-namespace]]
+[[Custom-namespace]]
+
+**NOTE:** the namespaces (subpath) in the sample `.env` file above and the defaults in `aai.js` don't match, have a look into the custom namespaces also if you plan to use discojuice
 
 <br>
 
