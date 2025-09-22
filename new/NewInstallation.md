@@ -24,6 +24,12 @@ cd dspace-angular
     * `UI_URL` - Compile this from SSL, HOST and UI_NAMESPACE
   * The sample `.env` files also contain `INSTANCE` variable that's used in container names, published ports etc. which provides an option to run multiple dspaces on the same machine
   * The `REST_URL` must be accessible to your users (but during SSR also the express server from the frontend container uses this) 
+  * The S3 portion in the samples is not needed (if not using S3 storage) it's there to surface the variables needed. Also if not using S3 make sure to include the following in your `local.cfg`
+```
+s3.download.direct.enabled = false
+s3.upload.by.parts.enabled = false
+sync.storage.service.enabled = false
+```
 
 * After setting up `.env` file, run Docker and create users.
 
