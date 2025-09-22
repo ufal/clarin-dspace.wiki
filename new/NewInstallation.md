@@ -5,16 +5,24 @@ configuring it, compiling, installing and running.
 * Install [Docker Desktop](https://www.docker.com/get-started/)
 * Docker compose v2 is required. On Linux, it does not always come by default, so if necessary, install it with [official guide](https://docs.docker.com/compose/install/linux/).
 
-All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from github.
+* All necessary files are in frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from GitHub.
 
 ```sh
 git clone https://github.com/ufal/dspace-angular
 cd dspace-angular
 ```
 
-* All necessary files are in the frontend repository, so first, checkout [the repository](https://github.com/ufal/dspace-angular) from GitHub.
-
 * In order to run DSpace in Docker, `.env` file in the front-end root folder (`dspace-angular/`) with environment variables is necessary. There are two basic scenarios that require slightly different configurations - the example of .env file for each scenario is specified below. (Localhost/Public)
+  * The frontend uses several variables to compile the backend address, all starting with a common prefix `DSPACE_REST_`, they are exposed in the `.env + compose file` under different names (also all of them have some default values):
+    * `SSL` - exposed as `DSPACE_SSL`, set true if connecting with the backend over https
+    * `HOST` - exposed as `DSPACE_HOST`, the hostname
+    * `PORT` - exposed as `DSPACE_REST_PORT`, backend port
+    * `NAMESPACE` - exposed as `DSPACE_REST_NAMESPACE`
+  * The frontend doesn't need to be deployed in root (`/`) and you influence this with `DSPACE_UI_NAMESPACE` (also see the section below on custom namespaces)
+  * The backend "needs to know" where it's deployed and which frontends it can communicate with. This is configured via two URLs:
+    * `REST_URL` - This is basically what you compile from SSL, HOST, REST_PORT and REST_NAMESPACE
+    * `UI_URL` - Compile this from SSL, HOST and UI_NAMESPACE
+  * The sample `.env` files also contain `INSTANCE` variable that's used in container names, published ports etc. which provides an option to run multiple dspaces on the same machine
 
 * After setting up `.env` file, run Docker and create users.
 
