@@ -23,6 +23,7 @@ cd dspace-angular
     * `REST_URL` - This is basically what you compile from SSL, HOST, REST_PORT and REST_NAMESPACE
     * `UI_URL` - Compile this from SSL, HOST and UI_NAMESPACE
   * The sample `.env` files also contain `INSTANCE` variable that's used in container names, published ports etc. which provides an option to run multiple dspaces on the same machine
+  * The `REST_URL` must be accessible to your users (but during SSR also the express server from the frontend container uses this) 
 
 * After setting up `.env` file, run Docker and create users.
 
