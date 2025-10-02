@@ -192,7 +192,7 @@ In the folder with Docker compose files (`docker` file in the above) it is also 
 ### Defining a custom namespace
 [[Custom-namespace]]
 
-**NOTE:** the namespaces (subpath) in the sample `.env` file above and the defaults in `aai.js` don't match, have a look into the custom namespaces also if you plan to use discojuice
+**NOTE:** the namespaces (subpath) in the sample `.env` file above and the defaults in `aai.js` don't match, have a look into the custom namespaces also if you plan to use discojuice. There's a dedicated page [[Discojuice set up]].
 
 <br>
 
