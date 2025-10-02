@@ -47,6 +47,8 @@ DSPACE_HOST=localhost
 DSPACE_VER=dspace-7_x
 DSPACE_SSL=false
 
+#  NOTE!: The line below is NECESSARY for localhost, so you want to run the front-end in development mode, uncomment the next line
+# FE_CMD=yarn start:dev
 FE_CMD=yarn start:dev
 
 #please do not edit the following variables unless you know what you are doing
