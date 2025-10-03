@@ -7,7 +7,7 @@ The goal of this proposal is to create a specification for handling citation met
 
 We propose a recommendation to add item metadata in 3 different formats into the HTML source of the item web page served by the repository.
 
-1) Google Scholar format (HTML `<meta />` elements)
+1) Google Scholar format (HTML `<meta />` elements) – in DSpace supported by default
 2) Google Datasets format (ld+json, see https://github.com/ufal/clarin-dspace/issues/878)
 3) CSL JSON for bibliographic managers, exporting to other formats, and formating citations
 
