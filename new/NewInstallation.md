@@ -173,9 +173,16 @@ After setting up `.env` file, run the commands for starting Docker (you can repl
 ```sh
 docker compose --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml pull
 ```
+
+For development mode change cycles you probably want it explicitly rebuilt, use `--build`:
+ ```sh
+docker compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --build
+```
+If you do not want it rebuilt add `--no-build` instead to start it as quickly as possible:
 ```sh
 docker compose --env-file .env -p dspace-project-name -f docker/docker-compose.yml -f docker/docker-compose-rest.yml up -d --no-build
 ```
+
 Now you should be able to open `$UI_URL` (http://localhost:4000/ if you haven't changed it) in you browser. It takes a while before everything starts.
 
 To add administrator and other users, use the following commands, docker compose files and .env exactly the same as above.
