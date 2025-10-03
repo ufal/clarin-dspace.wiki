@@ -10,7 +10,7 @@ We propose a recommendation to add item metadata in 3 different formats into the
 1) Google Scholar format (HTML `<meta />` elements)
    – in DSpace supported by default
 2) Google Datasets format 
-   - ld+json
+   - `ld+json`
    - see https://github.com/ufal/clarin-dspace/issues/878; 
      - implemented in CLARIN-DSpace v5, regression in v7, currently not supported
 3) CSL JSON for bibliographic managers, exporting to other formats, and formating citations
