@@ -28,3 +28,5 @@ Several web-based bibliographic services like Mondeley or Zotero provide browser
 
 This would ensure that users of such services will have ideally simplified 1-click access to highest quality metadata of any resources in CLARIN repositories and VLO.
 
+## status of `dataset` type support
+Zotero now supports explixit `@dataset` type (see the end of https://forums.zotero.org/discussion/63616/new-citation-type-research-data-dataset), but how well it is supported in all export formats and citation styles has to be investigated. 
