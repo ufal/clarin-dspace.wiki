@@ -325,7 +325,7 @@ TODO: document necessary headers (such as X-Forwarded-Proto and X-Forwarded-Port
 <br>
 
 ## CMDI data for machines
-Returning just the cmdi metadata must be ensured in Clarin installations. Add this to the `location /` block from above. 
+Returning just the cmdi metadata must be ensured in Clarin installations. Add this to the `location /` block in NGINX from above. 
 
 ```nginx
 
