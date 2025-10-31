@@ -187,10 +187,10 @@ location = /repository/xmlui/submissions {
 }
 
 location = /repository/oai {
-    return 302 /repository/server/oai;
+    return 307 /repository/server/oai;
 }
-location /repository/oai/ {
-    rewrite ^/repository/oai/(.*)$ /repository/server/oai/$1 redirect;
+location ~ ^/repository/oai/(.*)$ {
+    return 307 /repository/server/oai/$1;
 }
 
 location ~ ^/repository/rest/handle/(.*)/(.*)/refbox {
