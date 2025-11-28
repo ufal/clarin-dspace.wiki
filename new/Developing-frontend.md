@@ -26,4 +26,11 @@ universal:
   preboot: false
 ```
 
-DO NOT ASK ME WHY, FOR I DO NOT KNOW. TRY BOTH VARIANTS, AND SEE IF ANY WORKS. HOW AND WHY IS IT SUDDENLY CHANGED LIKE THIS.
+# Syncing translations
+Whenever you make changes to en.json5, you have to sync the messages using `yarn run sync-i18n`. 
+
+This will run script _/scripts/sync-i18n-files.ts_ for all files in _/src/assets/i18n/_ with en.json5 as source file.
+
+To specify only czech messages run `yarn run sync-i18n -t src/assets/i18n/cs.json5 -i`
+
+See more details: https://wiki.lyrasis.org/pages/viewpage.action?pageId=117735441#DSpace7TranslationInternationalization(i18n)Localization(l10n)-Syncingexistingtranslationswithchangestoen.json5
