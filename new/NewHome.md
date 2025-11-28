@@ -12,7 +12,7 @@ Contents:
 If you are interested in using dspace, check out [the part of wiki for users](For-Users).
 
 # Developers
-Check out [[Developing frontend]] and [[Developing-backend]]
+Check out [[Developing frontend]], [[Developing-backend]], and [[Tutorials]]
 
 
 # About the composition of this project
