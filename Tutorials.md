@@ -1,7 +1,7 @@
 ## Upstream docs
 
 - https://wiki.lyrasis.org/display/DSDOC7x
-- https://github.com/DSpace/RestContract
+- https://github.com/DSpace/RestContract or https://github.com/DSpace/RestContract/blob/dspace-7_x/README.md
 - https://demo.dspace.org/
 
 
