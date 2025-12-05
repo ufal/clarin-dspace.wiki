@@ -187,10 +187,10 @@ location = /repository/xmlui/submissions {
 }
 
 location = /repository/oai {
-    return 307 /repository/server/oai;
+    return 307 /repository/server/oai$is_args$args;
 }
 location ~ ^/repository/oai/(.*)$ {
-    return 307 /repository/server/oai/$1;
+    return 307 /repository/server/oai/$1$is_args$args;
 }
 
 location ~ ^/repository/rest/handle/(.*)/(.*)/refbox {
