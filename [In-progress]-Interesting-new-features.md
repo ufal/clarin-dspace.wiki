@@ -41,10 +41,10 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 **Manual testing scenario:**
 1. Configure `webui.submit.upload.required = false`.
 2. Start a submission in a collection where CLARIN license is normally involved when files exist.
-3. Do **not** upload any file; fill in all required metadata.
-4. Finish the submission.
+3. Do **not** upload any file; fill in all required metadata, except of CLARIN license.
+4. Finish the submission by clicking the "Deposit" button
 5. Verify:
-   - submission completes (no 500 / no blocked step),
+   - submission completes successfully, with no warning message,
    - no CLARIN license step is required for a file-less item,
    - the resulting item is created and visible with correct metadata.
 
