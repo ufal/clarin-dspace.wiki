@@ -353,10 +353,10 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
 #### 1127c) Personal Access Tokens (JWT) creation/deletion + expiry (Issue #1259)
 **Manual testing scenario:**
 1. As a normal authorized user:
-   - create a token with a short expiry (e.g., hours),
-   - verify token is delivered via expected channel (email or output),
+   - create a new clarin-token process to create a new token with a short expiration time, e.g., 2h(2 hours),
+   - verify token is delivered via email,
    - use token where applicable (whatever endpoint accepts it),
-   - delete/deactivate token.
+   - create a new clarin-token process to delete the token previously received by e-mail.
 2. As admin:
    - generate encryption key,
    - create token for another user (by ID/email),
