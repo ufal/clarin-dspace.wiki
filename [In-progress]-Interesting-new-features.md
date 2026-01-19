@@ -392,9 +392,11 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
 #### 1127f) File previews (Issue #1072)
 This overlaps with your FE previews, but on backend side: ensure preview generation/access still works.
 **Manual testing scenario:**
-1. Upload files that should generate previews (images/video/archives depending on enabled types).
-2. Verify previews are generated and visible only as permitted.
-3. Verify restricted item preview access behavior (esp. if preview generation is authenticated).
+1. Set `create.file-preview.on-item-page-load=true` to see the generated file preview on item page load.
+2. Upload files that should generate previews (images/video/archives depending on enabled types),
+   particularly test the **.tar.gz**, **.tgz**, **.xz** and **.7z** file formats
+3. Verify previews are generated and visible properly for those files
+4. Verify restricted item preview access behavior (esp. if preview generation is authenticated).
 
 #### 1127g) Existing users can use name/password auth, but new registration disabled (Issue #1084)
 **Manual testing scenario:**
