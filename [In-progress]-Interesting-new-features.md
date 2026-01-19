@@ -73,14 +73,7 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 **Feature:** Avoid registering both `ClarinVersionedHandleIdentifierProvider` and `VersionedHandleIdentifierProvider` (CLARIN overrides vanilla). Prevents versioned handle confusion / unexpected behavior.
 
 **Manual testing scenario (versioning):**
-1. Ensure versioning is enabled in the environment.
-2. Create a normal item and confirm it gets its expected identifier/handle.
-3. Create a **new version** of that item.
-4. Verify:
-   - version creation succeeds,
-   - handles/identifiers for old/new versions behave per your CLARIN expectations (no duplicates, no missing identifiers),
-   - handle resolution works (old handle resolves to the correct version per your rules),
-   - no identifier-provider related errors in logs on version creation.
+- requires no testing
 
 ---
 
