@@ -65,7 +65,7 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 
 **Edge case:** Import a batch (multiple items), including at least one item **without** a provided handle, and verify:
 - items with handles keep theirs and don’t get extras,
-- items without handles still get minted handles as expected.
+- items without handles will get new handles during import (the same as before)
 
 ---
 
