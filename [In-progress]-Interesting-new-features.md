@@ -349,6 +349,8 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - update URL,
    - search by URL pattern (pagination),
    - delete it.
+<img width="960" height="510" alt="Screenshot 2026-01-20 at 15 09 29" src="https://github.com/user-attachments/assets/96307647-d38a-4d08-af56-4643fdc78f52" />
+
 2. Verify:
    - correct status codes (201/204/404/403),
    - search results include expected data (including links if that was a fix),
@@ -361,6 +363,8 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - verify token is delivered via email,
    - use token where applicable (whatever endpoint accepts it),
    - create a new clarin-token process to delete the token previously received by e-mail.
+<img width="910" height="372" alt="Screenshot 2026-01-20 at 14 40 37" src="https://github.com/user-attachments/assets/69bc0c86-1b88-4598-b0e3-3822f5c16c65" />
+
 2. As admin:
    - generate encryption key,
    - create token for another user (by ID/email),
