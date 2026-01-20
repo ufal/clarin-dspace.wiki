@@ -412,6 +412,7 @@ This overlaps with your FE previews, but on backend side: ensure preview generat
    particularly test the **.tar.gz**, **.tgz**, **.xz** and **.7z** file formats
 3. Verify previews are generated and visible properly for those files
 4. Verify restricted item preview access behavior (esp. if preview generation is authenticated).
+<img width="951" height="522" alt="Screenshot 2026-01-20 at 15 55 30" src="https://github.com/user-attachments/assets/f0271b24-3718-4317-a2ba-fc3ef0cfe6d9" />
 
 #### 1127g) Existing users can use name/password auth, but new registration disabled (Issue #1084) (reviewed mk)
 **Manual testing scenario:**
