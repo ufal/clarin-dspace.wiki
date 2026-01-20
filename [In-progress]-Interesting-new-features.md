@@ -294,6 +294,7 @@ This bundle includes several user-facing permission changes:
 1. Identify at least one item with known correct file metadata and one with intentionally broken metadata (or simulate by editing DB in a test env).
 2. Run script in `-d` dry-run mode, with `-v` to see details.
    Example:
+
    `/dspace/bin/dspace dsrun org.dspace.app.itemupdate.ItemFilesMetadataRepair -d -i <item-uuid> -e <user-email> -v`
 3. Verify:
    - it reports incorrect items accurately,
