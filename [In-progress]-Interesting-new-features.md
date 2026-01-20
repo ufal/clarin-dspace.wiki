@@ -259,6 +259,7 @@ This bundle includes several user-facing permission changes:
 3. Verify:
    - the UI/API/script entry is accessible to authenticated users (as intended),
    - it still enforces object-level permissions (can’t download what user shouldn’t access).
+<img width="835" height="377" alt="Screenshot 2026-01-20 at 15 18 10" src="https://github.com/user-attachments/assets/c686cb4b-f46b-4e2e-baf7-65416a28eb96" />
 
 #### 967b) allow.edit.metadata applies to collection SUBMIT subgroup members (Issue 1200) (reviewed mk)
 **Manual testing scenario:**
