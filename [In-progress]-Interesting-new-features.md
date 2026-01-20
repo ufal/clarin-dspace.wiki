@@ -48,7 +48,7 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
    - no CLARIN license step is required for a file-less item,
    - the resulting item is created and visible with correct metadata.
 
-**Regression check:** Submit another item **with a file** and verify license behavior is still enforced when it should be.
+**Regression check:** Submit another item **with a file** and verify the CLARIN license selection is still enforced when it should be.
 
 ---
 
