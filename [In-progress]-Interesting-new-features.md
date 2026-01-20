@@ -371,10 +371,13 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
 
 #### 1127d) “checkhandles” curation task + statistics correctness (Issue #1269)
 **Manual testing scenario:**
-1. Run `checkhandles` on:
+1. Run `checkhandles` curation task on:
    - a single item,
    - a collection,
    - a community (if supported).
+   Example:
+
+   `/dspace/bin/dspace curate -t checkhandles -i <item-handle> -e <eperson-email> -v`
 2. Verify:
    - it processes all items (not just until first failure),
    - output includes meaningful summary/statistics,
@@ -382,10 +385,13 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
 
 #### 1127e) requiredmetadata curation task fixes (Issue #1233)
 **Manual testing scenario:**
-1. Run requiredmetadata task on:
+1. Run requiredmetadata curation task on:
    - a workspace item,
    - a workflow item,
    - a collection.
+   Example:
+
+   `/dspace/bin/dspace curate -t requiredmetadata -i <item-handle> -e <eperson-email> -v`
 2. Verify:
    - no NPE,
    - required metadata is evaluated per item resource type,
