@@ -52,7 +52,7 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 
 ---
 
-### dataquest-dev/DSpace#1207 — item import: don’t mint extra handle if handle was imported
+### dataquest-dev/DSpace#1207 — item import: don’t create extra item handle if handle is included in imported files.
 **Feature:** Fix “multiple handles created” during item import when a handle is provided from the import handle file.
 
 **Manual testing scenario:**
@@ -61,11 +61,11 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 3. Verify:
    - the item ends up with exactly **one** handle,
    - it matches the imported handle,
-   - no extra handle was minted for the workspace item during import.
+   - no extra handle was created for the item during import.
 
 **Edge case:** Import a batch (multiple items), including at least one item **without** a provided handle, and verify:
-- items with handles keep theirs and don’t get extras,
-- items without handles will get new handles during import (the same as before)
+- items with handles(included in imported files) keep those and don’t get extras,
+- items without handles will obtain new handles during import (the same as before)
 
 ---
 
