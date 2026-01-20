@@ -35,7 +35,7 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 
 ---
 
-### dataquest-dev/DSpace#1230 — submit metadata-only item without CLARIN license
+### dataquest-dev/DSpace#1230 — submit metadata-only item without CLARIN license! (reviewed mk)
 **Feature:** If `webui.submit.upload.required=false`, submitters can submit items with **no files**, and **should not be forced to set/confirm CLARIN License** when there are no files.
 
 **Manual testing scenario:**
@@ -50,9 +50,10 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 
 **Regression check:** Submit another item **with a file** and verify the CLARIN license selection is still enforced when it should be.
 
+
 ---
 
-### dataquest-dev/DSpace#1207 — item import: don’t create extra item handle if handle is included in imported files.
+### dataquest-dev/DSpace#1207 — item import: don’t create extra item handle if handle is included in imported files. (reviewed mk)
 **Feature:** Fix “multiple handles created” during item import when a handle is provided from the import handle file.
 
 **Manual testing scenario:**
@@ -69,7 +70,7 @@ I’m focusing on **user-visible behavior**, **security/permissions**, and **ope
 
 ---
 
-### dataquest-dev/DSpace#1213 — only one versioned identifier provider registered
+### dataquest-dev/DSpace#1213 — only one versioned identifier provider registered (reviewed mk)
 **Feature:** Avoid registering both `ClarinVersionedHandleIdentifierProvider` and `VersionedHandleIdentifierProvider` (CLARIN overrides vanilla). Prevents versioned handle confusion / unexpected behavior.
 
 **Manual testing scenario (versioning):**
@@ -213,7 +214,7 @@ Covered by #665/#572 scenarios; add a quick regression: generate DataCite output
 ### dataquest-dev/DSpace#939 — sync bundle (multiple fixes/features)
 This PR is another bundle. Based on its description, the user-impactful features worth manual coverage are:
 
-#### 939a) Security: downloading file with non-anonymous license (Issue 1055)
+#### 939a) Security: downloading file with non-anonymous license (Issue 1055) (reviewed mk)
 **Manual testing scenario:**
 1. Create an item with a file requiring a non-anonymous license/confirmation.
 2. As anonymous user, attempt download → verify correct block/flow (license prompt or denial per your policy).
@@ -248,7 +249,7 @@ This PR is another bundle. Based on its description, the user-impactful features
 
 ---
 
-### dataquest-dev/DSpace#967 — sync bundle (file downloader access, submitter metadata edit permissions, bitstream upload auth, Matomo tweaks, preview query performance)
+### dataquest-dev/DSpace#967 — sync bundle (file downloader access, submitter metadata edit permissions, bitstream upload auth, Matomo tweaks, preview query performance) (reviewed mk)
 This bundle includes several user-facing permission changes:
 
 #### 967a) Allow access to File Downloader for any authorized user (Issue 1157)
@@ -259,7 +260,7 @@ This bundle includes several user-facing permission changes:
    - the UI/API/script entry is accessible to authenticated users (as intended),
    - it still enforces object-level permissions (can’t download what user shouldn’t access).
 
-#### 967b) allow.edit.metadata applies to collection SUBMIT subgroup members (Issue 1200)
+#### 967b) allow.edit.metadata applies to collection SUBMIT subgroup members (Issue 1200) (reviewed mk)
 **Manual testing scenario:**
 1. Create a collection with a SUBMIT group.
 2. Add a user to that SUBMIT group.
@@ -269,7 +270,7 @@ This bundle includes several user-facing permission changes:
    - user can edit metadata when expected,
    - user cannot edit metadata outside intended scope.
 
-#### 967c) Non-admin uploading file to bundle should not error 500 (Issue 1196)
+#### 967c) Non-admin uploading file to bundle should not error 500 (Issue 1196) (reviewed mk)
 **Manual testing scenario:**
 1. As a non-admin with appropriate WRITE/ADD permissions, upload a file to a bundle (or via submission step that maps to it).
 2. Verify:
@@ -287,7 +288,7 @@ This bundle includes several user-facing permission changes:
 
 ---
 
-### dataquest-dev/DSpace#1021 — ItemFilesMetadataRepair script (CLI repair tool)
+### dataquest-dev/DSpace#1021 — ItemFilesMetadataRepair script (CLI repair tool) (reviewed mk)
 **Feature:** Admin CLI tool to inspect and optionally repair file-related metadata (`local.files.count`, `local.files.size`, `local.has.files`).
 
 **Manual testing scenario:**
@@ -340,7 +341,7 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - unsubscribe works (returns expected status; actually removes/deactivates subscription).
 3. If PDF generator/script is included, run it and verify report is produced and delivered as expected.
 
-#### 1127b) ePIC handles (create/update/search/delete via REST) (Issue #1217)
+#### 1127b) ePIC handles (create/update/search/delete via REST) (Issue #1217) (reviewed mk)
 **Manual testing scenario:**
 1. As admin:
    - create a new ePIC handle for a URL,
@@ -353,7 +354,7 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - search results include expected data (including links if that was a fix),
    - permissions: non-admin cannot perform admin-only operations.
 
-#### 1127c) Personal Access Tokens (JWT) creation/deletion + expiry (Issue #1259)
+#### 1127c) Personal Access Tokens (JWT) creation/deletion + expiry (Issue #1259) (reviewed mk)
 **Manual testing scenario:**
 1. As a normal authorized user:
    - create a new clarin-token process to create a new token with a short expiration time, e.g., 2h(2 hours),
@@ -369,7 +370,7 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - revoked token stops working immediately,
    - token creation limited to max 90 days.
 
-#### 1127d) “checkhandles” curation task + statistics correctness (Issue #1269)
+#### 1127d) “checkhandles” curation task + statistics correctness (Issue #1269) (reviewed mk)
 **Manual testing scenario:**
 1. Run `checkhandles` curation task on:
    - a single item,
@@ -383,7 +384,7 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - output includes meaningful summary/statistics,
    - handle problems are reported correctly.
 
-#### 1127e) requiredmetadata curation task fixes (Issue #1233)
+#### 1127e) requiredmetadata curation task fixes (Issue #1233) (reviewed mk)
 **Manual testing scenario:**
 1. Run requiredmetadata curation task on:
    - a workspace item,
@@ -398,7 +399,7 @@ This PR clearly contains multiple “features worth manual testing”. Here are 
    - duplicates are not shown,
    - collection run traverses all items and reports all missing required metadata.
 
-#### 1127f) File previews (Issue #1072)
+#### 1127f) File previews (Issue #1072) (reviewed mk)
 This overlaps with your FE previews, but on backend side: ensure preview generation/access still works.
 **Manual testing scenario:**
 1. Set `create.file-preview.on-item-page-load=true` to see the generated file preview on item page load.
@@ -407,7 +408,7 @@ This overlaps with your FE previews, but on backend side: ensure preview generat
 3. Verify previews are generated and visible properly for those files
 4. Verify restricted item preview access behavior (esp. if preview generation is authenticated).
 
-#### 1127g) Existing users can use name/password auth, but new registration disabled (Issue #1084)
+#### 1127g) Existing users can use name/password auth, but new registration disabled (Issue #1084) (reviewed mk)
 **Manual testing scenario:**
 1. Set `user.registration=false` as described.
 2. For an existing user:
