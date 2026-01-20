@@ -274,7 +274,7 @@ This bundle includes several user-facing permission changes:
 1. As a non-admin with appropriate WRITE/ADD permissions, upload a file to a bundle (or via submission step that maps to it).
 2. Verify:
    - upload succeeds,
-   - no 500 error,
+   - no 401 error,
    - license confirmation isn’t incorrectly enforced for upload actions (only for download if that’s your policy).
 
 #### 967d) Matomo “track downloads as pageviews”
@@ -293,6 +293,8 @@ This bundle includes several user-facing permission changes:
 **Manual testing scenario:**
 1. Identify at least one item with known correct file metadata and one with intentionally broken metadata (or simulate by editing DB in a test env).
 2. Run script in `-d` dry-run mode, with `-v` to see details.
+   Example:
+   `/dspace/bin/dspace dsrun org.dspace.app.itemupdate.ItemFilesMetadataRepair -d -i <item-uuid> -e <user-email> -v`
 3. Verify:
    - it reports incorrect items accurately,
    - summary counts match expectation.
