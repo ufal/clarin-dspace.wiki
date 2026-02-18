@@ -14,8 +14,8 @@ It uses Matomo for tracking:
 - matomo.site.id = 1
 - matomo.tracker.bitstream.site_id = 1
 - matomo.tracker.oai.site_id = 1
+- matomo.tracker.host.url = # this is interpolated in Spring Bean in `core-services.xml`
 
-**You must set Matomo API URL in the Spring Bean** - update the file `core-services.xml`, check: https://github.com/dataquest-dev/DSpace/pull/182/files#diff-39dd93aab2debd41b09d0508a15179c528a2a71a07b47f692ea5aec8c256935eR157 
 
 ## How to run Matomo
 **By the Docker**:
