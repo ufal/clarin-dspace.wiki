@@ -14,7 +14,7 @@ It uses Matomo for tracking:
 - matomo.site.id = 1
 - matomo.tracker.bitstream.site_id = 1
 - matomo.tracker.oai.site_id = 1
-- matomo.tracker.host.url = # this is interpolated in Spring Bean in `core-services.xml`
+- matomo.tracker.host.url = # should contain `matomo.php` (or whatever is the name of your script) not just the hostname; this is interpolated in Spring Bean in `core-services.xml`
 - matomo.custom.dimension.handle.id = # see below
 
 
