@@ -41,7 +41,7 @@
 
 ## Technical details
 
-Version creation is handled by the current versioning services (frontend and backend), not by the legacy AddNewVersionAction path.
+Version creation is handled by the current versioning services (frontend and backend)
 
 - Frontend flow:
 	- Version action is triggered from the item page icon.
@@ -60,14 +60,3 @@ Version creation is handled by the current versioning services (frontend and bac
 	- Submitters can create versions when submitter versioning is enabled.
 
 [[/docs/images/version-guide/hint-cannot-create-version-as-in-progress-updated.png]]
-
-## Important changes from the old guide
-
-- Entry point changed:
-	- Old guide used the archived submissions checkbox flow.
-	- Current flow starts from the item page version icon.
-- Summary modal is now part of the standard create-version flow.
-- Post-create navigation now goes directly to workspace edit for the cloned draft.
-- Technical implementation now uses current versioning services/repository flow; legacy AddNewVersionAction wording is outdated.
-
-Note: A screenshot of the final review/complete step would still improve this guide.
