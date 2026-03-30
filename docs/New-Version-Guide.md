@@ -21,9 +21,8 @@
 
 3) Click the version icon (branch symbol) on the item page.
 	 A modal opens and asks for a summary of the new version.
-     
+
 [[/docs/images/version-guide/empty-model-when-clicking-version-icon-updated.png]]
-[[/docs/images/version-guide/new-version-summary-screenshot-updated.png]]
 
 4) Enter the summary and click **Create**.
 
@@ -63,7 +62,6 @@ Version creation is handled by the current versioning services (frontend and bac
 	- Submitters can create versions when submitter versioning is enabled.
 
 [[/docs/images/version-guide/hint-cannot-create-version-as-in-progress-updated.png]]
-[[/docs/images/version-guide/empty-model-when-clicking-version-icon-updated.png]]
 
 ## Important changes from the old guide
 
