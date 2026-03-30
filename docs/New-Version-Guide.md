@@ -1,5 +1,3 @@
-# New Version Guide (Updated)
-
 **Q:** I have created a new version of my dataset/tool. Do I need to create a new submission in the repository from the ground up for it?<br>
 **A:** No. You can create a new version as a clone of the existing published record. The system pre-fills the draft with metadata from the previous version, so you only edit what changed.
 
