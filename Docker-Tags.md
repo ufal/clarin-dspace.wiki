@@ -29,82 +29,117 @@ The CI pipeline is defined in two repositories:
 
 ---
 
-# Tagging strategy
+# How tags are built — two-step process
 
-Tag names are generated automatically by [`docker/metadata-action`](https://github.com/docker/metadata-action) according to the following rules (applied in order, multiple tags can apply at once):
+Release tags (e.g. `2026.1`) are **not** built from scratch on tag push. Instead the pipeline has two separate steps:
 
-| Rule | Condition | Example tag produced |
-|------|-----------|---------------------|
-| `dspace-7_x` | Push to the `clarin-v7` branch | `dspace-7_x` |
-| Git commit SHA | Always (every push) | `3b23b8ef` |
-| Branch name | Push to any branch **other than** `clarin-v7` | `customer-uk` (from branch `customer/uk`) |
-| Git tag name | When a Git tag is pushed | `2026.1` |
+## Step 1 — Branch build (`docker.yml`)
 
-> **`latest` is intentionally never set.** There is no `latest` tag.
+Triggered on every push to `clarin-v7` or `customer/*`. Builds **all** images listed above and pushes them with:
+- The **commit SHA** as a tag (always)
+- The **branch-derived tag** (`dspace-7_x` for `clarin-v7`, or the branch name for other branches)
 
-When a **tag suffix** applies to an image (see the tables above), it is appended to *every* tag produced by the above rules. For example, the `-dev` frontend image on a `2026.1` git-tag push produces: `2026.1-dev`, `<sha>-dev`.
+Suffix variants (`-dev`, `-test`, `-loadsql`) are applied to both the SHA tag and the branch tag.
+
+Example tags produced by a push to `clarin-v7` at commit `abc1234`:
+
+```
+ufal/dspace:dspace-7_x
+ufal/dspace:abc1234
+ufal/dspace:dspace-7_x-test
+ufal/dspace:abc1234-test
+ufal/dspace-cli:dspace-7_x
+ufal/dspace-cli:abc1234
+ufal/dspace-solr:dspace-7_x
+ufal/dspace-postgres-pgcrypto:dspace-7_x
+ufal/dspace-postgres-pgcrypto:dspace-7_x-loadsql
+ufal/dspace-angular:dspace-7_x       <- Dockerfile.dist (prod)
+ufal/dspace-angular:abc1234          <- Dockerfile.dist (prod)
+ufal/dspace-angular:dspace-7_x-dev  <- Dockerfile (dev server)
+ufal/dspace-angular:abc1234-dev      <- Dockerfile (dev server)
+```
+
+## Step 2 — Release retag (`tag-release.yml`)
+
+Triggered when a **Git tag is pushed** (e.g. `2026.1`). Does **not** rebuild images. Instead, it pulls the
+existing `<sha>`-tagged images built in Step 1 and adds the version tag.
+
+**Critical:** only the **base images** (no suffix variants) are retagged:
+
+| Retagged | Not retagged |
+|----------|-------------|
+| `ufal/dspace:<sha>` → `ufal/dspace:2026.1` | `ufal/dspace:<sha>-test` — **no** `2026.1-test` exists |
+| `ufal/dspace-cli:<sha>` → `ufal/dspace-cli:2026.1` | |
+| `ufal/dspace-solr:<sha>` → `ufal/dspace-solr:2026.1` | |
+| `ufal/dspace-postgres-pgcrypto:<sha>` → `ufal/dspace-postgres-pgcrypto:2026.1` | `...-loadsql` — **no** `2026.1-loadsql` exists |
+| `ufal/dspace-angular:<sha>` → `ufal/dspace-angular:2026.1` | `...<sha>-dev` — **no** `2026.1-dev` exists |
+
+> **`latest` is intentionally never set** by any workflow.
 
 ---
 
 # Triggers
 
-| Event | Builds | Pushes to Docker Hub |
-|-------|--------|----------------------|
-| Push to `clarin-v7` | ✅ all images | ✅ yes |
-| Push to `customer/*` | ✅ all images | ✅ yes |
-| Push of a Git tag (e.g. `2026.1`) | ✅ all images | ✅ yes |
-| Pull request (any branch) | ✅ all images | ❌ no (sanity check only) |
-| Manual (`workflow_dispatch`) | ✅ all images | ✅ yes |
+| Event | Workflow | What happens |
+|-------|----------|-------------|
+| Push to `clarin-v7` | `docker.yml` | Builds & pushes all images with `dspace-7_x` + SHA tags |
+| Push to `customer/*` | `docker.yml` | Builds & pushes all images with branch-name + SHA tags |
+| Pull request | `docker.yml` | Build only, **no push** (sanity check) |
+| Manual (`workflow_dispatch`) | `docker.yml` | Same as branch push |
+| Git tag push (e.g. `2026.1`) | `tag-release.yml` | Retags existing SHA images with the version name (no rebuild) |
 
 ---
 
 # Tag reference by scenario
 
-## Rolling development tag (`clarin-v7` branch)
+## Rolling development (`clarin-v7` branch)
 
-Every commit to `clarin-v7` overwrites these tags:
+Every commit to `clarin-v7` updates these rolling tags (and also adds a new unique SHA tag):
 
 ```
 ufal/dspace:dspace-7_x
-ufal/dspace:dspace-7_x-test           (test variant)
+ufal/dspace:dspace-7_x-test
 ufal/dspace-cli:dspace-7_x
 ufal/dspace-solr:dspace-7_x
 ufal/dspace-postgres-pgcrypto:dspace-7_x
 ufal/dspace-postgres-pgcrypto:dspace-7_x-loadsql
-ufal/dspace-angular:dspace-7_x        (production/dist image)
-ufal/dspace-angular:dspace-7_x-dev    (dev image)
+ufal/dspace-angular:dspace-7_x        (prod/dist image)
+ufal/dspace-angular:dspace-7_x-dev    (dev image with dev server)
 ```
 
-Each commit also gets a unique SHA tag, e.g. `ufal/dspace:3b23b8ef`.
+## Release (e.g. `2026.1`)
 
-## Release tag (e.g. `2026.1`)
-
-Pushing the Git tag `2026.1` produces:
+Only base images get version tags; suffix variants are **not available** as release tags:
 
 ```
 ufal/dspace:2026.1
-ufal/dspace:2026.1-test
 ufal/dspace-cli:2026.1
 ufal/dspace-solr:2026.1
 ufal/dspace-postgres-pgcrypto:2026.1
-ufal/dspace-postgres-pgcrypto:2026.1-loadsql
-ufal/dspace-angular:2026.1            (production/dist image — default)
-ufal/dspace-angular:2026.1-dev        (dev image — for start:dev)
+ufal/dspace-angular:2026.1            (prod/dist image only)
 ```
 
 ## Customer branch (e.g. `customer/uk`)
 
 ```
 ufal/dspace:customer-uk
+ufal/dspace:customer-uk-test
 ufal/dspace-cli:customer-uk
+ufal/dspace-solr:customer-uk
+ufal/dspace-postgres-pgcrypto:customer-uk
 ufal/dspace-angular:customer-uk
 ufal/dspace-angular:customer-uk-dev
-... (all images with branch-name tag)
 ```
 
 ---
 
 
 
-> **Important:** Setting `FE_CMD=yarn start:dev` with the default (non-dev) image will fail — the source codes are not bundled. Always pair `start:dev` with the `-dev` image.
+> **Important:** Setting `FE_CMD=yarn start:dev` with the default (non-dev) image will fail — the source codes
+> are not bundled. Always pair `start:dev` with a `-dev` tagged image.
+>
+> **Note:** `-dev` images are only available for branch tags (`dspace-7_x-dev`, `customer-uk-dev`) and SHA
+> tags, **not** for release version tags (`2026.1`). For development against a specific release, use the
+> SHA-tagged dev image from that release commit.
+
 
