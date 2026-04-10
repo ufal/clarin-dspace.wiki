@@ -28,7 +28,7 @@ There are several projects (citeproc-js, Citation.js, ad.) that provide import /
 
 ### 3. direct use of the CSL JSON in the web page by web browser plugins
 
-Several web-based bibliographic services like Mondeley or Zotero provide browser plug-ins that simplify adding a user-found resource on the wrb into the user's bibliographic library. When the web page includes metadata directly in CSL JSON the browser plug-in doesn't try to analyse the HTML to identify the metadata attributes, but takes the ready-made bibliographic record directly. 
+Several web-based bibliographic services like Mendeley or Zotero provide browser plug-ins that simplify adding a user-found resource on the wrb into the user's bibliographic library. When the web page includes metadata directly in CSL JSON the browser plug-in doesn't try to analyse the HTML to identify the metadata attributes, but takes the ready-made bibliographic record directly. 
 
 This would ensure that users of such services will have ideally simplified 1-click access to highest quality metadata of any resources in CLARIN repositories and VLO.
 
