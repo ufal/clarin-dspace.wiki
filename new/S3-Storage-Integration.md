@@ -30,8 +30,14 @@ S3_ENDPOINT=your-endpoint
 
 ## Additional properties (local.cfg / dspace.cfg):
 
-Enable direct S3 download via presigned URLs: 
+Enable the S3 assetstore:
+`assetstore.s3.enabled = false`
+
+Enable direct S3 download via presigned URLs:
 `s3.download.direct.enabled = true`
+
+Expiration time (in seconds) of the presigned download URL:
+`s3.download.direct.expiration = 3600`
 
 Enable/disable keeping a local copy alongside S3: 
 `sync.storage.service.enabled = true`
@@ -57,9 +63,9 @@ Enable/disable multipart uploads to S3 (formerly false):
 The storage behavior depends on four factors:
 
 1. **bitstream `store_number` from db**
-2. **`assetstore.s3.enabled`** (on/off switch)  
-3. **`assetstore.index.primary`** (which storage is primary for downloads)  
-4. **`sync.storage.service.enabled`** (whether bitstreams are mirrored in both local + S3) 
+2. **`assetstore.s3.enabled`** (on/off switch for S3 assetstore)
+3. **`assetstore.index.primary`** (which storage is primary for downloads)
+4. **`sync.storage.service.enabled`** (whether bitstreams are mirrored in both local + S3)
 
 ---
 

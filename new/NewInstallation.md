@@ -44,16 +44,18 @@ When running on localhost, the frontend MUST run in development mode. The .env f
 ```sh
 INSTANCE=0
 DSPACE_HOST=localhost
+# latest clarin-v7
 DSPACE_VER=dspace-7_x
 DSPACE_SSL=false
 
 #  NOTE!: The line below is NECESSARY for localhost, so you want to run the front-end in development mode, uncomment the next line
 # FE_CMD=yarn start:dev
+# Since 2026.1: start:dev requires the -dev image suffix (see `DSPACE_UI_IMAGE` below)
 FE_CMD=yarn start:dev
 
 #please do not edit the following variables unless you know what you are doing
 DOCKER_OWNER=ufal
-DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER
+DSPACE_UI_IMAGE=${DOCKER_OWNER}/dspace-angular:$DSPACE_VER-dev
 DSPACE_REST_IMAGE=${DOCKER_OWNER}/dspace:$DSPACE_VER
 
 DSPACE_REST_PORT=808${INSTANCE}
@@ -84,12 +86,9 @@ Example of .env in frontend:
 ```sh
 INSTANCE=0
 DSPACE_HOST=example.com
-DSPACE_VER=dspace-7_x
+DSPACE_VER=2026.1
 DSPACE_SSL=true
 
-# If you want to run the front-end in development mode, uncomment the next line
-# FE_CMD=yarn start:dev
-# NOTE!: The line above is NECESSARY for localhost.
 
 #please do not edit the following variables unless you know what you are doing
 DOCKER_OWNER=ufal
@@ -129,6 +128,10 @@ In both versions, it is possible to modify the first section of values. An insta
 
 DSPACE_VER refers to image tag, most are in this list: [[Docker Tags]]
 
+> **Note (since 2026.1):** If you set `FE_CMD=yarn start:dev` you must use the `-dev` dspace-angular image tag
+> The default image no longer bundles the source code.
+> Also, `dspace-ui.json` is no longer in the `docker/` directory in the default image; it's in the app root
+
 If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.env` where `a.b.c.d` is the IP on the interface that you reverse proxy can reach
 
 <br>
@@ -137,7 +140,7 @@ If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.
 ```
 INSTANCE=0
 DSPACE_HOST=example.com
-DSPACE_VER=dspace-7_x
+DSPACE_VER=2026.1
 DSPACE_SSL=true
 
 DOCKER_OWNER=ufal
