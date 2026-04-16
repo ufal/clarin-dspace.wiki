@@ -3,11 +3,11 @@
 This page summarizes findings from a codebase review and Q&A about the DSpace `healthcheck`, `health-report`, and `report-diff` scripts.
 
 ## Overview
-- Both `healthcheck` and `health-report` run the same set of checks configured by `healthcheck.checks` (dspace/config/modules/healthcheck.cfg).
+- Both ~~healthcheck(obsolete script)~~ and `health-report` run the same set of checks configured by `healthcheck.checks` (dspace/config/modules/healthcheck.cfg).
 - They invoke the same Check implementations (via Report.checks()) but have different entry points and features.
 
 ## Key classes / files
-- org.dspace.health.Report (legacy standalone main)
+- ~~org.dspace.health.Report~~ (legacy standalone main)
 - org.dspace.app.healthreport.HealthReport (DSpaceRunnable script)
 - org.dspace.app.reportdiff.ReportDiff (DSpaceRunnable script to compare reports)
 - dspace-api/src/main/resources/report-diff-fields.json (field labels and order used by report-diff)
@@ -15,14 +15,14 @@ This page summarizes findings from a codebase review and Q&A about the DSpace `h
 
 ## Differences
 - Entry:
-  - `healthcheck` → org.dspace.health.Report (standalone main)
+  - ~~healthcheck(obsolete)~~ → org.dspace.health.Report (standalone main)
   - `health-report` → org.dspace.app.healthreport.HealthReport (script framework)
 - Persistence:
-  - `health-report` saves JSON to the DB in table `report_result` (entity: org.dspace.content.ReportResult).
-  - `healthcheck` prints to stdout and can email; it does not persist to DB.
+  - `health-report` saves JSON to the DB in table `report_result` (entity: org.dspace.content.ReportResult), and can also send e-mai
+  - ~~healthcheck(obsolete)~~ prints to stdout and can email; it does not persist to DB.
 - Output:
   - Both show the same core check data (same Check.report output).
-  - `healthcheck` supports `-v/--verbose` (passes verbose=true to ReportInfo) and formats text slightly differently.
+  - ~~healthcheck(obsolete)~~ supports `-v/--verbose` (passes verbose=true to ReportInfo) and formats text slightly differently.
   - `health-report` stores JSON, can write to a file (`-o`) and email, and records args + executor + last_modified.
 
 ## report-diff (how it works)
@@ -47,12 +47,32 @@ This page summarizes findings from a codebase review and Q&A about the DSpace `h
 
 ## Practical tips
 - Use `health-report` when you want historical snapshots and diffing capabilities.
-- Use `healthcheck` when you need an ad-hoc/legacy verbose run and direct stdout output.
+- Use ~~healthcheck(obsolete)~~ when you need an ad-hoc/legacy verbose run and direct stdout output.
 - Date format for report-diff: `yyyy-MM-dd HH:mm:ss.SSS` (see DateFormatConstants)
 
 ## Example commands
+- Show health-report help: `dspace health-report -h`
+```
+INFORMATION
+This process creates a health report of your DSpace.
+You can choose from these available options:
+  -i, --info            Show help information
+  -e, --email           Send report to specified email address
+  -c, --check           Perform only specific check by index (0-5)
+  -f, --for             Specify the last N days to consider
+  -o, --output          Specify a file to save the report
+
+If you want to execute only one check using -c, use check index:
+   0. General Information
+   1. Item summary
+   2. User summary
+   3. License summary
+   4. Embargo check
+   5. Metadata check
+```
+
 - Run report and save to DB: `dspace health-report`
-- Run legacy verbose: `dspace healthcheck -v`
+- Run report for the "User summary" only: `dspace health-report -c 2`
 - Show report dates: `dspace report-diff -d`
 - Compare last two reports: `dspace report-diff`
 - Compare specific dates: `dspace report-diff -f "2024-01-01 00:00:00.000" -t "2024-02-01 00:00:00.000" -c 1`
