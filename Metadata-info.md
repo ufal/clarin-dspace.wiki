@@ -1,5 +1,3 @@
-> 📝 **This page needs a review for DSpace v7.** The metadata standards described are valid but links and examples may need updating.
-
 Required
 --------
 
@@ -16,12 +14,12 @@ During the submission we require that the user provides at least the following i
 * Content information - type of media (eg. text/audio/…), (if applicable) further classification of the resource (eg. onthology/thesaurus for lexical conceptual resources)
 * Size information - size in bytes/words/n-grams/… (if applicable)
 
-From these we are currently able to provide description of the resource as required by the (minimal) metashare schema (<http://www.meta-net.eu/meta-share/metadata-schema>) and/or our CMDI profile (schema) - <http://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/profiles/clarin.eu:cr1:p_1403526079380/xsd> (or <http://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/profiles/clarin.eu:cr1:p_1349361150622/xsd>)
+From these we are currently able to provide description of the resource as required by the (minimal) metashare schema (<https://www.meta-net.eu/meta-share/metadata-schema>) and/or our CMDI profile (schema) - <https://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/1.x/profiles/clarin.eu:cr1:p_1403526079380/xsd> (or <https://catalog.clarin.eu/ds/ComponentRegistry/rest/registry/1.x/profiles/clarin.eu:cr1:p_1349361150622/xsd>)
 
 OAI-PMH
 -------
 
-The Open Archives Initiative goal is to ease access to material on the Web. They decided to do so by devising a protocol that enables **Data providers** (web servers/repositories owners) to expose their “data about data” (metadata). The exposure happens in a way that allows **Service providers** to programmatically retrieve (**harvest**) these metadata and build some value added services on top of them (ie. adding them to a larger, searchable, collection). The protocol is called [Open Archives Initiative Protocol for Metadata Harvesting](http://www.openarchives.org/OAI/openarchivesprotocol.html) (OAI-PMH).
+The Open Archives Initiative goal is to ease access to material on the Web. They decided to do so by devising a protocol that enables **Data providers** (web servers/repositories owners) to expose their “data about data” (metadata). The exposure happens in a way that allows **Service providers** to programmatically retrieve (**harvest**) these metadata and build some value added services on top of them (ie. adding them to a larger, searchable, collection). The protocol is called [Open Archives Initiative Protocol for Metadata Harvesting](https://www.openarchives.org/OAI/openarchivesprotocol.html) (OAI-PMH).
 
 The *service providers* issue HTTP requests to *data providers* and receive XML responses. The protocol does not define a format (schema?) for the metadata. It is up to particular *Data* and *Services* providers to come up with format that suits their needs. A *Data provider* can even offer more formats. However, among these formats, for interoperability purposes, there must be unqualified [Dublin Core](Metadata_info#Dublin Core).
 
@@ -37,7 +35,7 @@ Ingestion and dissemination crosswalks kind of describe in which way the mapping
 Dublin Core
 -----------
 
-In DSpace you can meet element sets by Dublin Core Metadata Initiative - [DCMI](http://dublincore.org/) - in two places. You’ll encounter [DCMES](dublincore.org/documents/dces/) and [DCTERMS](http://dublincore.org/documents/dcmi-terms/)
+In DSpace you can meet element sets by Dublin Core Metadata Initiative - [DCMI](https://dublincore.org/) - in two places. You’ll encounter [DCMES](https://dublincore.org/specifications/dublin-core/dces/) and [DCTERMS](https://dublincore.org/specifications/dublin-core/dcmi-terms/)
 
 DCMES (or *unqualified dc* or just *dc*) contains (and defines/describes) 15 elements for resource description, none of them is mandatory, some can be repeated (eg. more creators). This is the “minimal” format we must support in OAI-PMH. The categories (elements) are very coarse so by mapping to *DC* we usually “throw” away a lot of information we have about our data. But, on the other hand, everyone, even people outside our “partner projects”, can somehow interpret/use our data.
 
@@ -50,12 +48,12 @@ Our metadata in dc: https://ufal-point.mff.cuni.cz/oai/request?verb=ListRecords&
 Cmdi
 ----
 
-The idea behind [CMDI](http://www.clarin.eu/cmdi) (or Component MetaData Infrastructure) is that one metadata schema can’t “fit” a large community. The elements might be too detailed for one and still to coarse for others, subcommunities might prefer to use different names for same thing etc.
+The idea behind [CMDI](https://www.clarin.eu/content/cmdi-component-metadata-infrastructure) (or Component MetaData Infrastructure) is that one metadata schema can’t “fit” a large community. The elements might be too detailed for one and still to coarse for others, subcommunities might prefer to use different names for same thing etc.
 
 So the solution is to let the users/organizations create own schemas but with ensured “semantic interoperability”. Schema/profile is created from components - sets of metadata elements and other components. The components and profiles are stored in component registry and thus can be shared and reused.
-User can create new components, but the elements used must be linked to a database of atomic concepts (**data categories**). This then allows to “see” that for example ‘a noun’ and ‘a substantive’ is the same concept and for example search for tools/articles/… about ‘nouns’ can also refer to ‘substantives’. On such data category registry is [Isocat](http://www.isocat.org/interface/) and the “purl” identifiers maintained by dcmi are also accepted.
+User can create new components, but the elements used must be linked to a database of atomic concepts (**data categories**). This then allows to “see” that for example ‘a noun’ and ‘a substantive’ is the same concept and for example search for tools/articles/… about ‘nouns’ can also refer to ‘substantives’. The data category registry used is the [CLARIN Concept Registry (CCR)](https://vocabularies.clarin.eu/clavas/ccr/en/) and the “purl” identifiers maintained by dcmi are also accepted.
 
-~~As I understand it , we’ll have to use a profile registered in the component registry, if we want to offer *CMDI* over *OAI-PMH*. To get full access to [component registry](http://catalog.clarin.eu/ds/ComponentRegistry/) , I think, we need a login. Is there some institutional one? Or how does this work?~~
+~~As I understand it , we’ll have to use a profile registered in the component registry, if we want to offer *CMDI* over *OAI-PMH*. To get full access to [component registry](https://catalog.clarin.eu/ds/ComponentRegistry/) , I think, we need a login. Is there some institutional one? Or how does this work?~~
 
 The component registry was populated by components/profiles based on some of the element sets/schemata widely used (eg. IMDI, OLAC…). To allow a quick transfer for organizations (data providers) using these. So there is a dcmi-terms profile already prepared; it seems natural to be using this as long as we have only few items with metashare md, or while there is no profile available for metashare (they plan to do it in future (???) ).
 
@@ -154,16 +152,16 @@ To make a proper CMD file we also have to add the administrative metadata (“he
 
 ### Tools out there
 
--   CMDI metadata editor - <http://www.sfs.uni-tuebingen.de/nalida/proforma/web/index.html>
--   Arbil CMDI metadata editor - <http://tla.mpi.nl/tools/tla-tools/arbil/>
--   SMC browser - <http://clarin.aac.ac.at/smc-browser/>
--   VLO - see <http://lux13.mpi.nl/clarin/vlo/mapping/index.html for mappings>
+-   COMEDI (CMDI metadata editor) - <https://clarino.uib.no/comedi/>
+-   Arbil (archived) - <https://archive.mpi.nl/forums/t/arbil-information-manuals-download/>
+-   SMC browser - <https://clarin.aac.ac.at/smc-browser/>
+-   VLO - <https://vlo.clarin.eu/>
 
 Meta-share metadata schema
 --------------------------
 
 -   description of language resources (data sets and tools)
--   component based mechanism (CMDI see [user manual p. 15](http://www.meta-net.eu/meta-share/META-SHARE%20%20documentationUserManual.pdf))
+-   component based mechanism (CMDI see [user manual p. 15](https://www.meta-net.eu/meta-share/META-SHARE%20%20documentationUserManual.pdf))
     - grouping together semantically coherent elements
     - elements linked (how exactly? or what does it mean?) to ISOcat data category registry
 -   adds relations notion (to for instance link raw and anotated data), these are represented as elements in schema
@@ -178,18 +176,32 @@ Meta-share metadata schema
 Updating the schema in new installs
 -----------------------------------
 
-The dspace ant build file contains a job to populate the metadata tables. It does so by running MetadataImporter on xml file with described schema. If the schema should change (eg. new items) this file needs to be changed. That can be done either manually or you can update the schema in any running instance (through xmlui) and use MetadataExporter to create this file.
+The DSpace build populates the metadata tables by running `RegistryLoader` on XML files that describe each schema (located in `[dspace-source]/dspace/config/registries/`). If the schema should change (e.g. new fields) the corresponding XML file needs to be updated. That can be done either manually or you can update the schema in a running instance (through the admin UI) and use `MetadataExporter` to regenerate the file.
 
-Run the following from [installation]/config
+### Exporting a metadata schema to XML
 
-This worked in 1.6
+Use the `dsrun` launcher to invoke `MetadataExporter` (`-f` is the output file, `-s` is the schema name):
 
-    java -Ddspace.configuration=./dspace.cfg -cp ../lib/dspace-api-1.6.2.jar:../lib/* org.dspace.administer.MetadataExporter \
-     -f yourCheckout/sources/dspace/config/registries/metashareSchema.xml -s metashare
+    [dspace]/bin/dspace dsrun org.dspace.administer.MetadataExporter \
+      -f [dspace-source]/dspace/config/registries/metashare-schema.xml -s metashare
 
-In 1.8 it is simmilar (-f contains the path to created file; -s name of the schema in dspace instance you are exporting from)
+### Importing (loading) a metadata schema from XML
 
-    java -Ddspace.configuration=./dspace.cfg -cp ../lib/dspace-api-1.8.2.jar:../lib/* org.dspace.administer.MetadataExporter -f [git-checkout-dir]/sources/dspace/config/registries/metashareSchema.xml -s metashare
+Use `registry-loader` to load a schema definition into the database (`-m` for metadata registry):
+
+    [dspace]/bin/dspace registry-loader -metadata [dspace-source]/dspace/config/registries/metashare-schema.xml
+
+To update an existing schema (add new fields without duplicating existing ones), use `MetadataImporter` with the `-u` flag:
+
+    [dspace]/bin/dspace dsrun org.dspace.administer.MetadataImporter \
+      -f [dspace-source]/dspace/config/registries/metashare-schema.xml -u
+
+### Bulk-editing item metadata (CSV)
+
+DSpace 7 also provides CLI scripts for exporting and importing item-level metadata as CSV, useful for batch edits:
+
+    [dspace]/bin/dspace metadata-export -i <collection-handle-or-uuid> -f output.csv
+    [dspace]/bin/dspace metadata-import -f input.csv
 
 Meta-share crosswalk
 --------------------
@@ -233,8 +245,8 @@ Links
 -----
 
 ### Regarding VLO
-* [Faceted browsing](http://catalog.clarin.eu/ds/vlo/)
-* [List of harvested items](http://catalog.clarin.eu/oai-harvester/Charles_University_Prague.html)
-* [how long does it take to harvest us](http://www.clarin.eu/wp2/wg-24/wg-24-documents/oai-pmh/time-consumption-to-harvest-vlo-providers)
-* [changing metadata](http://www.clarin.eu/page/2928)
-* [kind of technical background](http://pubman.mpdl.mpg.de/pubman/faces/viewItemFullPage.jsp?itemId=escidoc:1454694:6)
+* [Faceted browsing](https://vlo.clarin.eu/)
+* [List of harvested items](https://vlo.clarin.eu/data/Charles_University_Prague.html)
+* [how long does it take to harvest us](https://www.clarin.eu/content/time-consumption-harvest-vlo-providers)
+* [changing metadata](https://www.clarin.eu/content/metadata-and-harvesting)
+* [kind of technical background](https://pure.mpg.de/view/item_1454694_6)
