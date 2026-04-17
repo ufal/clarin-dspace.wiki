@@ -1,21 +1,25 @@
-> 📝 **This page needs a review for DSpace v7.** The checklist items are valid but some may need updating for the Docker-based deployment.
-
 ## Handle server
+
+In the Docker-based deployment, the handle server runs inside the `dspace` backend container. The config is generated with `/dspace/bin/make-handle-config` during initial setup. See [Handle Server Setup (v7)](Handle-server-setup) and [Installation](NewInstallation) for full details.
 
 ### Verify handle server is running
 
-The $DSPACE_INSTALLATION_DIRECTORY/handle-server should contain multiple files including `config.dct`. Verify that the java process is running
+The `/dspace/handle-server` directory inside the backend container should contain multiple files including `config.dct`. Verify that the java process is running inside the container:
 
 ```
-~# ps aux | grep handle
-root      6036  0.1  2.8 1648728 59296 ?       Sl   08:42   0:01 /usr/bin/java -Xmx256m -Ddspace.log.init.disable=true -Dlog4j.configuration=log4j-handle-plugin.properties -classpath ... net.handle.server.Main /installation/handle-server
+docker exec dspace0 ps aux | grep handle
+root      6036  0.1  2.8 1648728 59296 ?       Sl   08:42   0:01 /usr/bin/java -Xmx256m -Ddspace.log.init.disable=true -Dlog4j2.configurationFile=log4j2-handle-plugin.xml -classpath ... net.handle.server.Main /dspace/handle-server
 ```
+
+Make sure the IPs in `/dspace/handle-server/config.dct` are set to `0.0.0.0` so the handle server is reachable from outside the Docker container. The handle port (default 2641) must be exposed via nginx `stream` block — see [Handle Server Setup (v7)](Handle-server-setup).
 
 ### Verify handles correctly resolve
 
 If you already have an item access it via hdl.handle.net
 
 ## Shibboleth
+
+In the Docker-based deployment, Shibboleth (shibd) typically runs on the host rather than inside a container. The configuration paths below refer to the host filesystem. See [Installation](NewInstallation) for the overall Docker setup.
 
 ### Turn shibboleth debug logging on
 
@@ -48,6 +52,8 @@ Go to `/etc/shibboleth/shibd.logger` and turn requested DEBUG on e.g.,
 
 ```
 
+Note: The `log4j.*` directives above are part of Shibboleth's own logging (shibd.logger), not the DSpace application logging. DSpace 7 itself uses Log4j2 (`log4j2.xml`).
+
 ### shib_test.pl
 
 Make sure you have made available and shibboleth protected the [test script](https://www.clarin.eu/content/testing-which-attributes-identity-provider-releases).
@@ -63,25 +69,31 @@ openssl s_client -showcerts -connect www.something.org:443
 
 ## Monitoring urls
 
-Exclude traffic from specific monitoring urls from piwik (see http://piwik.org/faq/how-to/faq_80/) and from dspace by adding the ip address (range) to [ingore file](../../blob/lindat/dspace/config/spiders/ufal.ignore.txt).
+Exclude traffic from specific monitoring urls from [Matomo](Start-Matomo) (see https://matomo.org/faq/how-to/faq_60/) and from dspace by adding the ip address (range) to the spider/bot ignore configuration.
 
 
 ## Number of Connections to database
 
-db.maxconnections (local.properties) + hibernate.c3p0.max_size (hibernate.cfg.xml)  < max_connections  (postgres/postgresql.conf)
+DSpace 7 uses the Hikari connection pool. Ensure the total connections configured do not exceed the PostgreSQL limit:
+
+`db.maxconnections` (`local.cfg`) < `max_connections` (`postgres/postgresql.conf`)
+
+In the Docker deployment, the PostgreSQL container's `max_connections` can be set via the docker-compose configuration or a custom `postgresql.conf`.
 
 ## Web server rewrites/redirects
 
-This section contains the necessary rewrites/redirects, it's a mix of apache and nginx configs that should provide the general idea. Depending on your settings you might need to change the ports/paths/hostnames.
+This section contains the necessary rewrites/redirects. In the Docker deployment, nginx runs on the host and proxies to the backend (`/server/`) and frontend containers. See [Installation](NewInstallation) for the Docker compose and nginx setup.
+
+The examples below are a mix of apache and nginx configs that should provide the general idea. Depending on your settings you might need to change the ports/paths/hostnames.
 
 For accept header cmdi and query string format=cmdi.
 In apache it's as follows:
 ```
 # handle cmdi requests with redirects
 RewriteCond %{HTTP_ACCEPT} (.*cmdi.xml.*)
-RewriteRule ^(.*)/xmlui/handle/(.*)$ https://%{HTTP_HOST}$1/oai/cite?metadataPrefix=cmdi&handle=$2 [L,R=301]
+RewriteRule ^(.*)/handle/(.*)$ https://%{HTTP_HOST}$1/server/oai/cite?metadataPrefix=cmdi&handle=$2 [L,R=301]
 RewriteCond %{QUERY_STRING} format=cmdi [NC]
-RewriteRule ^(.*)/xmlui/handle/(.*)$ https://%{HTTP_HOST}$1/oai/cite?metadataPrefix=cmdi&handle=$2 [L,R=301]
+RewriteRule ^(.*)/handle/(.*)$ https://%{HTTP_HOST}$1/server/oai/cite?metadataPrefix=cmdi&handle=$2 [L,R=301]
 ```
 
 You can check it using
@@ -89,7 +101,7 @@ You can check it using
 ```
 http://hdl.handle.net/11234/1-1548@format=cmdi
 
-curl -L -H "Accept: application/x-cmdi+xml"  https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1548
+curl -L -H "Accept: application/x-cmdi+xml"  https://lindat.mff.cuni.cz/repository/handle/11234/1-1548
 ```
 
 If you use *handle prefix from EPIC*,  the prefix should have the namespace handle fragments set correctly to be able to resolve `@format=cmdi`, see e.g., http://hdl.handle.net/0.NA/11858
@@ -116,33 +128,31 @@ If you use *handle prefix from EPIC*,  the prefix should have the namespace hand
 If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
 
-Metadata suggester configuration (location must match what is in `lr.autocomplete.solr.url`) for nginx. Where `lr.autocomplete.solr.url=${dspace.baseUrl}/JSON/solr/` and baseUrl ends with `/repository`
+Metadata suggester configuration (location must match what is in `lr.autocomplete.solr.url`) for nginx. Where `lr.autocomplete.solr.url=${dspace.baseUrl}/JSON/solr/` and baseUrl typically ends with `/server`
 
 Nginx:
 ```
-    location /repository/JSON/solr/ {
-      rewrite /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
+    location /server/JSON/solr/ {
+      rewrite /server/JSON/solr/(.*) /server/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
 
-      proxy_pass http://localhost:8088;
+      proxy_pass http://localhost:8080;
     }
 ```
 apache (VirtualHost)
 ```
 RewriteEngine On
-RewriteRule /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 [L,PT]
+RewriteRule /server/JSON/solr/(.*) /server/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 [L,PT]
 ```
 or do [#733](https://github.com/ufal/clarin-dspace/pull/733) instead
 
-OAI-PMH must be available on http.
-example defaul site from nginx conf:
+OAI-PMH must be available on http. In DSpace 7, the OAI-PMH endpoint is at `/server/oai`. The nginx proxy should route OAI requests directly to the backend container:
 ```
 server {
   listen 80 default_server;
   server_name fqdn localhost;
 
-  location ~ .*/repository/oai.* {
-    ajp_keep_conn on;
-    ajp_pass tomcat8;
+  location ~ .*/server/oai.* {
+    proxy_pass http://localhost:8080;
   }
 
   location / {

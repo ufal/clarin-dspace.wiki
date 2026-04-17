@@ -8,14 +8,19 @@
 - [Release Notes](ReleaseNotes)
 
 **Features**
+- **[All Features](Features)** — full categorised list
 - [CLARIN Licenses](Clarin-Licenses)
 - [DOI Registration](DOI)
-- [PIDs & Handles](PIDs-Persistent-Identifiers) 📝
+- [PIDs & Handles](PIDs-Persistent-Identifiers)
 - [WebLicht Integration](WebLicht-Webservice-Registration-through-repository)
 - [Featured Services / Refbox](Refbox-services-integration)
 - [Citations (proposal)](Citations-–-proposal)
 - [Field-Level Permissions](FineGrainedFieldPermissions)
-- [Google Dataset Search](Support-for-Google-Dataset-Search) 📝
+- [File Previews](Features#file-previews)
+- [Item Versioning](New-Version-Guide)
+- [Google Dataset Search](Support-for-Google-Dataset-Search)
+- [Sharing a Submission](Sharing-a-submission)
+- [Personal Access Tokens](ReleaseNotes#20261)
 - [In-Progress Features]([In-progress]-Interesting-new-features)
 
 **Operations**
@@ -60,9 +65,9 @@
 - [Web Server Overview](Web-Server)
 - [LINDAT Common Theme](lindat-common)
 - [Workshop 2016 Results](CLARIN-DSpace-Workshop-2016-Results)
+- [Authorizations](Authorizations)
 
 **Needs Update 📝**
-- [Authorizations](Authorizations)
 - [Metadata Info](Metadata-info)
 - [Repository Checklist](Repository-Checklist)
 - [Importing Items (CLI)](Importing-items-from-command-line)
