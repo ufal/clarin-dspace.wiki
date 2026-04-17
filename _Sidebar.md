@@ -57,6 +57,14 @@
 - [Tutorials](Tutorials)
 
 **Reference**
+- [Authorizations](Authorizations)
+- [Metadata Info](Metadata-info)
+- [Repository Checklist](Repository-Checklist)
+- [Search, Browse & Filters](Search,-browse-&-filters)
+- [Importing Items (CLI)](Importing-items-from-command-line)
+- [OpenAIRE](OpenAIRE)
+- [Inclusion in OLAC](InclusionInOlac)
+- [Unit Testing](UnitTesting)
 - [Deploy Checks](Internal-Deploy-Checks)
 - [Troubleshooting](Problems-errors)
 - [Versioning Theory](Versioning)
@@ -65,17 +73,6 @@
 - [Web Server Overview](Web-Server)
 - [LINDAT Common Theme](lindat-common)
 - [Workshop 2016 Results](CLARIN-DSpace-Workshop-2016-Results)
-- [Authorizations](Authorizations)
-
-**Needs Update 📝**
-- [Metadata Info](Metadata-info)
-- [Repository Checklist](Repository-Checklist)
-- [Importing Items (CLI)](Importing-items-from-command-line)
-- [Search, Browse & Filters](Search,-browse-&-filters)
-- [OpenAIRE](OpenAIRE)
-- [Inclusion in OLAC](InclusionInOlac)
-- [Unit Testing](UnitTesting)
-- [Piwik](Piwik) · [Piwik Cleaning](PiwikCleaning)
 
 ---
 
@@ -107,5 +104,6 @@
 - [Prerequisites Checklist (v5)](Prerequisites-checklist)
 - [Migration to DSpace 7.2.1](Migration-to-DSpace7.2.1.)
 - [Upgrade From Lindat](Upgrade-From-Lindat-Repository)
+- [Piwik (→ Matomo)](Piwik) · [Piwik Cleaning](PiwikCleaning)
 
 </details>

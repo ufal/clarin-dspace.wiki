@@ -1,4 +1,4 @@
-> 📝 **Piwik has been replaced by Matomo.** See [Start Matomo](Start-Matomo) for the current setup. This page may contain details not yet migrated to the Matomo documentation.
+> ⚠️ **This page documents the legacy Piwik setup and is kept for reference only.** Piwik has been replaced by [Matomo](Start-Matomo). See [Start Matomo](Start-Matomo) for the current analytics setup.
 
 ## Configuration
 See the [[piwik section in configuration|Configuration#piwik]]

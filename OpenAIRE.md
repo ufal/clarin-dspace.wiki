@@ -1,5 +1,3 @@
-> 📝 **This page needs a review for DSpace v7.** OpenAIRE compliance is valid but implementation details may have changed.
-
 OpenAIRE
 ========
 
@@ -8,7 +6,7 @@ Usage
 
 ### Submit
 
-If the data should be exported in OpenAIRE dataset, is chosen by the user during submission by selecting the appropriate European project that funded it. The suggestion box appears after typing the preset number of characters (usually project id or name). At least 4 chars are needed at the time being. Lower numbers leads to quite a lot of false positives as the search is done using “contains”.
+If the data should be exported in OpenAIRE dataset, is chosen by the user during submission by selecting the appropriate European project that funded it. The suggestion box appears after typing the preset number of characters (usually project id or name). At least 4 chars are needed at the time being. Lower numbers leads to quite a lot of false positives as the search is done using "contains".
 
 ![](openaire_submit.png)
 
@@ -16,7 +14,7 @@ If the data should be exported in OpenAIRE dataset, is chosen by the user during
 
 ### Edit
 
-The edit metadata section uses a bit different mechanism. After you’ve added the dc.relation field, enter your search term as the value and click lookup
+The edit metadata section uses a bit different mechanism. After you've added the dc.relation field, enter your search term as the value and click lookup
 
 ![](openaire_edit.png)
 
@@ -27,9 +25,20 @@ A new window will open where you can select the project. Use reasonable search t
 Implementation notes
 --------------------
 
-xoai.xml defines a new context called oai/openaire\_data (instead of the old oai/request). This allows the export in oai\_datacite metadataformat and defines openaire\_data set which is required by the guidelines. Only the items having a dc.relation fields starting with info:eu-repo/grantAgreement/EC/FP are exported through this context.
+`dspace/config/crosswalks/oai/xoai.xml` defines three OAI-PMH contexts for OpenAIRE:
 
-datacite\_openaire.xsl currently only the mandatory and mandatory when applicable fields are exported. With one exception - RelatedIdentifier. None of the recommended and optional fields is implemented.
+-   **`openaire`** (base URL `oai/openaire`) – compliant with OpenAIRE Guidelines 3.0; applies the `openaire.xsl` transformer and exposes `oai_dc` / `mets` metadata formats.
+-   **`openaire4`** (base URL `oai/openaire4`) – compliant with OpenAIRE Guidelines 4.0; applies `openaire4.xsl` and exposes the `oai_openaire` metadata format.
+-   **`openaire_data`** (base URL `oai/openaire_data`) – exports items in `oai_datacite` format and defines the `openaire_data` set required by the data-archive guidelines. Only items whose `dc.relation` starts with `info:eu-repo/grantAgreement/EC/FP` are included.
+
+`datacite_openaire.xsl` currently exports only the mandatory and mandatory-when-applicable fields, with the exception of RelatedIdentifier. None of the recommended or optional fields is implemented.
+
+The relevant XSL files live in `dspace/config/crosswalks/oai/`:
+
+-   `transformers/openaire.xsl` – OpenAIRE Guidelines 1.1 crosswalk
+-   `transformers/openaire4.xsl` – OpenAIRE Guidelines 4.0 crosswalk (ISO 639-3 language normalization, COAR access-rights vocabulary)
+-   `metadataFormats/oai_openaire.xsl` – OAI\_OpenAIRE metadata format (Guidelines 4.0)
+-   `metadataFormats/datacite_openaire.xsl` – DataCite / OpenAIRE schema mapping
 
 ### metadata notes
 
@@ -44,40 +53,46 @@ datacite\_openaire.xsl currently only the mandatory and mandatory when applicabl
 -   description type Abstract - using dc.description
 -   identifier, title and publisher are straight forward
 
-Some extra info was added to the oai solr. **Rebuild of oai solr is needed**.
+Some extra info was added to the oai solr. **Rebuild of oai solr is needed**:
+
+    /dspace/bin/dspace oai import
 
 ### configuration
 
-The authority control is enabled in dspace.cfg, it’s a self named plugin. Note that the field name (dc.relation in this case) is used also in the messages.xml.
+#### OAI module
 
-The openaire authority addon uses a webservice to obtain the list of projects. It caches the list locally, **cronjob is needed to refresh this list** and **bin/openaire-refresh-list should be run after the first deploy**
+OAI-PMH is configured in `dspace/config/modules/oai.cfg`:
 
-openaire.cfg
+    oai.enabled = true
+    oai.path = oai
+    oai.storage = solr
+    oai.config.dir = ${dspace.dir}/config/crosswalks/oai
 
-    projects.filename = ${dspace.dir}/config/openaire-cache.list
-    projects.url = "http://api.openaire.research-infrastructures.eu:8280/is/mvc/openaire/export/FP7/ALL/ALL/project/dspace.do"
-    # Minimum of chars to start searching on the list (default >= 4)
-    projects.suggest.minchar = 4
-    # Maximum of projects listed (default <= 10)
-    projects.suggest.max = 10
+#### OpenAIRE funding lookup
 
-dspace.cfg
+In v7 the funding lookup uses the OpenAIRE REST API directly (no local cache file). The REST connector and data provider are wired via Spring in `dspace/config/spring/api/external-openaire.xml`.
 
-    +plugin.named.org.dspace.content.authority.ChoiceAuthority = \
-    +   org.dspace.content.authority.OpenAIREAuthority = OpenAIRE
+`dspace/config/modules/openaire-client.cfg`:
 
+    openaire.api.url = https://api.openaire.eu
+    openaire.token-service.url = https://aai.openaire.eu/oidc/token
 
-    +choices.plugin.dc.relation = OpenAIRE
-    +choices.presentation.dc.relation = suggest
-    +choices.closed.dc.relation = true
-    +authority.controlled.dc.relation = true
+Unauthenticated requests are limited to 60 per hour. For higher throughput, register an OpenAIRE API client and set the credentials:
+
+    openaire.client.id =
+    openaire.client.secret =
+
+#### OpenAIRE metadata schema
+
+The `oaire` metadata schema is registered in `dspace/config/registries/openaire4-types.xml` and defines fields such as `oaire.fundingStream`, `oaire.awardNumber`, `oaire.awardURI`, `oaire.awardTitle`, `oaire.version`, and `oaire.citation.*`.
+
+Entity relationships for OpenAIRE 4.0 (publication–person, publication–orgunit) are defined in `dspace/config/entities/openaire4-relationships.xml`.
 
 Links
 -----
 
--   http://validator.openaire.eu/ to register and check the repository
-    - (2016-06-15) to register you need your repository to be in re3data https://www.openaire.eu/validator/populateDoarList.action?mode=re3data
--   https://wiki.duraspace.org/display/DSDOC4x/OAI+2.0+Server\#OAI2.0Server-OpenAIREcompliance OpenAIRE authority control addon
--   https://guidelines.openaire.eu/wiki/OpenAIRE\_Guidelines:\_For\_Data\_Archives guidelines
+-   https://validator.openaire.eu/ to register and check the repository
+    - to register you need your repository to be in re3data
+-   https://openaire-guidelines-for-literature-repository-managers.readthedocs.io/en/v4.0.0/ OpenAIRE Guidelines for Literature Repositories v4.0
+-   https://guidelines.openaire.eu/wiki/OpenAIRE\_Guidelines:\_For\_Data\_Archives guidelines for data archives
 -   https://www.openaire.eu/open-access-info/open-access-in-fp7-seventh-research-framework-programme more information link from submission step
-

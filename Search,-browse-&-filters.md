@@ -1,41 +1,54 @@
-> 📝 **This page needs a review for DSpace v7.** The Solr configuration concepts are valid but details may have changed.
-
 # Search, browse & filters 
 
 Few notes about what/where is searched and how to configure it.
 
-## SOLR
+## Solr
 
-`SolrServiceImpl` creates all the solr documents for the "search" core. It adds a field for each metadata record and other fields based on facet/filter configuration.
+`SolrServiceImpl` creates all the Solr documents for the `search` core. It adds a field for each metadata record and other fields based on facet/filter configuration.
 
-
-for more details see
-[https://wiki.duraspace.org/display/DSDOC18/Discovery](https://wiki.duraspace.org/display/DSDOC18/Discovery)
+For more details see the
+[DSpace Discovery documentation](https://wiki.lyrasis.org/display/DSDOC7x/Discovery).
 
 ### (advanced) search
 
-This applies for what you type in the search box. By default all metadata fields are in the search index. To prevent a field from being added to the search index, add its name to `config/modules/discovery.cfg`. Currently only `dc.description.provenance` is ignored.
+This applies to what you type in the search box. By default all metadata fields are in the search index. Module-level settings live in `[dspace]/config/modules/discovery.cfg` (Solr URL, fulltext char limit, projection fields, etc.).
 
 ### facets and filters
 
-These are configured in `config/spring/spring-dspace-addon-discovery-configuration-services.xm` where you create filters/facet by mapping to certain metadata field.
+Facets and filters are configured as Spring beans in `[dspace]/config/spring/api/discovery.xml`. Each filter bean maps an index field name to one or more metadata fields and is then referenced in the `defaultConfiguration` bean (or a context-specific configuration such as `homepageConfiguration`).
 
-For the facet "... View More" functionality, or more precisely its search by prefix (xmlui/search-filter?field=language), it seems necessary to maintain certain "value schema" (`value.toLowerCase()|||value`). Be sure you test it properly when you need to add another facet type...
+The default sidebar facets are: author, subject, rights, language, type, content-in-original-bundle, entity-type, and items-community. Additional search filters (title, publisher, file name/description, relation filters, etc.) are also defined in the same file.
+
+For the facet "View More" functionality (`/search-filter?field=language`), it is still necessary to maintain the value schema (`value.toLowerCase()|||value`). Test thoroughly when adding a new facet type.
 
 ## Browse
 
-From right handed menu Browse->All of the Repository
+In the Angular frontend the browse pages are available under **Browse → All of the Repository**.
 
-configured via `dspace.cfg`; this creates database tables/indexes in postgres (in our case). Currently conatins:
-    
+Browse indexes are configured in `[dspace]/config/dspace.cfg`. The current active indexes are:
+
     webui.browse.index.1 = dateissued:item:dateissued
-    webui.browse.index.2 = author:metadata:dc.contributor.*,dc.creator:text
-    webui.browse.index.3 = title:item:title 
+    webui.browse.index.2 = author:metadata:dc.contributor.*\,dc.creator:text
+    webui.browse.index.3 = title:item:title
     webui.browse.index.4 = subject:metadata:dc.subject.*:text
-    webui.browse.index.5 = publisher:metadata:dc.publisher:text
-    webui.browse.index.6 = language:metadata:dc.language.iso:text
-    webui.browse.index.7 = type:metadata:dc.type:text
-    webui.browse.index.8 = rights:metadata:dc.rights.label:text
+    webui.browse.index.5 = language:metadata:local.language.name:text
 
-details at
-[https://wiki.duraspace.org/pages/viewpage.action?pageId=27001675](https://wiki.duraspace.org/pages/viewpage.action?pageId=27001675)
+Details at the
+[DSpace Browse documentation](https://wiki.lyrasis.org/display/DSDOC7x/Browse).
+
+## Angular frontend configuration
+
+The DSpace Angular UI exposes additional settings for search and browse in `config/config.yml` (see `config/config.example.yml` in the source):
+
+```yaml
+browseBy:
+  showThumbnails: true
+  pageSize: 20
+
+vocabularies:
+  - filter: 'subject'
+    vocabulary: 'srsc'
+    enabled: true
+```
+
+Search and browse page components are routed under `/search` and `/browse/:id`. Filter types supported by the frontend include: text, authority, range, hierarchy, boolean, and ISO-language.

@@ -21,13 +21,14 @@ CLARIN-DSpace is a repository platform built on [DSpace 7](https://wiki.lyrasis.
 
 ## Key features
 
-- **[CLARIN Licenses](Clarin-Licenses)** — license administration and distribution
-- **[DOI Registration](DOI)** — DataCite DOI minting (since 2026.1)
-- **[PIDs & Handles](PIDs-Persistent-Identifiers)** — per-community prefixes, external handles, content negotiation
-- **[WebLicht Integration](WebLicht-Webservice-Registration-through-repository)** — service registration via OAI-PMH
-- **[Featured Services / Refbox](Refbox-services-integration)** — citations and service links on item pages
-- **[Field-Level Permissions](FineGrainedFieldPermissions)** — fine-grained ACLs on submission fields
-- **[Shibboleth AAI](Shibboleth)** · **[DiscoJuice](Discojuice-set-up)** — federated authentication
+- **[CLARIN Licenses](Clarin-Licenses)** — custom license framework with download-time agreement dialog
+- **[PIDs, Handles & DOIs](PIDs-Persistent-Identifiers)** — per-community prefixes, EPIC API, external handles, DataCite DOI minting
+- **[Submission Workflow](Features#submission-workflow)** — complex fields, autocomplete, CMDI upload, sharing/changing submitter, admin-only fields
+- **[Shibboleth AAI](Shibboleth)** · **[DiscoJuice](Discojuice-set-up)** — federated authentication with auto-registration
+- **[Featured Services / Refbox](Refbox-services-integration)** — citations and linked external services on item pages
+- **[S3 Storage](S3-Storage-Integration)** · **[Matomo Analytics](Start-Matomo)** · **[Health Report](health-report)** — operations & monitoring
+
+👉 **[Full feature list →](Features)**
 
 ---
 

@@ -1,4 +1,4 @@
-> 📝 **Piwik has been replaced by Matomo.** See [Start Matomo](Start-Matomo) for the current setup. The cleanup procedures below may still be applicable to Matomo databases.
+> ⚠️ **This page documents legacy Piwik cleanup procedures and is kept for reference only.** Piwik has been replaced by [Matomo](Start-Matomo). The table names and procedures below may differ in Matomo.
 
 # Deleting data from PIWIK tables
 
