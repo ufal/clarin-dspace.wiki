@@ -1,8 +1,6 @@
-> 📝 **This page needs a review for DSpace v7.** The PID policies are valid but implementation details may have changed. See also [Handle Server Setup (v7)](Handle-server-setup).
-
 # Persistent identifiers
 
-We summarise policies and our usage of PIDs below.
+We summarise policies and our usage of PIDs below. See also the [Handle Server](Handle-Server) page for setting up the CNRI Handle Server.
 
 ## What should a PID be resolved to (bits, web page, metadata)?
 
@@ -10,18 +8,18 @@ By default to a landing page (web page), where a user can read more information 
 
 ## Technical details
 
-* https://lindat.mff.cuni.cz/repository/xmlui/handle/11858/00-097C-0000-0022-AAF5-B 
+* https://lindat.mff.cuni.cz/repository/handle/11858/00-097C-0000-0022-AAF5-B
   * has this PID: 11858/00-097C-0000-0022-AAF5-B 
   * which can be accessed through a handle http proxy http://hdl.handle.net/11858/00-097C-0000-0022-AAF5-B 
     * (see http://hdl.handle.net/11858/00-097C-0000-0022-AAF5-B?noredirect)
 * asking directly for cmdi http://hdl.handle.net/11858/00-097C-0000-0022-AAF5-B@format=cmdi 
   * (see http://hdl.handle.net/11858/00-097C-0000-0022-AAF5-B@format=cmdi?noredirect) 
-    * which points to https://ufal-point.mff.cuni.cz/xmlui/handle/11858/00-097C-0000-0022-AAF5-B?format=cmdi 
-    * and that is redirected to https://lindat.mff.cuni.cz/repository/oai/request?verb=GetRecord&metadataPrefix=cmdi&identifier=oai:ufal-point.mff.cuni.cz:11858/00-097C-0000-0022-AAF5-B
+    * which points to https://lindat.mff.cuni.cz/repository/handle/11858/00-097C-0000-0022-AAF5-B?format=cmdi
+    * and that is redirected to https://lindat.mff.cuni.cz/repository/oai/request?verb=GetRecord&metadataPrefix=cmdi&identifier=oai:lindat.mff.cuni.cz:11858/00-097C-0000-0022-AAF5-B
 
 # Should it point to a state in time or can it change (what about new versions, new formats)?
 
-PID should point to a state of data in time. "Data" here means primarily the abstract information, so a trivial change in format is OK. A non-trivial format change is borderline and it is better to assign it a new PID. A format change that changes the information in data, like exporting PDT 2.5 from PML toCoNLL format (that can only store a subset of the information) clearly requires a new PID.
+PID should point to a state of data in time. "Data" here means primarily the abstract information, so a trivial change in format is OK. A non-trivial format change is borderline and it is better to assign it a new PID. A format change that changes the information in data, like exporting PDT 2.5 from PML to CoNLL format (that can only store a subset of the information) clearly requires a new PID.
 
 ## Who should be able to change the actual data where a PID points to?
 
@@ -36,37 +34,70 @@ Submission. This way submitters can decide the granularity. They submit (and des
 PIDs could be used also for pointing to words in a corpus, for instance, but there are significantly more effective ways to do it.
 
 
-# New handle subsystem implementation in DSpace
+# Handle subsystem in CLARIN-DSpace v7
 
-New handle functionality was implemented in DSpace. This includes the following:
+The handle subsystem has been carried over to DSpace 7 and extended with REST API endpoints and an Angular-based administration UI.
+
+## EPIC PID service integration
+
+CLARIN-DSpace supports registering handles through an external EPIC PID service (v2). The integration is implemented in `PIDServiceEPICv2` (in `dspace-api`, package `org.dspace.handle`), which communicates with the EPIC REST API using HTTP (GET/POST/PUT/DELETE) with Basic authentication.
+
+The service type and credentials are configured in `clarin-dspace.cfg`:
+
+```properties
+# PID service – only "epic" and "epic2" are supported; use "epic2" for EPIC v2
+lr.pid.service.type = epic2
+lr.pid.service.url = https://handle.gwdg.de/pidservice/
+lr.pid.service.user =
+lr.pid.service.pass =
+```
+
+When `lr.pid.resolvemetadata` is `true`, PID metadata (e.g. title) is stored alongside the URL in the EPIC record:
+
+```properties
+lr.pid.resolvemetadata = true
+```
+
+The EPIC handle management UI is available in the Angular frontend at `/epic-handle-table` (admin-only). It allows browsing, creating, editing, and deleting EPIC PIDs by prefix.
 
 ## Per community handle prefix
 
 Functionality to define different handle prefixes for different communities was added. This can be useful for instance in case of merging multiple repositories into one, where the former repositories are transformed into communities.
 
-Example configuration:
+Configuration is in `clarin-dspace.cfg`. Each community is identified by its UUID (use `*` for the default). Multiple lines can be added:
 
-```
+```properties
 # per community pid configurations for pid prefixes of the format:
-# communtity=<community ID>,prefix=<prefix>,type=<local|epic>,canonical_prefix=<URL of handle>,subprefix=<subprefix>
-# multiple configurations can be given separated by semicolon
+# community=<community UUID>,prefix=<prefix>,alternative_prefixes=<pipe separated list>,type=<local|epic>,canonical_prefix=<URL of handle>,subprefix=<subprefix>
+# community=<community UUID> is required
+# multiple configurations can be added using a new configuration line
 # default configuration should have asterisk as the community ID
 # subprefix is only used for local handles
-lindat.pid.community.configurations = community=*,prefix=11858,type=epic,canonical_prefix=http://hdl.handle.net/,subprefix=1
+lr.pid.community.configurations = community=*, prefix=123456789, type=local, canonical_prefix=http://hdl.handle.net/, subprefix=1
+lr.pid.community.configurations = community=47501cdc-e2eb-44e5-85e0-89a31dc8ceee, prefix=123456789, type=local, canonical_prefix=http://hdl.handle.net/, subprefix=2
 ```
 
-the `subprefix` keyword is optional and can be used to generate prefixes of the form: &lt;prefix&gt;/&lt;subprefix&gt;-&lt;handle&gt;.
+The `subprefix` keyword is optional and can be used to generate prefixes of the form: &lt;prefix&gt;/&lt;subprefix&gt;-&lt;handle&gt;.
 
-With [#766](https://github.com/ufal/clarin-dspace/issues/766) the default (`community=*`) is used also for new collections and communties
+Additional handle-related settings in `dspace.cfg`:
+
+```properties
+handle.canonical.prefix = http://hdl.handle.net/
+handle.prefix = 123456789
+handle.dir = ${dspace.dir}/handle-server
+handle.additional.prefixes = 11858, 11234, 11372, 11346, 20.500.12801, 20.500.12800
+handle.plugin.checknameauthority = false
+```
+
+With [#766](https://github.com/ufal/clarin-dspace/issues/766) the default (`community=*`) is used also for new collections and communities.
 
 In LINDAT/CLARIN project the following subprefixes are used for new items starting from June 17th, 2014:
 
-```
-| *Subprefix* | *Description*         |
-|  1          | Common submissions    |
-|  5          | Weblicht Web Services |
-|  6          | Demos                 |
-```
+| Subprefix | Description           |
+|-----------|-----------------------|
+| 1         | Common submissions    |
+| 5         | Weblicht Web Services |
+| 6         | Demos                 |
 
 ## External handles
 
@@ -108,14 +139,42 @@ The following record is an example of an external handle pointing at an existing
 
 ## Changing handle prefix
 
-Although a tool for changing handle prefix already existed in DSpace as a command line tool (bin/dspace), the functionality was reimplemented and corrected and a GUI was added to facilitate this task and prevent user made mistakes. Old handles are preserved in item metadata and if needed the old handles are archived i.e. preserved in handle table but pointed to new handles via the external handle functionality mentioned above.
+Although a tool for changing handle prefix already existed in DSpace as a command line tool (`bin/dspace`), the functionality was reimplemented and corrected and a GUI was added to facilitate this task and prevent user made mistakes. Old handles are preserved in item metadata and if needed the old handles are archived i.e. preserved in handle table but pointed to new handles via the external handle functionality mentioned above.
 
-## New GUI for managing handles
+In the Angular UI the "Change Handle Prefix" form is available under `/handle-table/change-handle-prefix`.
 
-New GUI for managing handles has been developed. This enables users to conveniently browse through existing handles, add new external handles and edit existing external handles
-as well as change handle prefix.
+## REST API endpoints
 
-Screenhost of listing of existing handles:
+The v7 backend exposes the following REST endpoints for handle management:
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/core/handles` | List all handles (paginated) |
+| `GET /api/core/handles/{id}` | Get a single handle by database ID |
+| `POST /api/core/handles` | Create a new handle |
+| `PATCH /api/core/handles/{id}` | Update an existing handle |
+| `POST /api/core/epichandles/{prefix}` | Create an EPIC handle (admin) |
+| `GET /api/services/handles/magic` | List "magic" external handles |
+| `POST /api/services/handles` | Create/shorten an external handle |
+| `PUT /api/services/handles` | Update an external handle |
+
+## Admin UI for managing handles
+
+The handle administration UI is part of the Angular frontend and is restricted to site administrators. It provides pages for browsing handles, creating and editing external handles, and changing the handle prefix.
+
+Frontend routes (admin-only):
+
+| Route | Page |
+|-------|------|
+| `/handle-table` | Handle listing with search and pagination |
+| `/handle-table/new-handle` | Create a new external handle |
+| `/handle-table/edit-handle` | Edit an existing handle |
+| `/handle-table/change-handle-prefix` | Change the global handle prefix |
+| `/epic-handle-table` | EPIC PID listing by prefix |
+| `/epic-handle-table/new-epic-handle` | Create a new EPIC PID |
+| `/epic-handle-table/edit-epic-handle` | Edit an existing EPIC PID |
+
+Screenshot of listing of existing handles:
 
 ![Listing](docs/images/Handles.png)
 
