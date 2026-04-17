@@ -1,21 +1,37 @@
-> 📝 **This page needs a review for DSpace v7.** The SAF import procedure is valid but command syntax may differ. See also [CLI Commands](CLI-commands).
-
 ## Command(s)
+
+The `import` command uses [Simple Archive Format (SAF)](https://wiki.lyrasis.org/display/DSDOC7x/Importing+and+Exporting+Items+via+Simple+Archive+Format) and is registered as a DSpace script (`bin/dspace import`). The command syntax in v7 is unchanged from earlier versions.
+
 ```
-bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /tmp/import -m /tmp/mapfile
+bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /path/to/import -m /path/to/mapfile
 ```
-* `/tmp/mapfile` is an output file that'll be created
-* `/tmp/import` is a directory with structure described below
+
+* `-a` / `--add` — add items to DSpace
+* `-e` / `--eperson` — email of the eperson performing the import (required)
+* `-c` / `--collection` — destination collection Handle or database ID
+* `-s` / `--source` — directory with SAF structure (see below)
+* `-m` / `--mapfile` — output mapfile that will be created (required)
+
+Other useful flags: `-r` (replace), `-d` (delete), `-z` (import from zip file), `-w` (send through workflow), `-v` (validate / test run without importing).
+
+### Docker deployments
+
+When running inside a Docker-based deployment, execute the command inside the `dspace` container:
+
+```
+docker compose exec dspace /dspace/bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /path/to/import -m /path/to/mapfile
+```
 
 ## Directory structure
-At the moment this is pure [Simple Archive Format](https://wiki.duraspace.org/display/DSDOC5x/Importing+and+Exporting+Items+via+Simple+Archive+Format). Create the structure by hand or explore [this tool](https://wiki.duraspace.org/display/DSPACE/Simple+Archive+Format+Packager)
+
+The import directory uses [Simple Archive Format (SAF)](https://wiki.lyrasis.org/display/DSDOC7x/Importing+and+Exporting+Items+via+Simple+Archive+Format), which is fully supported in DSpace v7. Create the structure by hand or explore the [SAF Packager tool](https://wiki.lyrasis.org/display/DSPACE/Simple+Archive+Format+Packager).
 
 ```
-$ ls -R /tmp/import/
-/tmp/import/:
+$ ls -R /path/to/import/
+/path/to/import/:
 1
 
-/tmp/import/1:
+/path/to/import/1:
 contents         license.txt  metadata_local.xml
 dublin_core.xml  Makefile     moses.ini
 ```
@@ -41,3 +57,7 @@ head metadata_local.xml
 * for licensing to work put `dc.rights.uri`, `dc.rights` and `dc.rights.label` in your `dublin_core.xml`
   * these should match license uri, license name and license label of a defined license
 * you'll want `dc.title` and `dc.type`
+
+## CLARIN bulk import REST API
+
+For programmatic imports, CLARIN-DSpace v7 also provides a REST API at `/api/clarin/import/*`. This API exposes endpoints for importing items, workspace items, workflow items, bitstreams, licenses, handles, and other entities. See the [ClarinItemImportController](https://github.com/ufal/clarin-dspace/blob/main/dspace-server-webapp/src/main/java/org/dspace/app/rest/repository/ClarinItemImportController.java) source for available endpoints.
