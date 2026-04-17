@@ -1,3 +1,5 @@
+> ⚠️ **This page is stale and is kept for reference only.** The branching model described here refers to v5-era `clarin-dev` branch.
+
 * fork the project (or [synchronize your fork](https://help.github.com/articles/syncing-a-fork/) with ufal/clarin-dspace)
 * create topic/feature branch off of `clarin-dev` branch `git checkout -b myFeature clarin-dev` (or just `git checkout -b myFeature` if you are on `clarin-dev`)
 * commit your changes locally, add reasonable description, and eventually publish (push) your changes ( you'll need to get familiar with `git add`, `git commit`, `git push`. Google is your friend or [https://git-scm.com/doc](https://git-scm.com/doc))

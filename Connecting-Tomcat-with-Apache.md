@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current docs, see the [Home](Home) page.
+
 # Connecting Tomcat and Apache
 
 There are several possibilities how to connect tomcat and apache. These include

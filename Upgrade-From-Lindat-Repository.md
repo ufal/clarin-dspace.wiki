@@ -1,3 +1,5 @@
+> ⚠️ **This page documents a historical v5→v5+ upgrade and is kept for reference only.** For v5→v7 migration, see [Migration to DSpace 7.2.1](Migration-to-DSpace7.2.1.).
+
 # How to migrate
 
 1. backup your databases

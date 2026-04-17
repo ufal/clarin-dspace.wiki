@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** OpenAIRE compliance is valid but implementation details may have changed.
+
 OpenAIRE
 ========
 

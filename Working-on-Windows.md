@@ -1,3 +1,5 @@
+> ⚠️ **This page is stale and is kept for reference only.**
+
 # Installing under Windows
 
 * ensure you have `make`

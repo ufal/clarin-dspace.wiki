@@ -1,3 +1,5 @@
+> ⚠️ **This page documents the DSpace v5 control panel and is kept for reference only.**
+
 Control Panel
 =============
 

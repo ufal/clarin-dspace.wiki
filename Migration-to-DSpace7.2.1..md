@@ -1,3 +1,5 @@
+> ⚠️ **This page documents v5→v7 migration and is kept for reference.**
+
 ## Overview
 This tutorial assumes using docker containers for deployment of dspace. Docker-compose files contain everything needed to start and run docker, including database, solr, matomo and backend. Docker-compose files referenced in command below can be found in repository:
 https://github.com/dataquest-dev/dspace-angular

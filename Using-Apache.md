@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current web server setup, see [Nginx + Shibboleth](Using-Nginx).
+
 Configure apache to load `mod_shibd` and start shibd.
 * There are example configs in `$SHIB_HOME/etc/shibboleth/`, these include apache config and init.d/systemd scripts
 

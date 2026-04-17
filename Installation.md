@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current installation docs, see [Installation (v7)](NewInstallation).
+
 # This is the old installation guide for v5 based code, be sure you really want to be reading this and not [[NewInstallation]]
 
 

@@ -1,3 +1,5 @@
+> 📝 **Status in DSpace v7 is TBD.** The approach described here was implemented for v5. Verify if the ld+json injection is active in your v7 deployment.
+
 Introduced in [#916](https://github.com/ufal/clarin-dspace/pull/916) & [#924](https://github.com/ufal/clarin-dspace/pull/924), based on https://developers.google.com/search/docs/data-types/dataset (28.02.2020); the code injects `script type="application/ld+json"` in item-view pages based on a predefined mapping and under certain conditions.
 
 Test with https://search.google.com/test/rich-results when deployed.

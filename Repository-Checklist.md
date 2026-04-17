@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** The checklist items are valid but some may need updating for the Docker-based deployment.
+
 ## Handle server
 
 ### Verify handle server is running

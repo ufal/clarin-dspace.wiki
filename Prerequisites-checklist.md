@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 prerequisites and is kept for reference only.** For current installation, see [Installation (v7)](NewInstallation).
+
 This page contains commands to verify installed versions of prerequired software ([versions list](Installation----Prerequisites#basic-software)). Hints to what needs to be accessible if there is no sudo/root account available while installing
 
 ## Ant

@@ -1,3 +1,4 @@
+> ⚠️ **This page documents DSpace v5 configuration and is kept for reference only.** For current config properties, see [Release Notes](ReleaseNotes) and [Installation (v7)](NewInstallation).
 
 ## Configuration variables
 

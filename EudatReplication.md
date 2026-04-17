@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** EUDAT replication is no longer used.
+
 {{toc}}
 
 Eudat Replication

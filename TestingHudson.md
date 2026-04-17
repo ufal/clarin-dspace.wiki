@@ -1,3 +1,5 @@
+> ⚠️ **This page documents v5-era Hudson CI and is kept for reference only.** For current testing, see [Testing](Testing).
+
 {{toc}}
 
 Testing using Hudson

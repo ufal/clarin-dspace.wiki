@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** The Solr configuration concepts are valid but details may have changed.
+
 # Search, browse & filters 
 
 Few notes about what/where is searched and how to configure it.

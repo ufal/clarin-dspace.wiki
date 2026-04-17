@@ -1,3 +1,5 @@
+> 📝 **Piwik has been replaced by Matomo.** See [Start Matomo](Start-Matomo) for the current setup. The cleanup procedures below may still be applicable to Matomo databases.
+
 # Deleting data from PIWIK tables
 
 ## **1. Identifying Suspicious IPs**

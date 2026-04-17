@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current Shibboleth setup, see [Shibboleth](Shibboleth) and [DiscoJuice](Discojuice-set-up).
+
 # Building Shibboleth SP
 
 Compilation of Shibboleth is a tedious but well [documented on Shibboleth wiki](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxSourceBuild)

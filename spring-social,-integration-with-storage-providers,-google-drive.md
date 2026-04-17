@@ -1,3 +1,5 @@
+> ⚠️ **This page documents a DSpace v5 feature and is kept for reference only.** Google Drive integration was not ported to v7.
+
 ## Usage
 
 This page describes the integration of google drive into submission upload step

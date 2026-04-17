@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** For current testing practices, see also [Testing](Testing).
+
 UnitTesting
 ===========
 

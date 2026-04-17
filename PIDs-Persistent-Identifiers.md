@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** The PID policies are valid but implementation details may have changed. See also [Handle Server Setup (v7)](Handle-server-setup).
+
 # Persistent identifiers
 
 We summarise policies and our usage of PIDs below.

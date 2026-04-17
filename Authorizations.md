@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** The concepts are valid but examples may reference v5 specifics.
+
 This is a brief review of what is written in [functional overview](https://wiki.duraspace.org/display/DSDOC5x/Functional+Overview#FunctionalOverview-Authorization) and [business logic layer](https://wiki.duraspace.org/display/DSDOC5x/Business+Logic+Layer#BusinessLogicLayer-Authorization).
 
 * If not explicitely stated the policy is DENY

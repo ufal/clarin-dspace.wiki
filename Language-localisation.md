@@ -1,3 +1,5 @@
+> ⚠️ **This page is stale and is kept for reference only.** It was written for v5 releases from 2017.04 onwards.
+
 **WARNING: These instructions apply for 2017.04 and newer releases.**
 
 ### Localising your installation

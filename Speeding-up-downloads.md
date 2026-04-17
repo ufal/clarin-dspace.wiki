@@ -1,3 +1,5 @@
+> ⚠️ **This page documents a DSpace v5 optimization (XSendFile for xmlui) and is kept for reference only.**
+
 With [#469](https://github.com/ufal/clarin-dspace/issues/469) we've employed XSendFile to speedup bitstream downloads "through" xmlui.
 
 ## What is XSendFile?

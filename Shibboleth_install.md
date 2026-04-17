@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current Shibboleth setup, see [Shibboleth](Shibboleth) and [DiscoJuice](Discojuice-set-up).
+
 # Installation of Shibboleth
 
 If you are lucky the latest Shibboleth SP can be installed via a package manager in your distribution. Always check [the official guide](https://wiki.shibboleth.net/confluence/display/SHIB2/NativeSPLinuxInstall) to figure out the latest/supported versions.

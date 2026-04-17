@@ -1,3 +1,5 @@
+> ⚠️ **This is the old v5 wiki index.** For current documentation, see the [Home](Home) page.
+
 # This is the old installation guide for v5 based code, be sure you really want to be reading this and not [[NewInstallation]]
 # Installation
 

@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** The metadata standards described are valid but links and examples may need updating.
+
 Required
 --------
 

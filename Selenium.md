@@ -1,3 +1,5 @@
+> ⚠️ **This page is stale and is kept for reference only.** For current testing docs, see [Testing](Testing).
+
 Selenium
 ========
 

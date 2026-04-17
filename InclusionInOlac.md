@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** OLAC inclusion is valid but configuration details may have changed.
+
 Inclusion In OLAC
 =================
 

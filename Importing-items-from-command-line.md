@@ -1,3 +1,5 @@
+> 📝 **This page needs a review for DSpace v7.** The SAF import procedure is valid but command syntax may differ. See also [CLI Commands](CLI-commands).
+
 ## Command(s)
 ```
 bin/dspace import -a -e USER_EMAIL -c COLLECTION_HANDLE -s /tmp/import -m /tmp/mapfile

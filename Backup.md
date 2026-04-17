@@ -1,3 +1,5 @@
+> ⚠️ **This page documents DSpace v5 backup procedures and is kept for reference only.** For current docs, see the [Home](Home) page.
+
 Backup
 ======
 

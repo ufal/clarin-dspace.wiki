@@ -1,3 +1,5 @@
+> ⚠️ **This page documents the DSpace v5 overlay mechanism and is kept for reference only.**
+
 Overlays are a way of introducing your local changes to themes or even source code without making the working directory dirty.
 This is done in order to make updates as seamless as possible.
 
