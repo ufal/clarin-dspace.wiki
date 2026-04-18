@@ -2,7 +2,7 @@
 
 ## Handle server
 
-TODO: there's Handle-Server and new/Handle-server-setup, do we need both
+[Handle-Server](Handle-Server) covers the conceptual overview and policy. [Handle server setup (v7)](new/Handle-server-setup) covers Docker-based installation steps.
 
 In the Docker-based deployment, the handle server runs inside the `dspace` backend container. The config is generated with `/dspace/bin/make-handle-config` during initial setup. See [Handle Server Setup (v7)](Handle-server-setup) and [Installation](NewInstallation) for full details.
 
@@ -16,8 +16,6 @@ root      6036  0.1  2.8 1648728 59296 ?       Sl   08:42   0:01 /usr/bin/java -
 ```
 
 Make sure the IPs in `/dspace/handle-server/config.dct` are set to `0.0.0.0` so the handle server is reachable from outside the Docker container. The handle port (default 2641) must be exposed via nginx `stream` block — see [Handle Server Setup (v7)](Handle-server-setup).
-
-TODO:fact check
 
 ### Verify handles correctly resolve
 
@@ -131,7 +129,8 @@ If you use *handle prefix from EPIC*,  the prefix should have the namespace hand
 
 If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
-TODO: how does the language autocomplete work in v7?
+In v7, language autocomplete is served by the `SuggestionRestController` REST endpoint (`GET /server/api/integration/suggester`). The `submission-forms.xml` uses `autocomplete-custom="json_static-iso_langs.json"` which tells the controller to load matching language codes from the bundled `iso_langs.json` file (in `dspace-api`). No nginx or Solr proxy configuration is required for autocomplete in v7.
+
 OAI-PMH must be available on http. In DSpace 7, the OAI-PMH endpoint is at `/server/oai`. The nginx proxy should route OAI requests directly to the backend container:
 ```
 server {

@@ -54,8 +54,7 @@ lr.pid.service.user =
 lr.pid.service.pass =
 ```
 
-TODO: this is odd. handle server plugin is not involved with EPIC handles. But we can have handle metadata with both EPIC and locally hosted handles. Does this config influence both?
-When `lr.pid.resolvemetadata` is `true` (the default), the handle server plugin retrieves item metadata from DSpace and stores it alongside the URL in the EPIC handle record. This allows the handle to carry metadata such as the item title:
+When `lr.pid.resolvemetadata` is `true` (the default), the **local** handle server plugin (`HandlePlugin`) retrieves item metadata from DSpace and includes it in the handle record. This config applies only to locally-hosted handles; EPIC handles are managed exclusively via `PIDServiceEPICv2` which does not consult this flag.
 
 ```properties
 lr.pid.resolvemetadata = true
@@ -80,11 +79,10 @@ lr.pid.community.configurations = community=*, prefix=123456789, type=local, can
 lr.pid.community.configurations = community=47501cdc-e2eb-44e5-85e0-89a31dc8ceee, prefix=123456789, type=local, canonical_prefix=http://hdl.handle.net/, subprefix=2
 ```
 
-TODO: can it handle different epic prefixes (given they have the same creds)?
+Yes — each community can specify its own EPIC prefix in `lr.pid.community.configurations`. The EPIC API credentials (`lr.pid.service.user`/`lr.pid.service.pass`) are shared across all EPIC operations regardless of prefix.
 
 The `subprefix` keyword is optional and can be used to generate prefixes of the form: &lt;prefix&gt;/&lt;subprefix&gt;-&lt;handle&gt;.
 
-TODO: seems unnecessary maybe the last two
 Additional handle-related settings in `dspace.cfg`:
 
 ```properties
@@ -95,8 +93,9 @@ handle.additional.prefixes = 11858, 11234, 11372, 11346, 20.500.12801, 20.500.12
 handle.plugin.checknameauthority = false
 ```
 
-TODO: fact check
-With [#766](https://github.com/ufal/clarin-dspace/issues/766) the default (`community=*`) is used also for new collections and communities.
+`handle.additional.prefixes` and `handle.plugin.checknameauthority = false` are only necessary when the local handle server must serve handles from multiple prefixes (e.g. after merging two repositories, each with its own prefix). For a single-prefix deployment these two settings can be omitted.
+
+The `community=*` entry serves as the catch-all fallback configuration, applied to any community (including newly-created ones) that does not have a specific entry in `lr.pid.community.configurations`.
 
 In LINDAT/CLARIN project the following subprefixes are used for new items starting from June 17th, 2014:
 
