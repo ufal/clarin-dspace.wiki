@@ -131,7 +131,7 @@ If you use *handle prefix from EPIC*,  the prefix should have the namespace hand
 
 If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
-
+TODO: how does the language autocomplete work in v7?
 OAI-PMH must be available on http. In DSpace 7, the OAI-PMH endpoint is at `/server/oai`. The nginx proxy should route OAI requests directly to the backend container:
 ```
 server {

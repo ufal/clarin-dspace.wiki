@@ -154,16 +154,19 @@ To make a proper CMD file we also have to add the administrative metadata (“he
 
 ### Tools out there
 
--   [COMEDI](https://clarino.uib.no/comedi) — modern web-based CMDI profile/component editor (CLARIN)
--   [CLARIN Component Registry](https://catalog.clarin.eu/ds/ComponentRegistry) — browse and create CMDI components and profiles
--   Arbil CMDI metadata editor — archived, no longer maintained
--   [VLO](https://vlo.clarin.eu/) — Virtual Language Observatory, faceted browsing of CLARIN metadata
+TODO: review links, or if at all useful
+
+-   CMDI metadata editor - <http://www.sfs.uni-tuebingen.de/nalida/proforma/web/index.html>
+-   Arbil CMDI metadata editor - <http://tla.mpi.nl/tools/tla-tools/arbil/>
+-   SMC browser - <http://clarin.aac.ac.at/smc-browser/>
+-   VLO - see <http://lux13.mpi.nl/clarin/vlo/mapping/index.html for mappings>
 
 Meta-share metadata schema
 --------------------------
 
 -   description of language resources (data sets and tools)
--   component based mechanism (CMDI — see the [META-SHARE wiki](https://www.meta-net.eu/meta-share) for background)
+TODO: dead link
+-   component based mechanism (CMDI see [user manual p. 15](http://www.meta-net.eu/meta-share/META-SHARE%20%20documentationUserManual.pdf))
     - grouping together semantically coherent elements
     - elements linked (how exactly? or what does it mean?) to ISOcat data category registry
 -   adds relations notion (to for instance link raw and anotated data), these are represented as elements in schema
@@ -248,5 +251,10 @@ Links
 
 ### Regarding VLO
 
-* [VLO – Virtual Language Observatory](https://vlo.clarin.eu/) — faceted browsing of CLARIN metadata records
-* [VLO harvester status](https://vlo.clarin.eu/harvester-status) — check if your repository is being harvested and when
+TODO: LINKS
+
+* [Faceted browsing](http://catalog.clarin.eu/ds/vlo/)
+* [List of harvested items](http://catalog.clarin.eu/oai-harvester/Charles_University_Prague.html)
+* [how long does it take to harvest us](http://www.clarin.eu/wp2/wg-24/wg-24-documents/oai-pmh/time-consumption-to-harvest-vlo-providers)
+* [changing metadata](http://www.clarin.eu/page/2928)
+* [kind of technical background](http://pubman.mpdl.mpg.de/pubman/faces/viewItemFullPage.jsp?itemId=escidoc:1454694:6)

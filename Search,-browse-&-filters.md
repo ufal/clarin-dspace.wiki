@@ -20,6 +20,7 @@ Facets and filters are configured as Spring beans in `[dspace]/config/spring/api
 
 The default sidebar facets are: author, subject, rights, language, type, content-in-original-bundle, entity-type, and items-community. Additional search filters (title, publisher, file name/description, relation filters, etc.) are also defined in the same file.
 
+TODO: still don't know what this does, upstream ref?
 For the facet "View More" functionality (`/search-filter?field=language`), it is still necessary to maintain the value schema (`value.toLowerCase()|||value`). This is Solr's display-value format: the part before `|||` is the lowercased value used for case-insensitive sorting/matching, and the part after is the human-readable display label shown in the UI. Test thoroughly when adding a new facet type.
 
 ## Browse
@@ -55,6 +56,7 @@ vocabularies:
     enabled: true
 ```
 
+TODO: full config reference  on adding a vocabulary to a field
 The `vocabularies` config links a search filter field to a controlled vocabulary (authority). When enabled, searching by that filter shows a hierarchical tree-picker (using the named vocabulary — e.g. `srsc` = Swedish Research Subject Categories) instead of a plain text input. The vocabulary data is served by the DSpace REST API's `/api/submission/vocabularies` endpoint.
 
 Search and browse page components are routed under `/search` and `/browse/:id`. Filter types supported by the frontend include: text, authority, range, hierarchy, boolean, and ISO-language.

@@ -54,6 +54,7 @@ lr.pid.service.user =
 lr.pid.service.pass =
 ```
 
+TODO: this is odd. handle server plugin is not involved with EPIC handles. But we can have handle metadata with both EPIC and locally hosted handles. Does this config influence both?
 When `lr.pid.resolvemetadata` is `true` (the default), the handle server plugin retrieves item metadata from DSpace and stores it alongside the URL in the EPIC handle record. This allows the handle to carry metadata such as the item title:
 
 ```properties
