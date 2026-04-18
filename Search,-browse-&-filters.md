@@ -20,6 +20,7 @@ Facets and filters are configured as Spring beans in `[dspace]/config/spring/api
 
 The default sidebar facets are: author, subject, rights, language, type, content-in-original-bundle, entity-type, and items-community. Additional search filters (title, publisher, file name/description, relation filters, etc.) are also defined in the same file.
 
+TODO: describe in more detail
 For the facet "View More" functionality (`/search-filter?field=language`), it is still necessary to maintain the value schema (`value.toLowerCase()|||value`). This is Solr's display-value format: the part before `|||` is the lowercased value used for case-insensitive sorting/matching, and the part after is the human-readable display label shown in the UI. Test thoroughly when adding a new facet type.
 
 ## Browse
@@ -44,6 +45,7 @@ Details at the
 
 The DSpace Angular UI exposes additional settings for search and browse in `config/config.yml` (see `config/config.example.yml` in the source):
 
+TODO: fact check / update
 ```yaml
 browseBy:
   showThumbnails: true
