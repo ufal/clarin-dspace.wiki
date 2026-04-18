@@ -132,25 +132,6 @@ If you use *handle prefix from EPIC*,  the prefix should have the namespace hand
 If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
 
-TODO: no longer need the suggester config
-
-Metadata suggester configuration (location must match what is in `lr.autocomplete.solr.url`) for nginx. Where `lr.autocomplete.solr.url=${dspace.baseUrl}/JSON/solr/` and baseUrl typically ends with `/server`
-
-Nginx:
-```
-    location /server/JSON/solr/ {
-      rewrite /server/JSON/solr/(.*) /server/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
-
-      proxy_pass http://localhost:8080;
-    }
-```
-apache (VirtualHost)
-```
-RewriteEngine On
-RewriteRule /server/JSON/solr/(.*) /server/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 [L,PT]
-```
-or do [#733](https://github.com/ufal/clarin-dspace/pull/733) instead
-
 OAI-PMH must be available on http. In DSpace 7, the OAI-PMH endpoint is at `/server/oai`. The nginx proxy should route OAI requests directly to the backend container:
 ```
 server {

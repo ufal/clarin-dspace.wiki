@@ -10,9 +10,7 @@ Open `dspace/config/modules/oai.cfg`. The description files are already register
     oai.description.file.0 = ${dspace.dir}/config/crosswalks/oai/description.xml
     oai.description.file.1 = ${dspace.dir}/config/crosswalks/oai/description-olac.xml
 
-TODO: No need to customize here, customize in `local.cfg` also update the mention below.
-
-Customise the `description.*` properties in the same file to match your repository:
+Customise the `description.*` properties in `local.cfg` to match your repository:
 
     description.archiveURL = http://lindat.cz/
     description.participant.name = Name Surname
@@ -26,7 +24,7 @@ Customise the `description.*` properties in the same file to match your reposito
 
 ## 2. description-olac.xml
 
-The file `dspace/config/crosswalks/oai/description-olac.xml` uses property placeholders that are resolved from `oai.cfg`:
+The file `dspace/config/crosswalks/oai/description-olac.xml` uses property placeholders resolved from `oai.cfg` (override these in `local.cfg`):
 
     <olac-archive type="institutional" currentAsOf="${description.currentAsOf}"
              xmlns="http://www.language-archives.org/OLAC/1.1/olac-archive"

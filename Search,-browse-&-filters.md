@@ -12,7 +12,7 @@ For more details see the
 ### (advanced) search
 
 This applies to what you type in the search box. By default all metadata fields are in the search index. Module-level settings live in `[dspace]/config/modules/discovery.cfg` (Solr URL, fulltext char limit, projection fields, etc.).
-TODO: where do I set metadata such as `dc.description.provenance` from being searchable
+To exclude a metadata field from the search index, add it to the `toIgnoreMetadataFields` map in the `defaultConfiguration` bean in `[dspace]/config/spring/api/discovery.xml`. For ITEMS, `dc.description.provenance` is already excluded there by default. Add any additional fields to the `<list>` under the ITEM entry in that map.
 
 ### facets and filters
 
@@ -20,8 +20,7 @@ Facets and filters are configured as Spring beans in `[dspace]/config/spring/api
 
 The default sidebar facets are: author, subject, rights, language, type, content-in-original-bundle, entity-type, and items-community. Additional search filters (title, publisher, file name/description, relation filters, etc.) are also defined in the same file.
 
-TODO: what's this?
-For the facet "View More" functionality (`/search-filter?field=language`), it is still necessary to maintain the value schema (`value.toLowerCase()|||value`). Test thoroughly when adding a new facet type.
+For the facet "View More" functionality (`/search-filter?field=language`), it is still necessary to maintain the value schema (`value.toLowerCase()|||value`). This is Solr's display-value format: the part before `|||` is the lowercased value used for case-insensitive sorting/matching, and the part after is the human-readable display label shown in the UI. Test thoroughly when adding a new facet type.
 
 ## Browse
 
@@ -35,12 +34,11 @@ Browse indexes are configured in `[dspace]/config/dspace.cfg`. The current activ
     webui.browse.index.4 = subject:metadata:dc.subject.*:text
     webui.browse.index.5 = language:metadata:local.language.name:text
 
-TODO: have we removed publisher, type & rights on purpose?
+Browse indexes for publisher (`index.6`), itemtype (`index.7`), and rights (`index.8`) are commented out in `[dspace]/config/dspace.cfg` — intentionally omitted in CLARIN-DSpace to keep the browse list focused.
 
 Details at the
-[DSpace Browse documentation](https://wiki.lyrasis.org/display/DSDOC7x/Browse).
-
-TODO: maybe https://wiki.lyrasis.org/display/DSDOC7x/Configuration+Reference#ConfigurationReference-BrowseIndexConfiguration as another link
+[DSpace Browse documentation](https://wiki.lyrasis.org/display/DSDOC7x/Browse) and the
+[Browse Index Configuration reference](https://wiki.lyrasis.org/display/DSDOC7x/Configuration+Reference#ConfigurationReference-BrowseIndexConfiguration).
 
 ## Angular frontend configuration
 
@@ -57,6 +55,6 @@ vocabularies:
     enabled: true
 ```
 
-TODO: what does the vocabularies entry do
+The `vocabularies` config links a search filter field to a controlled vocabulary (authority). When enabled, searching by that filter shows a hierarchical tree-picker (using the named vocabulary — e.g. `srsc` = Swedish Research Subject Categories) instead of a plain text input. The vocabulary data is served by the DSpace REST API's `/api/submission/vocabularies` endpoint.
 
 Search and browse page components are routed under `/search` and `/browse/:id`. Filter types supported by the frontend include: text, authority, range, hierarchy, boolean, and ISO-language.

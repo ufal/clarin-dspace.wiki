@@ -54,9 +54,7 @@ lr.pid.service.user =
 lr.pid.service.pass =
 ```
 
-When `lr.pid.resolvemetadata` is `true`, PID metadata (e.g. title) is stored alongside the URL in the EPIC record:
-
-TODO: fact check
+When `lr.pid.resolvemetadata` is `true` (the default), the handle server plugin retrieves item metadata from DSpace and stores it alongside the URL in the EPIC handle record. This allows the handle to carry metadata such as the item title:
 
 ```properties
 lr.pid.resolvemetadata = true

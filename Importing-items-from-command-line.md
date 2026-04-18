@@ -62,5 +62,7 @@ head metadata_local.xml
 
 For programmatic imports, CLARIN-DSpace v7 also provides a REST API at `/api/clarin/import/*`. This API exposes endpoints for importing items, workspace items, workflow items, bitstreams, licenses, handles, and other entities. See the [ClarinItemImportController](https://github.com/ufal/clarin-dspace/blob/main/dspace-server-webapp/src/main/java/org/dspace/app/rest/repository/ClarinItemImportController.java) source for available endpoints.
 
-TODO: add https://github.com/ufal/dspace-migrate as an example of the CLARIN bulk impor usage
-TODO: add https://github.com/ufal/lindat-repository-imports as an example of project using the SAF
+**Real-world examples:**
+
+- [dspace-migrate](https://github.com/ufal/dspace-migrate) — a CLARIN-developed Python tool for bulk migration and import using the CLARIN-DSpace REST API. It demonstrates how to programmatically drive the `/api/clarin/import/*` endpoints to migrate entire collections between repositories.
+- [lindat-repository-imports](https://github.com/ufal/lindat-repository-imports) — an example project that uses the Simple Archive Format (SAF) for batch importing items into LINDAT/CLARIN repositories. It provides scripts and SAF-structured data as a reference for large-scale ingest workflows.

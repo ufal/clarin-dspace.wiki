@@ -22,14 +22,12 @@ In DSpace 7 resource policies can also be managed through the REST API at
 * **PATCH** – update policy properties (start/end date, name, etc.)
 * **Search** by resource UUID, EPerson, Group, or embargo date
 
-TODO: explain "appropriate ADMIN permissions"
-
-All operations require appropriate ADMIN permissions. See the
+All operations require appropriate ADMIN permissions — meaning you must be a **Site Administrator** (global), or an **Administrator of the Collection or Community** that owns the resource. Regular submitters and collection readers cannot create or modify resource policies. See the
 [REST API contract](https://wiki.lyrasis.org/display/DSDOC7x/REST+API) for full details.
 
 ## Scenarios
 
-TODO: explain this is not a policy recomandation
+> The examples below illustrate how to configure authorizations for common use cases. They are not policy recommendations — the appropriate configuration depends on your institutional requirements.
 
 ### Adding files
 
