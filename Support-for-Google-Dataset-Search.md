@@ -27,8 +27,9 @@ identifier = dc.identifier.uri
 creator = dc.contributor.author
 ```
 
-`name` and `description` were mandatory; the description had to be between 50 and 5,000 characters. `creator` (if present) was converted to an object. `DataDownload` was left out on purpose so that users always went through the landing page.
+`name` and `description` have a special treatment as those are mandatory; the description must fit between 50 and 5000 characters. Creator (if present) has a special treatment too, as that must be converted to object. To extend, if you don't need to create an object, just add another mapping line.
+`DataDownload` is left out on purpose, so everyone has to go through the landing page. Moreover; many our datasets are split into multiple files and the documentation seems unclear in that matter.
 
-### Conditions (v5)
-1. `google-dataset.blacklistedTypes` (comma-separated list of `dc.type` values) — items with a blacklisted type were excluded. For example, `toolService` was blacklisted.
-2. `google-dataset.onlyItemsWithBitstreams` (default `true`) — metadata was injected only when the item had bitstreams; set to `false` to override.
+## Conditions (v5)
+1. the code looks for `google-dataset.blacklistedTypes` (a comma separated list of type values) in `dspace.cfg`. If an item has a blacklisted dc.type the google dataset metadata are not injected. Eg. we blacklist toolService type
+2. by default it only injects the metadata when the item has bitstreams; this can be overriden in `dspace.cfg` by setting `google-dataset.onlyItemsWithBitstreams` to false.

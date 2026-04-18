@@ -10,18 +10,12 @@
 **Features**
 - **[All Features](Features)** — full categorised list
 - [CLARIN Licenses](Clarin-Licenses)
-- [DOI Registration](DOI)
 - [PIDs & Handles](PIDs-Persistent-Identifiers)
-- [WebLicht Integration](WebLicht-Webservice-Registration-through-repository)
 - [Featured Services / Refbox](Refbox-services-integration)
-- [Citations (proposal)](Citations-–-proposal)
 - [Field-Level Permissions](FineGrainedFieldPermissions)
 - [File Previews](Features#file-previews)
-- [Item Versioning](New-Version-Guide)
-- [Google Dataset Search](Support-for-Google-Dataset-Search)
 - [Sharing a Submission](Sharing-a-submission)
 - [Personal Access Tokens](ReleaseNotes#20261)
-- [In-Progress Features]([In-progress]-Interesting-new-features)
 
 **Operations**
 - [Kubernetes Deployment](Kubernetes-deployment)
@@ -59,10 +53,12 @@
 **Reference**
 - [Authorizations](Authorizations)
 - [Metadata Info](Metadata-info)
+- [Citations (proposal)](Citations-–-proposal)
 - [Repository Checklist](Repository-Checklist)
 - [Search, Browse & Filters](Search,-browse-&-filters)
 - [Importing Items (CLI)](Importing-items-from-command-line)
 - [OpenAIRE](OpenAIRE)
+- [DOI Registration](DOI)
 - [Inclusion in OLAC](InclusionInOlac)
 - [Unit Testing](UnitTesting)
 - [Deploy Checks](Internal-Deploy-Checks)
@@ -73,6 +69,8 @@
 - [Web Server Overview](Web-Server)
 - [LINDAT Common Theme](lindat-common)
 - [Workshop 2016 Results](CLARIN-DSpace-Workshop-2016-Results)
+- [WebLicht Integration](WebLicht-Webservice-Registration-through-repository)
+- [Google Dataset Search](Support-for-Google-Dataset-Search)
 
 ---
 

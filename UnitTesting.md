@@ -126,7 +126,6 @@ CLARIN extensions are covered by dedicated test classes. Examples:
 | `ClarinLicenseResourceUserAllowanceDAOImplTest` | dspace-api | License resource user-allowance DAO |
 | `BundleClarinTest` | dspace-api | CLARIN-specific Bundle functionality |
 
-CLARIN production code lives under `org.dspace.*.clarin` packages (e.g., `org.dspace.content.clarin`, `org.dspace.authenticate.clarin`). When adding a new CLARIN feature, place its tests in the corresponding test package and extend the appropriate base class (usually `AbstractIntegrationTestWithDatabase`).
 
 ## Frontend tests
 

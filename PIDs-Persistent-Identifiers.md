@@ -1,3 +1,5 @@
+> 📝 **This page needs a review** A mix of policy, configuration and LINDAT specific things
+
 # Persistent identifiers
 
 We summarise policies and our usage of PIDs below. See also the [Handle Server](Handle-Server) page for setting up the CNRI Handle Server.
@@ -54,6 +56,8 @@ lr.pid.service.pass =
 
 When `lr.pid.resolvemetadata` is `true`, PID metadata (e.g. title) is stored alongside the URL in the EPIC record:
 
+TODO: fact check
+
 ```properties
 lr.pid.resolvemetadata = true
 ```
@@ -77,8 +81,11 @@ lr.pid.community.configurations = community=*, prefix=123456789, type=local, can
 lr.pid.community.configurations = community=47501cdc-e2eb-44e5-85e0-89a31dc8ceee, prefix=123456789, type=local, canonical_prefix=http://hdl.handle.net/, subprefix=2
 ```
 
+TODO: can it handle different epic prefixes (given they have the same creds)?
+
 The `subprefix` keyword is optional and can be used to generate prefixes of the form: &lt;prefix&gt;/&lt;subprefix&gt;-&lt;handle&gt;.
 
+TODO: seems unnecessary maybe the last two
 Additional handle-related settings in `dspace.cfg`:
 
 ```properties
@@ -89,6 +96,7 @@ handle.additional.prefixes = 11858, 11234, 11372, 11346, 20.500.12801, 20.500.12
 handle.plugin.checknameauthority = false
 ```
 
+TODO: fact check
 With [#766](https://github.com/ufal/clarin-dspace/issues/766) the default (`community=*`) is used also for new collections and communities.
 
 In LINDAT/CLARIN project the following subprefixes are used for new items starting from June 17th, 2014:

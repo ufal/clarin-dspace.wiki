@@ -1,4 +1,8 @@
+> 📝 **This page needs a review** The checklist items are valid but some may need updating
+
 ## Handle server
+
+TODO: there's Handle-Server and new/Handle-server-setup, do we need both
 
 In the Docker-based deployment, the handle server runs inside the `dspace` backend container. The config is generated with `/dspace/bin/make-handle-config` during initial setup. See [Handle Server Setup (v7)](Handle-server-setup) and [Installation](NewInstallation) for full details.
 
@@ -12,6 +16,8 @@ root      6036  0.1  2.8 1648728 59296 ?       Sl   08:42   0:01 /usr/bin/java -
 ```
 
 Make sure the IPs in `/dspace/handle-server/config.dct` are set to `0.0.0.0` so the handle server is reachable from outside the Docker container. The handle port (default 2641) must be exposed via nginx `stream` block — see [Handle Server Setup (v7)](Handle-server-setup).
+
+TODO:fact check
 
 ### Verify handles correctly resolve
 
@@ -52,8 +58,6 @@ Go to `/etc/shibboleth/shibd.logger` and turn requested DEBUG on e.g.,
 
 ```
 
-Note: The `log4j.*` directives above are part of Shibboleth's own logging (shibd.logger), not the DSpace application logging. DSpace 7 itself uses Log4j2 (`log4j2.xml`).
-
 ### shib_test.pl
 
 Make sure you have made available and shibboleth protected the [test script](https://www.clarin.eu/content/testing-which-attributes-identity-provider-releases).
@@ -69,7 +73,7 @@ openssl s_client -showcerts -connect www.something.org:443
 
 ## Monitoring urls
 
-Exclude traffic from specific monitoring urls from [Matomo](Start-Matomo) (see https://matomo.org/faq/how-to/faq_60/) and from dspace by adding the ip address (range) to the spider/bot ignore configuration.
+Exclude traffic from specific monitoring urls from [Matomo](Start-Matomo) (see http://piwik.org/faq/how-to/faq_80/) and from dspace by adding the ip address (range) to the spider/bot ignore configuration.
 
 
 ## Number of Connections to database
@@ -127,6 +131,8 @@ If you use *handle prefix from EPIC*,  the prefix should have the namespace hand
 
 If the query string is not working try what's suggested in [#543](https://github.com/ufal/lindat-dspace/issues/543)
 
+
+TODO: no longer need the suggester config
 
 Metadata suggester configuration (location must match what is in `lr.autocomplete.solr.url`) for nginx. Where `lr.autocomplete.solr.url=${dspace.baseUrl}/JSON/solr/` and baseUrl typically ends with `/server`
 

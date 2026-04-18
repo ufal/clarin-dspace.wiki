@@ -23,6 +23,9 @@ CLARIN-DSpace is a repository platform built on [DSpace 7](https://wiki.lyrasis.
 
 - **[CLARIN Licenses](Clarin-Licenses)** — custom license framework with download-time agreement dialog
 - **[PIDs, Handles & DOIs](PIDs-Persistent-Identifiers)** — per-community prefixes, EPIC API, external handles, DataCite DOI minting
+
+TODO: should the file be in new/?
+
 - **[Submission Workflow](Features#submission-workflow)** — complex fields, autocomplete, CMDI upload, sharing/changing submitter, admin-only fields
 - **[Shibboleth AAI](Shibboleth)** · **[DiscoJuice](Discojuice-set-up)** — federated authentication with auto-registration
 - **[Featured Services / Refbox](Refbox-services-integration)** — citations and linked external services on item pages

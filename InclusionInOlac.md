@@ -10,6 +10,8 @@ Open `dspace/config/modules/oai.cfg`. The description files are already register
     oai.description.file.0 = ${dspace.dir}/config/crosswalks/oai/description.xml
     oai.description.file.1 = ${dspace.dir}/config/crosswalks/oai/description-olac.xml
 
+TODO: No need to customize here, customize in `local.cfg` also update the mention below.
+
 Customise the `description.*` properties in the same file to match your repository:
 
     description.archiveURL = http://lindat.cz/
@@ -76,4 +78,4 @@ And the format definition in the `<Formats>` block:
 
 The XSLT stylesheet is located at `dspace/config/crosswalks/oai/metadataFormats/olac.xsl`.
 
-See [#1130](https://github.com/ufal/clarin-dspace/issues/1130)
+

@@ -1,3 +1,5 @@
+> 📝 **This page needs more work** IMO not using Choice/Authority plugin, https://github.com/ufal/clarin-dspace/issues/1170 is on radar
+
 OpenAIRE
 ========
 
@@ -25,19 +27,19 @@ A new window will open where you can select the project. Use reasonable search t
 Implementation notes
 --------------------
 
-`dspace/config/crosswalks/oai/xoai.xml` defines three OAI-PMH contexts for OpenAIRE:
+`dspace/config/crosswalks/oai/xoai.xml` defines three OAI-PMH contexts for OpenAIRE; the first two come from upstream (see the docs there):
 
--   **`openaire`** (base URL `oai/openaire`) – compliant with OpenAIRE Guidelines 3.0; applies the `openaire.xsl` transformer and exposes `oai_dc` / `mets` metadata formats.
--   **`openaire4`** (base URL `oai/openaire4`) – compliant with OpenAIRE Guidelines 4.0; applies `openaire4.xsl` and exposes the `oai_openaire` metadata format.
+-   ~~**`openaire`** (base URL `oai/openaire`) – compliant with OpenAIRE Guidelines 3.0; applies the `openaire.xsl` transformer and exposes `oai_dc` / `mets` metadata formats.~~
+-   ~~**`openaire4`** (base URL `oai/openaire4`) – compliant with OpenAIRE Guidelines 4.0; applies `openaire4.xsl` and exposes the `oai_openaire` metadata format.~~
 -   **`openaire_data`** (base URL `oai/openaire_data`) – exports items in `oai_datacite` format and defines the `openaire_data` set required by the data-archive guidelines. Only items whose `dc.relation` starts with `info:eu-repo/grantAgreement/EC/FP` are included.
 
 `datacite_openaire.xsl` currently exports only the mandatory and mandatory-when-applicable fields, with the exception of RelatedIdentifier. None of the recommended or optional fields is implemented.
 
 The relevant XSL files live in `dspace/config/crosswalks/oai/`:
 
--   `transformers/openaire.xsl` – OpenAIRE Guidelines 1.1 crosswalk
--   `transformers/openaire4.xsl` – OpenAIRE Guidelines 4.0 crosswalk (ISO 639-3 language normalization, COAR access-rights vocabulary)
--   `metadataFormats/oai_openaire.xsl` – OAI\_OpenAIRE metadata format (Guidelines 4.0)
+-   ~~`transformers/openaire.xsl` – OpenAIRE Guidelines 1.1 crosswalk~~
+-   ~~`transformers/openaire4.xsl` – OpenAIRE Guidelines 4.0 crosswalk (ISO 639-3 language normalization, COAR access-rights vocabulary)~~
+-   ~~`metadataFormats/oai_openaire.xsl` – OAI\_OpenAIRE metadata format (Guidelines 4.0)~~
 -   `metadataFormats/datacite_openaire.xsl` – DataCite / OpenAIRE schema mapping
 
 ### metadata notes
@@ -82,17 +84,17 @@ Unauthenticated requests are limited to 60 per hour. For higher throughput, regi
     openaire.client.id =
     openaire.client.secret =
 
-#### OpenAIRE metadata schema
+~~#### OpenAIRE metadata schema~~
 
-The `oaire` metadata schema is registered in `dspace/config/registries/openaire4-types.xml` and defines fields such as `oaire.fundingStream`, `oaire.awardNumber`, `oaire.awardURI`, `oaire.awardTitle`, `oaire.version`, and `oaire.citation.*`.
+~~The `oaire` metadata schema is registered in `dspace/config/registries/openaire4-types.xml` and defines fields such as `oaire.fundingStream`, `oaire.awardNumber`, `oaire.awardURI`, `oaire.awrdTitle`, `oaire.version`, and `oaire.citation.*`.~~
 
-Entity relationships for OpenAIRE 4.0 (publication–person, publication–orgunit) are defined in `dspace/config/entities/openaire4-relationships.xml`.
+~~Entity relationships for OpenAIRE 4.0 (publication–person, publication–orgunit) are defined in `dspace/config/entities/openaire4-relationships.xml`.~~
 
 Links
 -----
 
--   https://validator.openaire.eu/ to register and check the repository
-    - to register you need your repository to be in re3data
--   https://openaire-guidelines-for-literature-repository-managers.readthedocs.io/en/v4.0.0/ OpenAIRE Guidelines for Literature Repositories v4.0
--   https://guidelines.openaire.eu/wiki/OpenAIRE\_Guidelines:\_For\_Data\_Archives guidelines for data archives
+-   http://validator.openaire.eu/ to register and check the repository
+    - (2016-06-15) to register you need your repository to be in re3data https://www.openaire.eu/validator/populateDoarList.action?mode=re3data
+-   https://wiki.duraspace.org/display/DSDOC4x/OAI+2.0+Server\#OAI2.0Server-OpenAIREcompliance OpenAIRE authority control addon
+-   https://guidelines.openaire.eu/wiki/OpenAIRE\_Guidelines:\_For\_Data\_Archives guidelines
 -   https://www.openaire.eu/open-access-info/open-access-in-fp7-seventh-research-framework-programme more information link from submission step
