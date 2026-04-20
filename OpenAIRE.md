@@ -84,6 +84,37 @@ Unauthenticated requests are limited to 60 per hour. For higher throughput, regi
     openaire.client.id =
     openaire.client.secret =
 
+#### FE → BE data flow
+
+The FE does **not** use the Choice/Authority plugin. Instead, `DsDynamicSponsorAutocompleteComponent` (tied to the `local.sponsor` complex field) manually constructs an `ExternalSource` object and queries the BE external-sources REST API:
+
+```
+User types in funding field (EU sponsor type selected)
+  ↓
+DsDynamicSponsorAutocompleteComponent
+  constructs ExternalSource { id: 'openAIREFunding' }
+  calls LookupRelationService.getExternalResults()
+    → ExternalSourceDataService
+    → GET /api/integration/externalsources/openAIREFunding/entries?query=…&page=1&size=20
+  ↓
+ExternalSourcesRestController (BE)
+  → ExternalDataService
+  → OpenAIREFundingDataProvider  (bean id: openAIREFunding, wired in external-openaire.xml)
+  → OpenAIRERestConnector
+  → GET https://api.openaire.eu/search/projects?keywords=…
+     (XML response, JAXB-unmarshaled; entry IDs are base64-encoded grant URIs)
+  ↓
+Response: paginated ExternalSourceEntry objects with metadata:
+  project.funder.name / project.funder.identifier
+  dc.title / dc.title.alternative
+  oaire.awardNumber / oaire.awardURI / oaire.fundingStream
+  dc.subject / dc.coverage.spatial
+```
+
+On selection the component calls `composeSponsorInput()`, which assembles the stored `local.sponsor` value:
+
+    EU;<grantCode>;<funderName>;<projectTitle>;info:eu-repo/grantAgreement/…
+
 ~~#### OpenAIRE metadata schema~~
 
 ~~The `oaire` metadata schema is registered in `dspace/config/registries/openaire4-types.xml` and defines fields such as `oaire.fundingStream`, `oaire.awardNumber`, `oaire.awardURI`, `oaire.awrdTitle`, `oaire.version`, and `oaire.citation.*`.~~
