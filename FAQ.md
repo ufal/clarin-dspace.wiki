@@ -36,11 +36,11 @@ source -> cloned this project, local properties is a symlink to configs/local.pr
 
 E.g., adminEmail is at https://github.com/ufal/lindat-dspace/blob/lindat/dspace-oai/src/main/java/org/dspace/xoai/services/impl/xoai/DSpaceRepositoryConfiguration.java#L60
 
-## How do I deposit a language resource?
+# How do I deposit a language resource?
 
 Depositing a language resource in LINDAT/CLARIAH-CZ is a guided process. You fill in metadata, upload files, choose licensing, and submit the record for editorial review. After approval, your resource is published and receives a persistent identifier (PID/handle) so that it can be reliably cited.
 
-### Before you start
+## Before you start
 
 - You need to be authenticated (Login).
 - You need submit rights for at least one collection.
