@@ -37,7 +37,6 @@
 - [Advanced Search](Advanced-Search-Guide)
 - [Sharing a Submission](Sharing-a-submission)
 - [Versioning Guide](New-Version-Guide)
-- [FAQ](FAQ)
 
 **Development**
 - [Backend](Developing-backend)

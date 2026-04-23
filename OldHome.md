@@ -46,7 +46,7 @@
 
 # FAQ
 
-* [FAQ](FAQ)
+* [LINDAT FAQ](LINDAT-FAQ)
 
 <hr>
 # User Documentation

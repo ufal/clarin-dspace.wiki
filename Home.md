@@ -41,7 +41,7 @@ CLARIN-DSpace is a repository platform built on [DSpace 7](https://wiki.lyrasis.
 
 ## Reference & checklists
 
-[Repository Checklist](Repository-Checklist) 📝 · [Troubleshooting](Problems-errors) · [Metadata Info](Metadata-info) 📝 · [Authorizations](Authorizations) 📝 · [Search, Browse & Filters](Search,-browse-&-filters) 📝 · [FAQ](FAQ)
+[Repository Checklist](Repository-Checklist) 📝 · [Troubleshooting](Problems-errors) · [Metadata Info](Metadata-info) 📝 · [Authorizations](Authorizations) 📝 · [Search, Browse & Filters](Search,-browse-&-filters) 📝 · [LINDAT FAQ](LINDAT-FAQ)
 
 📝 = page needs a v7 update — content is conceptually valid but may reference v5 specifics.
 
