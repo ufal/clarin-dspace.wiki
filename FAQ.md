@@ -143,3 +143,5 @@ After editorial approval, the item is published and assigned a PID/handle for lo
 
 Tip: if you need collaboration before deposit, click **Save for later**, return to MyDSpace, and use **Share submission** on the workspace item.
 
+![Share submission button on workspace item](docs/images/deposition-guide/step11-share-submission.png)
+
