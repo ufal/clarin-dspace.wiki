@@ -36,15 +36,10 @@ source -> cloned this project, local properties is a symlink to configs/local.pr
 
 E.g., adminEmail is at https://github.com/ufal/lindat-dspace/blob/lindat/dspace-oai/src/main/java/org/dspace/xoai/services/impl/xoai/DSpaceRepositoryConfiguration.java#L60
 
-# How do I deposit a language resource?
+## How do I deposit a language resource?
 
 Depositing a language resource in LINDAT/CLARIAH-CZ is a guided process. You fill in metadata, upload files, choose licensing, and submit the record for editorial review. After approval, your resource is published and receives a persistent identifier (PID/handle) so that it can be reliably cited.
-
-## Before you start
-
-- You need to be authenticated (Login).
-- You need submit rights for at least one collection.
-- If you do not see the correct collection, contact the Help Desk: [lindat-help@ufal.mff.cuni.cz](mailto:lindat-help@ufal.mff.cuni.cz).
+Authenticated users with deposit access can start this process from the repository interface.
 
 ### Step 1: Login
 
@@ -58,25 +53,39 @@ If you have trouble signing in, contact the Help Desk and include a screenshot o
 
 ![Step 1 - Login in top navigation](docs/images/deposition-guide/step1-login.png)
 
-### Step 2: Start a new submission
+### Step 2: Start a new submission directly from the sidebar
 
-After Login, open your workspace and start a new deposit.
+After login, use the left sidebar and click **New -> Item**.
 
-- Go to **MyDSpace**.
-- Click **New submission** (plus icon in compact layout).
+This is the quickest way to begin, and the collection selector dialog opens immediately.
 
-![Step 2 - New submission action in MyDSpace](docs/images/deposition-guide/step2-mydspace.png)
+![Step 2 - Start a new item from the left sidebar](docs/images/deposition-guide/step2-click-newItem-open-collection-selection.png)
 
-### Step 3: Select a collection
+![Step 2 - Collection selector opens after New -> Item](docs/images/deposition-guide/step3-collection-selection-multi.png)
+
+### Step 3: Alternative path from your Submissions page
+
+This is an alternative to Step 2, not an additional required step.
+
+If you prefer this route, open the left sidebar and click **Submissions** to open **Your submissions**, then click the plus button (New submission).
+
+This also opens the collection selector.
+
+![Step 3 - Click Submissions in the left sidebar](docs/images/deposition-guide/step2-goto-mydspace-click-submission.png)
+
+![Step 3 - Start a new item from Submissions](docs/images/deposition-guide/step2-mydspace.png)
+
+### Step 4: Select a collection
 
 Choose the collection where you want to deposit your resource.
 
 - The collection list only shows places where you have submit rights.
-- Select the target collection and continue.
+- If you see more than one collection, choose the one whose community and collection name match your resource type.
+- If unsure, contact the Help Desk: [lindat-help@ufal.mff.cuni.cz](mailto:lindat-help@ufal.mff.cuni.cz).
 
-![Step 3 - Collection selection dialog](docs/images/deposition-guide/step3-collection-selection.png)
+![Step 4 - Collection selection dialog](docs/images/deposition-guide/step3-collection-selection-multi.png)
 
-### Step 4: Fill in metadata
+### Step 5: Fill in metadata
 
 This is the most important part of the submission. Please provide complete and accurate metadata, because metadata quality directly affects discoverability and reuse.
 
@@ -84,27 +93,27 @@ This is the most important part of the submission. Please provide complete and a
 - Add contact and descriptive details carefully.
 - Include funding information where relevant.
 
-![Step 4 - Submission metadata accordion](docs/images/deposition-guide/step4-submission-page.png)
+![Step 5 - Submission metadata accordion](docs/images/deposition-guide/step4-submission-page.png)
 
-![Step 4 - Contact person field](docs/images/deposition-guide/step5-contact.png)
+![Step 5 - Contact person field](docs/images/deposition-guide/step5-contact.png)
 
-For EU-funded resources, use the grant auto-complete field:
+For grant-funded resources, start typing the project name or grant number and use auto-complete suggestions where available:
 
-![Step 4 - EU grant auto-complete animation](docs/images/deposition-guide/step6-funding-animation.gif)
+![Step 5 - Grant auto-complete animation](docs/images/deposition-guide/step6-funding-animation.gif)
 
-### Step 5: Upload files
+### Step 6: Upload files
 
 Upload your content files in the upload section.
 
 - Drag-and-drop files or browse from your computer.
 - Check the inline file list and confirm all expected files are present.
 - You can continue without files for metadata-only records when appropriate.
+- If your files are very large, see **How to upload files bigger than 2GB** in the LINDAT FAQ.
+- Use the file edit action to add short per-file descriptions when helpful.
 
-Important: the upload area does not display a numeric size limit directly in the drop-zone message.
+![Step 6 - Upload area with file list](docs/images/deposition-guide/step7-upload.png)
 
-![Step 5 - Upload area with file list](docs/images/deposition-guide/step7-upload.png)
-
-### Step 6: Select licenses
+### Step 7: Select licenses
 
 Licensing is required to define how your resource can be used.
 
@@ -114,22 +123,22 @@ Licensing is required to define how your resource can be used.
 
 If none of the offered licenses fits your needs, contact the Help Desk before completing the submission.
 
-![Step 6 - License section](docs/images/deposition-guide/step8-license.png)
+![Step 7 - License section](docs/images/deposition-guide/step8-license.png)
 
-![Step 6 - License selector dialog](docs/images/deposition-guide/step12-license-dialog.png)
+![Step 7 - License selector dialog](docs/images/deposition-guide/step12-license-dialog.png)
 
 Note: some collections may display an additional notice message after licensing.
 
-### Step 7: Add a note for reviewers
+### Step 8: Add a note for reviewers
 
 Before depositing, you can add a note for editors/reviewers in the submission form.
 
 - Use the **Note** field for editorial context.
 - Include anything that can help review (special handling, clarifications, known constraints).
 
-![Step 7 - Note field](docs/images/deposition-guide/step9-note.png)
+![Step 8 - Note field](docs/images/deposition-guide/step9-note.png)
 
-### Step 8: Deposit
+### Step 9: Deposit
 
 When all required parts are complete, finish the process by depositing your submission.
 
@@ -137,10 +146,8 @@ When all required parts are complete, finish the process by depositing your subm
 - Click **Deposit**.
 - Your item then enters editorial workflow.
 
-![Step 8 - Active Deposit button in footer](docs/images/deposition-guide/step10-deposit.png)
+![Step 9 - Active Deposit button in footer](docs/images/deposition-guide/step10-deposit.png)
 
 After editorial approval, the item is published and assigned a PID/handle for long-term reference and citation.
 
-Tip: if you need collaboration before deposit, click **Save for later**, return to MyDSpace, and use **Share submission** on the workspace item.
-
-![Share submission button on workspace item](docs/images/deposition-guide/step11-share-submission.png)
+Tip: if you need collaboration before deposit, click **Save for later**, return to **Submissions**, and use **Share submission** on the workspace item.
