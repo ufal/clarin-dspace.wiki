@@ -22,21 +22,32 @@
 
 [[/docs/images/version-guide/empty-model-when-clicking-version-icon-updated.png]]
 
-4) Enter the summary and click **Create**.
+4) **Important:** Coming soon in production. The Create new version action for archived items is already merged and will appear in Your submissions after the next deployment.
+
+   Alternative path: open **Your submissions** and find your archived item. In that row, you can also use **Create new version** (branch icon) to open the same version-summary modal.
+
+   The button is shown only when you are allowed to create a version for that item. If it is disabled, hover it to see the tooltip:
+   **"A new version cannot be created because there is an in-progress submission in the version history"**.
+
+Archived item in **Your submissions** with the **Create new version** action.
+
+[[/docs/images/version-guide/archived-items-new-version.png]]
+
+5) Enter the summary and click **Create**.
 
 [[/docs/images/version-guide/new-version-summary-screenshot-updated.png]]
 
-5) After creation, continue in the generated workspace draft.
+6) After creation, continue in the generated workspace draft.
 	 The current UI redirects directly to the workspace edit page of the cloned item.
 
 [[/docs/images/version-guide/new-version-title-screenshot-updated.png]]
 
-6) If you need to find the draft manually, go to Submissions and open the new in-progress version.
+7) If you need to find the draft manually, go to Submissions and open the new in-progress version.
 
 [[/docs/images/version-guide/to-submissions-screenshot-updated.png]]
 [[/docs/images/version-guide/new-version-in-submissions-updated.png]]
 
-7) Update metadata and files as needed, then complete submission as usual.
+8) Update metadata and files as needed, then complete submission as usual.
 	 The cloned record already contains metadata from the previous version and includes a date suffix in the title by default.
 
 ## Technical details
@@ -44,7 +55,7 @@
 Version creation is handled by the current versioning services (frontend and backend)
 
 - Frontend flow:
-	- Version action is triggered from the item page icon.
+	- Version action is triggered from the item page icon and from the archived item action in **Your submissions**.
 	- Summary modal is shown.
 	- After successful creation, the app navigates to the workspace edit route for the created draft.
 
