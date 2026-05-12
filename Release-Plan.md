@@ -1,10 +1,12 @@
-# **DRAFT** CLARIN DSpace Release Plan
+# **DRAFT** CLARIN-DSpace Release Plan
+
+CLARIN-DSpace is a fork of DSpace that provides an opinionated configuration and [new features](Features). This page documents our fork's support strategy and release management approach to help set clear expectations for all stakeholders.
 
 
 
 ## Upstream DSpace Release Context
 
-DSpace follows an annual major release cycle (typically June) with support for 3 consecutive major versions:
+DSpace follows an annual major release cycle (typically in June) and [provides security support](https://wiki.lyrasis.org/spaces/DSPACE/pages/34655626/DSpace+Software+Support+Policy) for three consecutive major versions. Although bug fixes are primarily provided for the most recent major version, they are frequently backported to older supported versions as well.
 
 ```mermaid
 ---
@@ -47,11 +49,18 @@ gantt
     
     section CLARIN-DSpace Releases
     CLARIN-DSpace @v5 -> @v7 codebase update :done, migration, 2021-10, until c7
-    CLARIN-DSpace@7 :active, c7, 2025-06, until c9
-    Expected CLARIN-DSpace@9.x release :milestone, c9, 2026-10, 1d
-
-
+    CLARIN-DSpace@v7 :active, c7, 2025-06, until c9
+    Expected CLARIN-DSpace@v9.x release :milestone, c9, 2026-10, 1d
 ```
 
-The EOL dates for dependencies are the end of public/oss/security support. There might be commercial support available after that date. With Hibernate ORM version < 7.0 the actual "stable support" dates are unspecified, so the dates in the charts are the release dates of the last patch version.
+The EOL dates for dependencies mark the end of public/open-source/security support. Commercial support may be available beyond these dates. For Hibernate ORM versions prior to 7.0, the actual "stable support" end dates are unspecified; therefore, the dates shown in the chart represent the release dates of the last patch version.
 
+## Release Strategy
+
+Our strategy is to base each release on a supported upstream DSpace version. The choice of upstream version depends on our assessment of stability and the new features it introduces. We track minor and patch releases through either full merges or selective cherry-picking of security fixes.
+
+We actively maintain a single major version at a time, though transitional overlap may occur during migration periods. Features and bug fixes for our customizations may be introduced at any point during a version's active maintenance lifecycle; such changes should not introduce breaking changes. As we begin transitioning to the next upstream release, development activity on the current version gradually decreases. We eat our own dog food. Every major release we've forked has been running (or, for v7, will run) on our production server for over a year since the announcement of the CLARIN-DSpace release.
+
+### Upcoming Releases
+
+We plan to release a version based on DSpace 9 in the second half of 2026. At this time, we intend to skip DSpace 10.
