@@ -31,7 +31,7 @@ The CI pipeline is defined in two repositories:
 
 # How tags are built — two-step process
 
-Release tags (e.g. `2026.1`) are **not** built from scratch on tag push. Instead the pipeline has two separate steps:
+Release tags (e.g. `2026.1.1`) are **not** built from scratch on tag push. Instead the pipeline has two separate steps:
 
 ## Step 1 — Branch build (`docker.yml`)
 
@@ -61,18 +61,18 @@ ufal/dspace-angular:abc1234-dev      <- Dockerfile (dev server)
 
 ## Step 2 — Release retag (`tag-release.yml`)
 
-Triggered when a **Git tag is pushed** (e.g. `2026.1`). Does **not** rebuild images. Instead, it pulls the
+Triggered when a **Git tag is pushed** (e.g. `2026.1.1`). Does **not** rebuild images. Instead, it pulls the
 existing `<sha>`-tagged images built in Step 1 and adds the version tag.
 
 **Critical:** only the **base images** (no suffix variants) are retagged:
 
 | Retagged | Not retagged |
 |----------|-------------|
-| `ufal/dspace:<sha>` → `ufal/dspace:2026.1` | `ufal/dspace:<sha>-test` — **no** `2026.1-test` exists |
-| `ufal/dspace-cli:<sha>` → `ufal/dspace-cli:2026.1` | |
-| `ufal/dspace-solr:<sha>` → `ufal/dspace-solr:2026.1` | |
-| `ufal/dspace-postgres-pgcrypto:<sha>` → `ufal/dspace-postgres-pgcrypto:2026.1` | `...-loadsql` — **no** `2026.1-loadsql` exists |
-| `ufal/dspace-angular:<sha>` → `ufal/dspace-angular:2026.1` | `...<sha>-dev` — **no** `2026.1-dev` exists |
+| `ufal/dspace:<sha>` → `ufal/dspace:2026.1.1` | `ufal/dspace:<sha>-test` — **no** `2026.1.1-test` exists |
+| `ufal/dspace-cli:<sha>` → `ufal/dspace-cli:2026.1.1` | |
+| `ufal/dspace-solr:<sha>` → `ufal/dspace-solr:2026.1.1` | |
+| `ufal/dspace-postgres-pgcrypto:<sha>` → `ufal/dspace-postgres-pgcrypto:2026.1.1` | `...-loadsql` — **no** `2026.1.1-loadsql` exists |
+| `ufal/dspace-angular:<sha>` → `ufal/dspace-angular:2026.1.1` | `...<sha>-dev` — **no** `2026.1.1-dev` exists |
 
 > **`latest` is intentionally never set** by any workflow.
 
@@ -86,7 +86,7 @@ existing `<sha>`-tagged images built in Step 1 and adds the version tag.
 | Push to `customer/*` | `docker.yml` | Builds & pushes all images with branch-name + SHA tags |
 | Pull request | `docker.yml` | Build only, **no push** (sanity check) |
 | Manual (`workflow_dispatch`) | `docker.yml` | Same as branch push |
-| Git tag push (e.g. `2026.1`) | `tag-release.yml` | Retags existing SHA images with the version name (no rebuild) |
+| Git tag push (e.g. `2026.1.1`) | `tag-release.yml` | Retags existing SHA images with the version name (no rebuild) |
 
 ---
 
@@ -107,16 +107,16 @@ ufal/dspace-angular:dspace-7_x        (prod/dist image)
 ufal/dspace-angular:dspace-7_x-dev    (dev image with dev server)
 ```
 
-## Release (e.g. `2026.1`)
+## Release (e.g. `2026.1` or `2026.1.1`)
 
 Only base images get version tags; suffix variants are **not available** as release tags:
 
 ```
-ufal/dspace:2026.1
-ufal/dspace-cli:2026.1
-ufal/dspace-solr:2026.1
-ufal/dspace-postgres-pgcrypto:2026.1
-ufal/dspace-angular:2026.1            (prod/dist image only)
+ufal/dspace:2026.1.1
+ufal/dspace-cli:2026.1.1
+ufal/dspace-solr:2026.1.1
+ufal/dspace-postgres-pgcrypto:2026.1.1
+ufal/dspace-angular:2026.1.1          (prod/dist image only)
 ```
 
 ## Customer branch (e.g. `customer/uk`)
@@ -139,7 +139,7 @@ ufal/dspace-angular:customer-uk-dev
 > are not bundled. Always pair `start:dev` with a `-dev` tagged image.
 >
 > **Note:** `-dev` images are only available for branch tags (`dspace-7_x-dev`, `customer-uk-dev`) and SHA
-> tags, **not** for release version tags (`2026.1`). For development against a specific release, use the
+> tags, **not** for release version tags (`2026.1`, `2026.1.1`). For development against a specific release, use the
 > SHA-tagged dev image from that release commit.
 
 

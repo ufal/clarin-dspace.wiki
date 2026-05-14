@@ -1,5 +1,20 @@
 # Release Notes
 
+## 2026.1.1
+
+**Backend (clarin-dspace):** https://github.com/ufal/clarin-dspace/releases/tag/2026.1.1  
+**Frontend (dspace-angular):** https://github.com/ufal/dspace-angular/releases/tag/2026.1.1  
+**Backend changelog:** https://github.com/ufal/clarin-dspace/compare/2026.1...2026.1.1  
+**Frontend changelog:** https://github.com/ufal/dspace-angular/compare/2026.1...2026.1.1
+
+### TL;DR
+- Minor fixes on top of 2026.1 for both backend and frontend
+
+### Upgrade notes
+If you're upgrading from 2026.1, this is a minor patch release with only bug fixes. No special upgrade steps required. Update both backend and frontend images to `2026.1.1`.
+
+---
+
 ## 2026.1
 
 **Full release:** https://github.com/ufal/clarin-dspace/releases/tag/2026.1  
