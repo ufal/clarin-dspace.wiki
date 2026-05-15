@@ -37,7 +37,8 @@ Zotero now supports explixit `@dataset` type (see the end of https://forums.zote
 
 For support of the approach outlinesd in this proposal in CLARIN-DSpace see https://github.com/ufal/clarin-dspace/issues/567.
 
-Comments:
+## Comments
 I am not sure how to add a comment, I hope this format is ok (@mmatthiesencsc)
+
 I would like to understand whether we should, and if yes, how we can integrate Signposting's "cite-as" relation.
 
