@@ -28,7 +28,7 @@ There are several projects (citeproc-js, Citation.js, ad.) that provide import /
 
 ### 3. direct use of the CSL JSON in the web page by web browser plugins
 
-Several web-based bibliographic services like Mendeley or Zotero provide browser plug-ins that simplify adding a user-found resource on the wrb into the user's bibliographic library. When the web page includes metadata directly in CSL JSON the browser plug-in doesn't try to analyse the HTML to identify the metadata attributes, but takes the ready-made bibliographic record directly. 
+Several web-based bibliographic services like Mendeley or Zotero provide browser plug-ins that simplify adding a user-found resource on the web into the user's bibliographic library. When the web page includes metadata directly in CSL JSON the browser plug-in doesn't try to analyse the HTML to identify the metadata attributes, but takes the ready-made bibliographic record directly. 
 
 This would ensure that users of such services will have ideally simplified 1-click access to highest quality metadata of any resources in CLARIN repositories and VLO.
 
@@ -36,3 +36,8 @@ This would ensure that users of such services will have ideally simplified 1-cli
 Zotero now supports explixit `@dataset` type (see the end of https://forums.zotero.org/discussion/63616/new-citation-type-research-data-dataset), but how well it is supported in all export formats and citation styles has to be investigated. 
 
 For support of the approach outlinesd in this proposal in CLARIN-DSpace see https://github.com/ufal/clarin-dspace/issues/567.
+
+Comments:
+I am not sure how to add a comment, I hope this format is ok (@mmatthiesencsc)
+I would like to understand whether we should, and if yes, how we can integrate Signposting's "cite-as" relation.
+
