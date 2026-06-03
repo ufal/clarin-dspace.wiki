@@ -68,12 +68,13 @@ gantt
     DSpace 5  :done, d5, 2015-01, 2023-01
     DSpace 6  :done, d6, 2016-10, 2023-07
     DSpace 7 feature complete :vert, fcd7, 2023-06, 1d
-    DSpace 7  :active, d7, 2021-08-02, until d10
+    DSpace 7  :done, d7, 2021-08-02, until d10
+    DSpace 7.6.7 (final) :milestone, d767, 2026-06, 1d
     DSpace 8  :active, d8, 2024-06-21, until md11
     DSpace 9  :active, d9, 2025-05-23, until md12
-    DSpace 10 (TBA) :crit, d10, 2026-06, until md13
+    DSpace 10 :active, d10, 2026-06, until md13
 
-    %%D10 (TBA) :vert, md10, 2026-06, 1m
+    %%D10 :vert, md10, 2026-06, 1m
     D11 (TBD) :vert, md11, 2027-06, 1m
     D12 (TBD) :vert, md12, 2028-06, 1m
     D13 (TBD) :vert, md13, 2029-06, 1m
