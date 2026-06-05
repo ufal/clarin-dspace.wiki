@@ -1,5 +1,18 @@
 # Release Notes
 
+## 2026.1.2
+
+**Backend (clarin-dspace):** https://github.com/ufal/clarin-dspace/releases/tag/2026.1.2  
+**Backend changelog:** https://github.com/ufal/clarin-dspace/compare/2026.1.1...2026.1.2
+
+### TL;DR
+- Backend-only patch: fixes the refbox / citation buttons — a content-type conflict in the citations endpoint (`produces=application/json` vs. `application/xml`) ([#1367](https://github.com/ufal/clarin-dspace/pull/1367), fixes [#1366](https://github.com/ufal/clarin-dspace/issues/1366))
+
+### Upgrade notes
+Backend-only patch on top of 2026.1.1; the frontend stays at 2026.1.1. Update the backend image to `2026.1.2`. No database migration or other special steps.
+
+---
+
 ## 2026.1.1
 
 **Backend (clarin-dspace):** https://github.com/ufal/clarin-dspace/releases/tag/2026.1.1  

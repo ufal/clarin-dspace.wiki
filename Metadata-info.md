@@ -23,9 +23,9 @@ OAI-PMH
 
 The Open Archives Initiative goal is to ease access to material on the Web. They decided to do so by devising a protocol that enables **Data providers** (web servers/repositories owners) to expose their “data about data” (metadata). The exposure happens in a way that allows **Service providers** to programmatically retrieve (**harvest**) these metadata and build some value added services on top of them (ie. adding them to a larger, searchable, collection). The protocol is called [Open Archives Initiative Protocol for Metadata Harvesting](http://www.openarchives.org/OAI/openarchivesprotocol.html) (OAI-PMH).
 
-The *service providers* issue HTTP requests to *data providers* and receive XML responses. The protocol does not define a format (schema?) for the metadata. It is up to particular *Data* and *Services* providers to come up with format that suits their needs. A *Data provider* can even offer more formats. However, among these formats, for interoperability purposes, there must be unqualified [Dublin Core](Metadata_info#Dublin Core).
+The *service providers* issue HTTP requests to *data providers* and receive XML responses. The protocol does not define a format (schema?) for the metadata. It is up to particular *Data* and *Services* providers to come up with format that suits their needs. A *Data provider* can even offer more formats. However, among these formats, for interoperability purposes, there must be unqualified [Dublin Core](Metadata-info#dublin-core).
 
-As from the point of view of this project, we want to (have to?) be roles - Data and Service provider. We should support [Meta-share](Metadata_info#Meta-share) schema and also offer metadata in [cmdi](Metadata_info#cmdi) format.
+As from the point of view of this project, we want to (have to?) be roles - Data and Service provider. We should support [Meta-share](Metadata-info#meta-share-metadata-schema) schema and also offer metadata in [cmdi](Metadata-info#cmdi) format.
 
 To see currently supported formats check https://ufal-point.mff.cuni.cz/oai/request?verb=ListMetadataFormats
 

@@ -5,14 +5,14 @@
     "backend": {
       "repo": "ufal/clarin-dspace",
       "default_branch": "clarin-v7",
-      "last_release": "2026.1.1",
-      "last_sha": "3e204e5e5d2267f7ac4c89d09d80930829d1cef6"
+      "last_release": "2026.1.2",
+      "last_sha": "b041c904b9b43770c668bc21086a407a6c5e3d1c"
     },
     "frontend": {
       "repo": "ufal/dspace-angular",
       "default_branch": "clarin-v7",
       "last_release": "2026.1.1",
-      "last_sha": "c12c9b1020ceb75d0d9cf4f41ddef33bc234ce86"
+      "last_sha": "42c4fccba0bb87d9f2f05dd245745b194d599dff"
     }
   },
   "pr_labels": ["documentation", "wiki"],

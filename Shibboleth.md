@@ -10,7 +10,7 @@ Better contact us directly as this topic is immense.
 ## Interesting links (from old wiki)
 
 * [edugain status](http://www.edugain.org/technical/status.php)
-* [edugain metadata](mds.edugain.org)
+* [edugain metadata](https://mds.edugain.org)
 * [eduid.cz overview](https://www.eduid.cz/wiki/en/eduid/tech/details/index)
 * [eduid.cz -> edugain](https://metadata.eduid.cz/entities/eduid2edugain)?
 * [certificate roll over:](https://www.switch.ch/aai/docs/shibboleth/SWITCH/sp-certificate-rollover.html) (there are also installation guides on the switch site, might come in handy...)

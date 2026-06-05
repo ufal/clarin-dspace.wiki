@@ -115,4 +115,4 @@ Even though we are able to produce a valid output someone should probably review
 
 ### see also
 [[Metashare\_min\_schema|ugly sketch of the min schema]]
-[[Metadata\_info|metadata basics]]
+[[Metadata-info|metadata basics]]
