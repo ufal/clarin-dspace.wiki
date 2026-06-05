@@ -1,0 +1,202 @@
+#!/usr/bin/env bash
+#
+# wiki-agent — local CLI to keep the CLARIN-DSpace wiki in sync with the source repos.
+#
+# It never publishes. Each run that makes changes lands them on a throwaway branch
+# (wiki-agent/<timestamp>) plus a local report, for you to review and push.
+#
+# Commands:
+#   wiki-agent check              propose updates for everything since the last sync
+#   wiki-agent release <tag>      record a specific release end-to-end
+#   wiki-agent links [--external] run only the deterministic link checker (no LLM)
+#   wiki-agent issue [report]     file the latest (or given) report as a GitHub Issue
+#
+# Setup and the review/accept/discard cycle are documented in .wiki-agent/README.md.
+#
+# Tunables (environment):
+#   WIKI_AGENT_CLAUDE_ARGS   extra args to `claude` (default: --permission-mode acceptEdits)
+#   WIKI_AGENT_MODEL         model for `claude -p` (passed as --model if set)
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+STATE="$SCRIPT_DIR/state.json"
+PLAYBOOK="$SCRIPT_DIR/PLAYBOOK.md"
+REPORTS_DIR="$SCRIPT_DIR/reports"
+cd "$ROOT"
+
+c_red()  { printf '\033[31m%s\033[0m\n' "$*"; }
+c_grn()  { printf '\033[32m%s\033[0m\n' "$*"; }
+c_ylw()  { printf '\033[33m%s\033[0m\n' "$*"; }
+die()    { c_red "error: $*" >&2; exit 1; }
+
+usage() { awk 'NR>=3 && /^#/{sub(/^# ?/,"");print;next} NR>=3{exit}' "$0"; }
+
+# ---------------------------------------------------------------- preconditions
+need() { command -v "$1" >/dev/null 2>&1 || die "'$1' not found on PATH"; }
+
+precheck_common() {
+  need git
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "not a git repo: $ROOT"
+}
+
+precheck_gh() {
+  need gh
+  gh auth status >/dev/null 2>&1 || die "gh not authenticated — run: gh auth login"
+}
+
+precheck_claude() {
+  need claude
+  # claude validates its own auth at call time; we only check it exists here.
+}
+
+DEFAULT_BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo master)"
+
+ensure_clean() {
+  [ -z "$(git status --porcelain)" ] || \
+    die "working tree is dirty — commit/stash first (wiki-agent works on a clean tree)"
+}
+
+# --------------------------------------------------------------------- the LLM run
+run_agent() {  # $1 = mode (check|release), $2 = optional tag
+  local mode="$1" tag="${2:-}"
+  precheck_common; precheck_gh; precheck_claude
+  ensure_clean
+
+  [ -f "$STATE" ]    || die "missing $STATE"
+  [ -f "$PLAYBOOK" ] || die "missing $PLAYBOOK"
+  mkdir -p "$REPORTS_DIR"
+
+  local stamp date branch report links
+  stamp="$(date -u +%Y%m%d-%H%M%S)"
+  date="$(date -u +%Y-%m-%d)"
+  branch="wiki-agent/$stamp"
+  report="$REPORTS_DIR/${date}-${mode}.md"
+  links="$REPORTS_DIR/${date}-links.txt"
+
+  c_ylw "› creating review branch: $branch (off $DEFAULT_BRANCH)"
+  git switch -c "$branch" >/dev/null
+
+  c_ylw "› running link check → ${links#$ROOT/}"
+  bash "$SCRIPT_DIR/check-links.sh" > "$links" 2>&1 || true
+
+  local task
+  if [ "$mode" = "release" ]; then
+    task="Mode: release $tag. Record release '$tag' for the wiki."
+  else
+    task="Mode: check. Find anything worth recording since the last reconciled point."
+  fi
+
+  local prompt
+  prompt="You are the CLARIN-DSpace wiki-maintenance agent.
+
+Read and follow .wiki-agent/PLAYBOOK.md exactly.
+
+$task
+
+Inputs:
+- State / last sync:   .wiki-agent/state.json
+- Link-check report:   ${links#$ROOT/}
+- Write your run report to (overwrite if it exists): ${report#$ROOT/}
+
+You are already on review branch '$branch'. Do NOT switch to or commit on
+'$DEFAULT_BRANCH'. Make edits in the working tree; the wrapper will commit them.
+Always advance .wiki-agent/state.json and always write the run report."
+
+  local claude_args=( -p "$prompt" )
+  # shellcheck disable=SC2206
+  claude_args+=( ${WIKI_AGENT_CLAUDE_ARGS:---permission-mode acceptEdits} )
+  claude_args+=( --allowedTools Bash Read Edit Write Glob Grep WebFetch )
+  [ -n "${WIKI_AGENT_MODEL:-}" ] && claude_args+=( --model "$WIKI_AGENT_MODEL" )
+
+  c_ylw "› invoking claude (this may take a few minutes)…"
+  if ! claude "${claude_args[@]}"; then
+    c_red "claude exited non-zero; inspecting what (if anything) it changed…"
+  fi
+
+  # Commit whatever the agent produced (report dir is git-ignored, so it won't be added).
+  git add -A
+  if git diff --cached --quiet; then
+    c_ylw "› no wiki changes were produced."
+    c_ylw "  Branch '$branch' is empty; you can delete it:"
+    echo  "    git switch $DEFAULT_BRANCH && git branch -D $branch"
+    [ -f "$report" ] && { echo; c_grn "Report (local): ${report#$ROOT/}"; }
+    return 0
+  fi
+  git commit -q -m "wiki-agent ($mode): proposed updates $date"
+
+  echo
+  c_grn "════════ proposed changes on $branch ════════"
+  git --no-pager diff --stat "$DEFAULT_BRANCH..HEAD"
+  echo
+  [ -f "$report" ] && c_grn "Report: ${report#$ROOT/}"
+  cat <<EOF
+
+Review / apply:
+  Review:  git diff $DEFAULT_BRANCH..$branch
+  Accept:  git switch $DEFAULT_BRANCH && git merge --ff-only $branch && git push
+  Discard: git switch $DEFAULT_BRANCH && git branch -D $branch
+  Issue:   .wiki-agent/wiki-agent issue
+EOF
+}
+
+# ------------------------------------------------------------------- subcommands
+cmd_check()   { run_agent check; }
+
+cmd_release() {
+  [ $# -ge 1 ] || die "usage: wiki-agent release <tag>"
+  local tag="$1"
+  precheck_gh
+  # validate the tag exists on at least one source repo before branching
+  local be fe
+  be="$(jq -r '.repos.backend.repo'  "$STATE")"
+  fe="$(jq -r '.repos.frontend.repo' "$STATE")"
+  if ! gh release view "$tag" -R "$be" >/dev/null 2>&1 \
+     && ! gh release view "$tag" -R "$fe" >/dev/null 2>&1; then
+    die "release '$tag' not found on $be or $fe"
+  fi
+  run_agent release "$tag"
+}
+
+cmd_links() {
+  precheck_common
+  bash "$SCRIPT_DIR/check-links.sh" "$@"
+}
+
+cmd_issue() {
+  precheck_gh; need jq
+  local dry=0 report=""
+  for a in "$@"; do
+    case "$a" in
+      --dry-run) dry=1 ;;
+      *) report="$a" ;;
+    esac
+  done
+  if [ -z "$report" ]; then
+    report="$(ls -t "$REPORTS_DIR"/*.md 2>/dev/null | head -1 || true)"
+    [ -n "$report" ] || die "no report found in ${REPORTS_DIR#$ROOT/}/ — run 'check' or 'release' first, or pass a path"
+  fi
+  [ -f "$report" ] || die "report not found: $report"
+  local issue_repo title
+  issue_repo="$(jq -r '.issue_repo // "ufal/clarin-dspace"' "$STATE")"
+  title="Wiki updates proposed — $(basename "$report" .md)"
+  if [ "$dry" -eq 1 ]; then
+    c_ylw "[dry-run] would create issue on $issue_repo:"
+    echo "  title: $title"
+    echo "  body:  $report"
+    return 0
+  fi
+  gh issue create -R "$issue_repo" --title "$title" --body-file "$report"
+}
+
+# ------------------------------------------------------------------------- main
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  check)   cmd_check "$@" ;;
+  release) cmd_release "$@" ;;
+  links)   cmd_links "$@" ;;
+  issue)   cmd_issue "$@" ;;
+  ""|-h|--help|help) usage ;;
+  *) die "unknown command: $cmd (try: check | release <tag> | links | issue)" ;;
+esac

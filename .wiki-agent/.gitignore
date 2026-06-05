@@ -1,0 +1,4 @@
+# Run reports are local artifacts (also used as issue bodies). They are not part
+# of the published wiki, so keep them out of git. The .gitkeep below preserves the dir.
+reports/*
+!reports/.gitkeep
