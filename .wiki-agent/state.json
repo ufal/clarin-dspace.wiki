@@ -1,5 +1,5 @@
 {
-  "_comment": "Last point the wiki has been reconciled to. The agent only ADVANCES these values on a review branch, so they move forward only when you merge that branch. See .wiki-agent/README.md.",
+  "_comment": "Last point the wiki has been reconciled to. The agent only ADVANCES these values on a review branch, so they move forward only when you merge that branch. See .wiki-agent/README.",
   "updated": "2026-06-05",
   "repos": {
     "backend": {

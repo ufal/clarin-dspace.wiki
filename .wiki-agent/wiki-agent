@@ -11,7 +11,7 @@
 #   wiki-agent links [--external] run only the deterministic link checker (no LLM)
 #   wiki-agent issue [report]     file the latest (or given) report as a GitHub Issue
 #
-# Setup and the review/accept/discard cycle are documented in .wiki-agent/README.md.
+# Setup and the review/accept/discard cycle are documented in .wiki-agent/README.
 #
 # Tunables (environment):
 #   WIKI_AGENT_CLAUDE_ARGS   extra args to `claude` (default: --permission-mode acceptEdits)
@@ -22,7 +22,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 STATE="$SCRIPT_DIR/state.json"
-PLAYBOOK="$SCRIPT_DIR/PLAYBOOK.md"
+PLAYBOOK="$SCRIPT_DIR/PLAYBOOK"
 REPORTS_DIR="$SCRIPT_DIR/reports"
 cd "$ROOT"
 
@@ -91,7 +91,7 @@ run_agent() {  # $1 = mode (check|release), $2 = optional tag
   local prompt
   prompt="You are the CLARIN-DSpace wiki-maintenance agent.
 
-Read and follow .wiki-agent/PLAYBOOK.md exactly.
+Read and follow .wiki-agent/PLAYBOOK exactly.
 
 $task
 

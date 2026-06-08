@@ -14,7 +14,7 @@ accept — the published wiki only ever changes when *you* push.
 | File | Purpose |
 |------|---------|
 | `wiki-agent` | the CLI you run |
-| `PLAYBOOK.md` | the instructions the AI follows (wiki conventions + procedure) |
+| `PLAYBOOK` | the instructions the AI follows (wiki conventions + procedure) |
 | `check-links.sh` | deterministic link checker (no AI, no network unless `--external`) |
 | `state.json` | last point the wiki was reconciled to (per repo: release + commit) |
 | `reports/` | local run reports (git-ignored; double as GitHub Issue bodies) |
@@ -87,9 +87,14 @@ The agent itself stays review-gated regardless of what triggers it.
 Edit `state.json` to change which PR labels count as "wiki-worthy" (`pr_labels`) or
 where `issue` files issues (`issue_repo`).
 
-## Note on the `.wiki-agent/` directory
+## Note on keeping this tooling out of the wiki pages
 
-GitHub publishes wiki `.md` files as pages. This tooling lives in a **dot-directory**,
-which GitHub's wiki does not serve as pages, so it won't clutter the wiki. (Reports
-are git-ignored and never committed.) If you ever find a stray `PLAYBOOK`/`README`
-page appearing on the wiki, rename those two files to drop the `.md` extension.
+GitHub's wiki engine turns **every `.md` file** into a wiki page — in any folder,
+including a dot-directory like this one (the dot does **not** hide it). So the two
+docs here are deliberately **extension-less** (`PLAYBOOK`, `README`) and won't appear
+as pages. The scripts (`wiki-agent`, `check-links.sh`) and `state.json` aren't markdown,
+so they're never pages either. Run reports are git-ignored and never committed.
+
+Keep it that way: don't rename `PLAYBOOK`/`README` to `*.md`, and don't `git add` the
+`reports/` contents. (If you'd rather read them rendered, open them in your editor or
+view the raw file — the content is still markdown.)
