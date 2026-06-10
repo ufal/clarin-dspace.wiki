@@ -37,19 +37,11 @@ originally in https://github.com/ufal/clarin-dspace/issues/1236 it:
 - directs you to login page where you have your standard login choices pass / shibboleth
 
 ### Option 2
-Get the default (atm 7.6.1 but soon 7.6.5) header and login component
+Revert the header and login-related pages to stock DSpace (drops the CLARIN logo/branding and custom auth logic). See [ufal/dspace-angular@0fdd03c](https://github.com/ufal/dspace-angular/commit/0fdd03c273234caf4a256a8a581fb522a0b261e1).
 
 ```
-git checkout dspace-7.6.1 -- src/themes/dspace/app/header
-git checkout dspace-7.6.1 -- src/app/shared/log-in/methods/password
-```
-
-```
-
-        modified:   src/app/shared/log-in/methods/password/log-in-password.component.spec.ts
-        modified:   src/app/shared/log-in/methods/password/log-in-password.component.ts
-        modified:   src/themes/dspace/app/header/header.component.html
-        modified:   src/themes/dspace/app/header/header.component.scss
+git checkout dspace-7.6.6 src/app/login-page src/app/header src/app/logout-page \
+  src/themes/dspace/app/navbar src/themes/dspace/app/header src/app/shared/log-in/
 ```
 
 
