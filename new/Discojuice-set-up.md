@@ -54,6 +54,9 @@ git checkout dspace-7.6.1 -- src/app/shared/log-in/methods/password
 
 
 ## Making discojuice work correctly
+
+On the backend, set `shibboleth.discofeed.allowed = true` and `shibboleth.discofeed.url` in `local.cfg` (see [Samples](Samples)). Shibboleth itself must also expose the `DiscoFeed` handler that this URL points to.
+
 ```
 cp src/aai/aai.js docker/aai.js
 ```
