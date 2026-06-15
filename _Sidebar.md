@@ -15,7 +15,7 @@
 - [Field-Level Permissions](FineGrainedFieldPermissions)
 - [File Previews](Features#file-previews)
 - [Sharing a Submission](Sharing-a-submission)
-- [Personal Access Tokens](ReleaseNotes#20261)
+- [Personal Access Tokens](Personal-Access-Tokens)
 
 **Operations**
 - [Kubernetes Deployment](Kubernetes-deployment)

@@ -115,7 +115,7 @@ A token-based email verification flow for user self-registration. The system gen
 ### Personal Access Tokens (PAT)
 Administrators and users can create time-limited API tokens for programmatic access. Tokens are created via the `clarin-token` CLI command or the REST API, with configurable maximum expiration (`clarin.token.max.expiration.time.in.days`). The encryption secret must be generated with `dspace clarin-token -g`.
 
-📖 [Release Notes § 2026.1](ReleaseNotes#20261)
+📖 [Personal Access Tokens](Personal-Access-Tokens) · [Release Notes § 2026.1](ReleaseNotes#20261)
 
 ---
 
