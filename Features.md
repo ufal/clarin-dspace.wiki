@@ -63,7 +63,7 @@ PR: https://github.com/ufal/clarin-dspace/pull/1370
 An ORCID authority provider that resolves author identifiers without relying on Solr. ORCID IDs are stored as authority keys on `dc.contributor.author` and are exposed in DataCite dissemination.
 
 ### ROR Authority (Coming soon)
-The ROR integration allows to store ROR identifier to dc.publisher authority field (in metadatavalue table), that links this metadata to external ROR registry(Research Organization Registry). In the submission page -> publisher field, user is than allowed to search, and select a subject registered in ROR.
+The ROR integration allows to store ROR identifier to dc.publisher authority field (in metadatavalue table), that links this metadata to external ROR registry(Research Organization Registry). In the submission page -> publisher field, user is than allowed to search and select a subject registered in ROR.
 
 PR: https://github.com/ufal/clarin-dspace/pull/1352
 
