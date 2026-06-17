@@ -54,8 +54,18 @@ DataCite DOI minting integrated into the item lifecycle. DOIs go through reserva
 
 📖 [DOI](DOI)
 
+### DOI Configuration per Community (Coming soon)
+This feature allows admin to setup the DOI **prefix** and **credentials** per community, so for example the items in community A have DOIs started with '`10.3897/rio.7-`', while the items in community B have DOIs started with '`10.3896/rio.6-`'.
+
+PR: https://github.com/ufal/clarin-dspace/pull/1370
+
 ### ORCID Authority
 An ORCID authority provider that resolves author identifiers without relying on Solr. ORCID IDs are stored as authority keys on `dc.contributor.author` and are exposed in DataCite dissemination.
+
+### ROR Authority (Coming soon)
+The ROR integration allows to store ROR identifier to dc.publisher authority field (in metadatavalue table), that links this metadata to external ROR registry(Research Organization Registry). In the submission page -> publisher field, user is than allowed to search, and select a subject registered in ROR.
+
+PR: https://github.com/ufal/clarin-dspace/pull/1352
 
 ---
 
@@ -209,6 +219,7 @@ CLARIN-specific command-line tools:
 | `process-cleaner` | Clean up old process records (completed, failed, running) |
 | `item-version-linker` | Link two items into a versioning relationship |
 | `file-downloader` | Download a file from URL and add as bitstream |
+| `file-preview` | Generate preview for files in item(s) |
 | `health-report` | Generate a health-check snapshot |
 | `report-diff` | Compare two health-report snapshots |
 
