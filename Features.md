@@ -67,6 +67,8 @@ An ORCID authority provider that resolves author identifiers without relying on 
 ### ROR Authority (Coming soon)
 The ROR integration allows to store ROR identifier to dc.publisher authority field (in metadatavalue table), that links this metadata to external ROR registry(Research Organization Registry). In the submission page -> publisher field, user is than allowed to search and select a subject registered in ROR.
 
+📖 [ROR Authority](ROR-Authority)
+
 PR: https://github.com/ufal/clarin-dspace/pull/1352
 
 ---
