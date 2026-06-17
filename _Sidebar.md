@@ -17,6 +17,7 @@
 - [Sharing a Submission](Sharing-a-submission)
 - [Personal Access Tokens](Personal-Access-Tokens)
 - [DOI Configuration per Community](DOI-Configuration-per-Community)
+- [ROR Authority](ROR-Authority)
 
 **Operations**
 - [Kubernetes Deployment](Kubernetes-deployment)
