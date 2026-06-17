@@ -16,6 +16,7 @@
 - [File Previews](Features#file-previews)
 - [Sharing a Submission](Sharing-a-submission)
 - [Personal Access Tokens](Personal-Access-Tokens)
+- [DOI Configuration per Community](DOI-Configuration-per-Community)
 
 **Operations**
 - [Kubernetes Deployment](Kubernetes-deployment)
