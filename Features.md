@@ -57,6 +57,8 @@ DataCite DOI minting integrated into the item lifecycle. DOIs go through reserva
 ### DOI Configuration per Community (Coming soon)
 This feature allows admin to setup the DOI **prefix** and **credentials** per community, so for example the items in community A have DOIs started with '`10.3897/rio.7-`', while the items in community B have DOIs started with '`10.3896/rio.6-`'.
 
+📖 [DOI Configuration per Community](DOI-Configuration-per-Community)
+
 PR: https://github.com/ufal/clarin-dspace/pull/1370
 
 ### ORCID Authority
