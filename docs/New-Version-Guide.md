@@ -22,9 +22,9 @@
 
 [[/docs/images/version-guide/empty-model-when-clicking-version-icon-updated.png]]
 
-4) **Important:** Coming soon in production. The Create new version action for archived items is already merged and will appear in Your submissions after the next deployment.
+4) **New:** The Create new version action for archived items is in production now.
 
-	Once live, you can also find your archived item in **Your submissions** and click **Create new version** (branch icon) to open the same version-summary modal.  
+	You can also find your archived item in **Your submissions** and click **Create new version** (branch icon) to open the same version-summary modal.  
 	The button is visible only if you are authorised; if disabled, hover it to see the tooltip:  
    **"A new version cannot be created because there is an in-progress submission in the version history"**.
 
