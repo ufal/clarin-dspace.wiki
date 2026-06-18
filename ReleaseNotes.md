@@ -1,5 +1,24 @@
 # Release Notes
 
+## 2026.2
+
+**Backend (clarin-dspace):** https://github.com/ufal/clarin-dspace/releases/tag/2026.2
+**Frontend (dspace-angular):** https://github.com/ufal/dspace-angular/releases/tag/2026.2
+**Backend changelog:** https://github.com/ufal/clarin-dspace/compare/2026.1.2...2026.2
+**Frontend changelog:** https://github.com/ufal/dspace-angular/compare/2026.1.1...2026.2
+
+### TL;DR
+- License label management: full CRUD REST API (`PUT`/`DELETE` on `ClarinLicenseLabel`) and matching UI with in-use delete protection and tooltips
+- Allow changing the license on a workflow item via `PATCH` (fixes lost-license regression in edit workflow)
+- Bug fixes: tgz file preview, `Content-Disposition` header escaping for filenames with double quotes in allzip downloads
+- Accessibility improvements across the UI
+- Added CWL 1.0 license text
+
+### Upgrade notes
+Minor feature release with bug fixes. No database migration or config changes required. Update both backend and frontend images to `2026.2`.
+
+---
+
 ## 2026.1.2
 
 **Backend (clarin-dspace):** https://github.com/ufal/clarin-dspace/releases/tag/2026.1.2  

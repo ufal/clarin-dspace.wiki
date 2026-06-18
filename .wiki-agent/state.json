@@ -1,18 +1,18 @@
 {
   "_comment": "Last point the wiki has been reconciled to. The agent only ADVANCES these values on a review branch, so they move forward only when you merge that branch. See .wiki-agent/README.",
-  "updated": "2026-06-05",
+  "updated": "2026-06-18",
   "repos": {
     "backend": {
       "repo": "ufal/clarin-dspace",
       "default_branch": "clarin-v7",
-      "last_release": "2026.1.2",
-      "last_sha": "b041c904b9b43770c668bc21086a407a6c5e3d1c"
+      "last_release": "2026.2",
+      "last_sha": "2d7e3d6740f3a294aad22a8e5f0a37f3748be8eb"
     },
     "frontend": {
       "repo": "ufal/dspace-angular",
       "default_branch": "clarin-v7",
-      "last_release": "2026.1.1",
-      "last_sha": "42c4fccba0bb87d9f2f05dd245745b194d599dff"
+      "last_release": "2026.2",
+      "last_sha": "c526f27fa2718c7c7de4f60e4c2a1699cbb59f5e"
     }
   },
   "pr_labels": ["documentation", "wiki"],

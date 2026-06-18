@@ -13,13 +13,13 @@
 * [Fine-Grained Field Permissions](FineGrainedFieldPermissions)
 * [Handle subsystem](PIDs-Persistent-Identifiers#new-handle-subsystem-implementation-in-dspace)
 * [Controlpanel](Controlpanel)
-* [License Administration](License_administration)
+* [License Administration](Clarin-Licenses)
 * [Backup](Backup)
 * **OUTDATED** [Eudat Replication](EudatReplication)
 * [Inclusion in OLAC](InclusionInOlac)
 * **OUTDATED** [OpenAIRE](OpenAIRE)
 * ([Shibboleth](Shibboleth))
-* **OUTDATED** [Metdata Info](Metadata_Info)
+* **OUTDATED** [Metdata Info](Metadata-info)
 * **OUTDATED** [Metashare min schema](Metashare_min_schema)
 * **TODO** [[Piwik|Piwik]]
 
