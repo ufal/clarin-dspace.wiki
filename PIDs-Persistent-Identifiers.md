@@ -63,6 +63,10 @@ lr.pid.resolvemetadata = true
 
 The EPIC handle management UI is available in the Angular frontend at `/epic-handle-table` (admin-only). It allows browsing, creating, editing, and deleting EPIC PIDs by prefix.
 
+![EPIC handle table](docs/images/Epic_Handles.png)
+
+> The screenshot above is illustrative — it shows the empty EPIC table layout (no handles), just to convey the rough look of the admin UI.
+
 ## Per community handle prefix
 
 Functionality to define different handle prefixes for different communities was added. This can be useful for instance in case of merging multiple repositories into one, where the former repositories are transformed into communities.
