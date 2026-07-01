@@ -276,3 +276,35 @@ Changes Summary
 - Check selection comes from `dspace/config/modules/healthcheck.cfg`.
 - Report-diff key fields and order are configured in `dspace-api/src/main/resources/report-diff-fields.json`.
 - If check names are changed in configuration, keep report-diff field mappings in sync.
+
+## Persistence / data model
+
+Each `health-report` run is persisted as a row in the DB, and `report-diff`
+reads those rows back by ID.
+
+- Table: `report_result` (entity `org.dspace.content.ReportResult`).
+- The primary key `report_result_id` (sequence `report_result_id_seq`) is the ID
+  shown in the `HEALTH REPORT <id>` output header and used by `report-diff`
+  `-s`/`-t`.
+- Columns:
+  - `report_result_id` : primary key.
+  - `type` : report type; `health-report` always sets it to `healthcheck`.
+  - `value` : the full report serialized as JSON.
+  - `executor_id` : FK to `eperson` — the user who ran the report.
+  - `args` : the command-line options the report was run with.
+  - `last_modified` : timestamp, set automatically on write.
+- On each run `HealthReport` creates a `ReportResult` and sets `type`, `value`
+  (JSON), `executor`, and `args` before saving; the JSON in `value` is what
+  `report-diff` compares.
+
+## Implementation notes
+
+- Entry points:
+  - `org.dspace.app.healthreport.HealthReport` — the `health-report` script.
+  - `org.dspace.app.reportdiff.ReportDiff` — the `report-diff` script.
+  - Persistence goes through `ReportResultService` / `ReportResultDAO`.
+- Email: reports are sent using the `dspace/config/emails/healthcheck` template
+  (used by the `-e` option on both scripts).
+- Integration tests: `HealthReportIT` and `ReportDiffIT`
+  (`dspace-api/src/test/java/org/dspace/scripts/`) cover creating report rows and
+  running diffs.
