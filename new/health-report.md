@@ -153,6 +153,26 @@ Compare only selected checks by ID:
 
 ## Example outputs
 
+`dspace health-report -h`
+```
+HELP
+This process creates a health report of your DSpace.
+You can choose from these available options:
+  -h, --help            Show help information
+  -e, --email           Send report to specified email address
+  -c, --check           Perform specific check(s) by index (0-5). Repeat the flag (e.g. -c 1 -c 3) to run multiple checks. Default: All checks
+  -f, --for             Specify the last N days to consider (positive integer). Default: 7
+  -r, --report          Specify a file to save the report
+
+Available checks:
+   0. General Information
+   1. Item summary
+   2. User summary
+   3. License summary
+   4. Embargo check
+   5. Metadata check
+```
+
 `dspace health-report -c 0 -c 1`
 
 ```
@@ -218,6 +238,28 @@ Count Handle              : 5429
 Count Group               : 49
 Count BasicWorkflowItem   : 3
 Count WorkspaceItem       : 333
+```
+
+`dspace report-diff -h`
+```
+usage: report-diff
+ -c,--check <arg>    Filter comparison to one or more specific checks by
+                     index (0 to 5). Repeat the flag (e.g. -c 1 -c 3) to
+                     compare multiple checks from both reports.
+ -e,--email <arg>    Send report to this email address.
+ -h,--help           Show help information.
+ -l,--list           List available reports (ID, timestamp, args). Use to
+                     find report IDs.
+ -m,--max <arg>      Limit the number of entries (use only with -l). If
+                     omitted, all entries are shown.
+ -s,--source <arg>   Source report ID to compare from.
+ -t,--target <arg>   Target report ID to compare against.
+This script compares two health reports and shows the differences between them.
+Use '-s/--source' and '-t/--target' with report IDs to pick the source and target report.
+Use '-l/--list' to list all available reports with their IDs and timestamps.
+Use '-m/--max' together with '--list' to limit how many entries are shown.
+If you want to compare a specific check, use the '-c' option with the check index, in this case you must also specify the source and target report IDs.
+If you want to send the report to a specified email address, use '-e'.
 ```
 
 `dspace report-diff -s 2 -t 3`
