@@ -237,7 +237,3 @@ REST API for reading and updating DSpace configuration files (e.g. `item-submiss
 ### CMDI Metadata Export
 A dedicated REST endpoint (`/cmdi/oai-metadata`) that returns CMDI-formatted metadata for items, supporting the CLARIN metadata infrastructure.
 
-### HuggingFace-Hub-compatible API
-A read-only facade under `/api/hf` that exposes selected items (e.g. machine-learning models) in the shape the `huggingface_hub` Python client expects — model info, file tree, and file `resolve`/download — so they can be pulled with `snapshot_download`/`hf_hub_download` or loaded via `transformers.from_pretrained` by pointing `HF_ENDPOINT` at the repository. Disabled by default; exposure is opt-in per metadata value or collection (`hf.api.*` properties).
-
-📖 [HuggingFace-compatible API](HuggingFace-compatible-API)
