@@ -157,7 +157,10 @@ Administrators see the full item with a withdrawal banner instead.
 📖 [For-users § Item Tombstones](For-users#the-item-tombstones)
 
 ### ZIP Download
-Users can download all bitstreams of an item as a single ZIP archive.
+Users can download all bitstreams of an item's ORIGINAL bundle as a single (uncompressed) ZIP archive. The frontend button navigates to a dedicated download page which calls the REST endpoint `GET /api/core/items/{uuid}/allzip?handleId={handle}` (implemented in `MetadataBitstreamController`); a `dtoken` query parameter is appended when the download uses a [bitstream download token](#bitstream-download-tokens). Configuration (in `clarin-dspace.cfg`, read by the UI at runtime):
+- `download.all.limit.min.file.count` — minimum number of files before the ZIP download is offered (default `1`)
+- `download.all.limit.max.file.size` — maximum total size in bytes for which zipped download is enabled (default `1073741824`, i.e. 1 GB)
+- `download.all.alert.min.file.size` — total size in bytes above which the UI shows a "large download" alert (default `10485760`, i.e. 10 MB)
 
 ### Item Versioning
 Enhanced versioning with CLARIN-specific versioned handle and DOI providers. The frontend displays version history with links to previous/next versions. Configuration options control whether submitters can create new versions (`versioning.submitterCanCreateNewVersion`) and whether previous versions remain archived (`versioning.unarchive.previous.version`).
