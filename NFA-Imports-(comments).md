@@ -2,7 +2,7 @@ My experience with NFA (Narodní Filmový Archiv) imports.
 
 Using [Lindat Repository Imports](https://github.com/ufal/lindat-repository-imports) tools.
 
-## Example: Mizející řemesla**** 
+## Example: Mizející řemesla
 
 1. I've cloned the [Lindat Repository Imports](https://github.com/ufal/lindat-repository-imports) first
 2. updated **fixed_subject** list in **lindat-repository-imports/NFA/transformations/transform.xslt** file:
