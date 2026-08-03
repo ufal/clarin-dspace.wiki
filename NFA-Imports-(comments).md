@@ -60,12 +60,12 @@ The used following commands to export env variables.
    chmod a+x exports.sh
    source ./exports.sh
 ```
-6. I've created an imports directory, by running:
+6. I've created an import directory, by running:
 ```
    cd /NFA/BK_2025_MIZEJICI_REMESLA
    ~/sources/lindat-repository-imports/NFA/scripts/run.sh >/tmp/run_out.log
 ```
-This will create the /NFA/BK_2025_MIZEJICI_REMESLA/imports directory in the format required by import script
+This will create the **/NFA/BK_2025_MIZEJICI_REMESLA/import** directory in the format required by import script
 
 7. Copied the import foler (with all its subfolders) to dspace-dev machine:
 
@@ -79,4 +79,14 @@ Then I copied import folder to dspace-dev machine:
   scp -r import mkuchtiak@10.10.51.112:/home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/
 ```
 
-8. 
+8. Then I manually created a new [Disappearing Traditional Crafts](https://dspace-dev.ufal.mff.cuni.cz/repository/collections/be5f0322-af70-4616-a50d-f36a3d1ca0b9) collection in dspace-dev.
+
+9. then I've exported collection id on 10.10.51.112 by:
+```
+export COL_ID=123456789/6141
+```
+and finally run the **import script** on this machine:
+```
+   ~/../okosarko/sources/just_for_docker/lindat/
+   docker compose -p lindatrepo --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml -f docker/cli.yml run -v /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/import:/import --rm dspace-cli import -a -e kuchtiak@ufal.mff.cuni.cz -c "$COL_ID" -s /import/ -m /import/mapfile_mizejici_remesla.txt
+```
