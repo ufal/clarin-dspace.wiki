@@ -1,8 +1,12 @@
 My experience with NFA (Narodní Filmový Archiv) imports.
 
 Using [Lindat Repository Imports](https://github.com/ufal/lindat-repository-imports) tools.
+Used **ufal-point-dev** (10.10.24.211) machine:
+```
+ssh -J kuchtiak@dijkstra.ms.mff.cuni.cz 10.10.24.211
+```
 
-## Example: Mizející řemesla
+## NFA Import Example: Mizející řemesla
 
 1. I've cloned the [Lindat Repository Imports](https://github.com/ufal/lindat-repository-imports) first
 2. updated **fixed_subject** list in **lindat-repository-imports/NFA/transformations/transform.xslt** file:
@@ -73,9 +77,9 @@ The used following commands to export env variables.
 ```
 This will create the **/NFA/BK_2025_MIZEJICI_REMESLA/import** directory in the format required by import script
 
-7. Copied the import foler (with all its subfolders) to dspace-dev machine:
+7. Copied the import folder (with all its subfolders) to dspace-dev machine:
 
-On dspace-dev folder I've created new folder for mizejici_remesla import:
+On **dspace-dev** machine (10.10.51.112) I've created new folder for MIZEJICI_REMESLA import:
 ```
   /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/
 ```
@@ -85,14 +89,105 @@ Then I copied import folder to dspace-dev machine:
   scp -r import mkuchtiak@10.10.51.112:/home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/
 ```
 
-8. Then I manually created a new [Disappearing Traditional Crafts](https://dspace-dev.ufal.mff.cuni.cz/repository/collections/be5f0322-af70-4616-a50d-f36a3d1ca0b9) collection in dspace-dev.
+8. Then I manually created a new [Disappearing Traditional Crafts](https://dspace-dev.ufal.mff.cuni.cz/repository/collections/be5f0322-af70-4616-a50d-f36a3d1ca0b9) collection on dspace-dev.
 
 9. then I've exported collection id on 10.10.51.112 by:
 ```
 export COL_ID=123456789/6141
 ```
-and finally run the **import script** on this machine:
+and finally run the **import script** on dspace-dev (10.10.51.112) machine:
 ```
-   ~/../okosarko/sources/just_for_docker/lindat/
+   cd ~/../okosarko/sources/just_for_docker/lindat/
    docker compose -p lindatrepo --env-file .env -f docker/docker-compose.yml -f docker/docker-compose-rest.yml -f docker/cli.yml run -v /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/import:/import --rm dspace-cli import -a -e kuchtiak@ufal.mff.cuni.cz -c "$COL_ID" -s /import/ -m /import/mapfile_mizejici_remesla.txt
 ```
+
+10. Detecting Duplicities:
+
+- during the import (step 9), I found 3900417-05 item (20.500.12801/3900417-05 handle) already exists in dspace-dev repository
+- I've separated data to duplicates folder:
+```
+  cd /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla
+  mkdir duplicates
+  mv import/3900417-05 duplicates/
+```
+- repeated step 9 until it completes successfully
+
+11. Export metadata for duplicated items 
+
+- exported metadata from dspace docker container:
+```
+  docker exec -u root -ti dspace5 bash
+  cd /dspace/bin
+  ./dspace metadata-export -i 20.500.12801/3900417-05 -f ../exports/3900417-05.csv
+```
+- copied csv metadata export files from docker container to dspace-dev
+```
+cd /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla
+docker cp dspace5:/dspace/exports .
+```
+
+12. Metadata Update
+
+- on (ufal-point-dev) switch to scripts directory
+```
+cd ~/sources/lindat-repository-imports/NFA/scripts
+```
+- update exporter-metadata-update file, to contain new collection:
+```
+    private static String subjectMapYaml = """
+        "20.500.12801/2": "MNICHOV"
+        "20.500.12801/3": "GALERIE"
+        "20.500.12801/4": "HEYDRICH"
+        "20.500.12801/5": "VZNIK_CSR"
+        "20.500.12801/6": "VYZNAMNE_POHRBY"
+        "20.500.12801/7": "KURATORIUM"
+        "20.500.12801/8": "NARODNI_DIVADLO"
+        "20.500.12801/9": "ZDRAVOTNI_SOCIALNI"
+        "20.500.12801/10": "USPORNA_OPATRENI"
+        "20.500.12801/11": "STAVEBNI_RUCH"
+        "123456789/6141": "MIZEJICI_REMESLA"
+        "MNICHOV": "Mnichovská dohoda"
+        "GALERIE": "Galerie osobností"
+        "HEYDRICH": "Heydrichiáda"
+        "VZNIK_CSR": "Vznik ČSR"
+        "VYZNAMNE_POHRBY": "Významné pohřby"
+        "KURATORIUM": "Kuratorium"
+        "NARODNI_DIVADLO": "Národní divadlo"
+        "ZDRAVOTNI_SOCIALNI": "Zdravotní a sociální péče"
+        "USPORNA_OPATRENI": "Úsporná opatření"
+        "STAVEBNI_RUCH": "Pražský stavební ruch"
+        "NARODNI_PAMET": "Národní paměť"
+        "KVETEN_1945": "Květen 1945"
+        "MIZEJICI_REMESLA": "Mizející řemesla"
+        """
+```
+- run metadata update:
+```
+cd /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla
+jbang ~/sources/lindat-repository-imports/NFA/scripts/exporter-metadata-update --csv-in exports/3900417-05.csv --metadata-dir METADATA --csv-out 3900417-05-new.csv --map-to-collection 123456789/6141
+```
+Here 
+ - --csv-in points to formerly exported file(s)
+ - --metadata-dir points to METADATA-DIR (with original metadata)
+ - --csv-out contains the name ow new updated metadata
+ - --map-to-collection contains the handle of the new "Disappearing Traditional Crafts" collection
+
+13. Import Updated Metadata
+- copy new metadata to container:
+```
+scp 3900417-05-new.csv 10.10.51.112:/home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/
+ssh 10.10.51.112 
+cd ~DATA/imports/nfa_mizejici_remesla/
+docker cp 3900417-05.csv dspace5:/dspace/imports/
+```
+- run metadata-import on container:
+```
+  docker exec -u root -ti dspace5 bash
+  cd /dspace/bin
+  # validation only
+  ./dspace metadata-import -f ../imports/3900417-05-new.csv -v 
+  # real metadata import
+  ./dspace metadata-import -f ../imports/3900417-05-new.csv
+```
+
+- finally check the metadata update on 20.500.12801/3900417-05 item in dspace-dev repository, and whether the item was mapped properly to "Disappearing Traditional Crafts" collection.
