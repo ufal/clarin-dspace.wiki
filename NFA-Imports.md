@@ -118,12 +118,12 @@ and finally run the **import script** on dspace-dev (10.10.51.112) machine:
 ```
   docker exec -u root -ti dspace5 bash
   cd /dspace/bin
-  ./dspace metadata-export -i 20.500.12801/3900417-05 -f ../exports/3900417-05.csv
+  ./dspace metadata-export -i 20.500.12801/3900417-05 -f ../csv-exports/3900417-05.csv
 ```
 - copied csv metadata export files from docker container to dspace-dev
 ```
 cd /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla
-docker cp dspace5:/dspace/exports .
+docker cp dspace5:/dspace/csv-exports .
 ```
 
 12. Metadata Update
@@ -164,7 +164,7 @@ cd ~/sources/lindat-repository-imports/NFA/scripts
 - run metadata update:
 ```
 cd /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla
-jbang ~/sources/lindat-repository-imports/NFA/scripts/exporter-metadata-update --csv-in exports/3900417-05.csv --metadata-dir METADATA --csv-out 3900417-05-new.csv --map-to-collection 123456789/6141
+jbang ~/sources/lindat-repository-imports/NFA/scripts/exporter-metadata-update --csv-in csv-exports/3900417-05.csv --metadata-dir METADATA --csv-out 3900417-05-new.csv --map-to-collection 123456789/6141
 ```
 Here 
  - --csv-in points to formerly exported file(s)
@@ -178,16 +178,16 @@ Here
 scp 3900417-05-new.csv 10.10.51.112:/home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/
 ssh 10.10.51.112 
 cd ~DATA/imports/nfa_mizejici_remesla/
-docker cp 3900417-05.csv dspace5:/dspace/imports/
+docker cp 3900417-05-new.csv dspace5:/dspace/csv-imports/
 ```
 - run metadata-import on container:
 ```
   docker exec -u root -ti dspace5 bash
   cd /dspace/bin
   # validation only
-  ./dspace metadata-import -f ../imports/3900417-05-new.csv -v 
+  ./dspace metadata-import -f ../csv-imports/3900417-05-new.csv -v 
   # real metadata import
-  ./dspace metadata-import -f ../imports/3900417-05-new.csv
+  ./dspace metadata-import -f ../csv-imports/3900417-05-new.csv
 ```
 
 - finally check the metadata update on 20.500.12801/3900417-05 item in dspace-dev repository, and whether the item was mapped properly to "Disappearing Traditional Crafts" collection.
