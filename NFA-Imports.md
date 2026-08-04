@@ -34,7 +34,7 @@ ssh -J kuchtiak@dijkstra.ms.mff.cuni.cz 10.10.24.211
 ```
    cd ~/NFA/BK_2025_MIZEJICI_REMESLA
    ls DATA
-      ZF0169_ID_3900243  ZF0262_ID_3900005  ZF0362_ID_3900425  ZF0411_ID_3900452  ZF0649_ID_3900674
+      ZF0169_ID_3900243  ZF0262_ID_3900005  ZF0362_ID_3900425  ZF0411_ID_3900452  ZF0649_ID_3900674 ...
    # each DATA folder contains two files - full video, and short preview
    ls DATA/ZF0169_ID_3900243
       3900243_3_hd-master.mov  3900243_3_NAHLED.mp4
