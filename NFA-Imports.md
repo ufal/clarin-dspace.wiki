@@ -30,28 +30,34 @@ Using [Lindat Repository Imports](https://github.com/ufal/lindat-repository-impo
 ```
    cd /NFA/BK_2025_MIZEJICI_REMESLA
    ls DATA
-      ZF0169_ID_3900243  ZF0262_ID_3900005  ZF0362_ID_3900425  ZF0411_ID_3900452  ZF0649_ID_3900674 ... (contain bitstreams)
+      ZF0169_ID_3900243  ZF0262_ID_3900005  ZF0362_ID_3900425  ZF0411_ID_3900452  ZF0649_ID_3900674
+   # each DATA folder contains two files - full video, and short preview
    ls DATA/ZF0169_ID_3900243
       3900243_3_hd-master.mov  3900243_3_NAHLED.mp4
+   # the METADATA folder contains metadata files for corresponding items
    ls METADATA
       3900243.xml  3900005.xml  3900245.xml  3900425.xml  3900452.xml  3900674.xml ... (contain metadata)
 ```
 
-4. Copy each metadata (xml) file from METADATA FOLDER to corresponding DATA folder:
+4. Copy each metadata (xml) file from METADATA folder to corresponding DATA folder:
 ```
    cd /NFA/BK_2025_MIZEJICI_REMESLA 
-   cd for i in `ls ./METADATA/390*`; do f=$(basename $i .xml); cp -v $i DATA/*$f*; done
+   for i in `ls ./METADATA/390*`; do f=$(basename $i .xml); cp -v $i DATA/*$f*; done
 ```
 
 5. created following exports.sh file:
 ```
 #!/usr/bin/env bash
 
-export CP=/home/kosarko/.m2/repository/net/sf/saxon/Saxon-HE/10.3/Saxon-HE-10.3.jar.
+# location of Saxon jar file
+export CP=/home/kosarko/.m2/repository/net/sf/saxon/Saxon-HE/10.3/Saxon-HE-10.3.jar
+# MD_ONLY=FALSE means only the metadata will be imported, not video files
 export MD_ONLY=FALSE
 export DATADIR=/home/mkuchtiak/NFA/BK_2025_MIZEJICI_REMESLA/DATA
+# Handle prefix for newly imported items
 export PREFIX=20.500.12801
 export CONTACT_PERSON="Technical;Contact;lindat@nfa.cz;Národní filmový archiv"
+# this corresponds to collection ID in transform.xslt file
 export COLLECTION=MIZEJICI_REMESLA
 ```
 
