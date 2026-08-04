@@ -66,3 +66,4 @@ For programmatic imports, CLARIN-DSpace v7 also provides a REST API at `/api/cla
 
 - [dspace-migrate](https://github.com/ufal/dspace-migrate) — a CLARIN-developed Python tool for bulk migration and import using the CLARIN-DSpace REST API. It demonstrates how to programmatically drive the `/api/clarin/import/*` endpoints to migrate entire collections between repositories.
 - [lindat-repository-imports](https://github.com/ufal/lindat-repository-imports) — an example project that uses the Simple Archive Format (SAF) for batch importing items into LINDAT/CLARIN repositories. It provides scripts and SAF-structured data as a reference for large-scale ingest workflows.
+- [NFA Imports](NFA-Imports) - describes steps needed to import NFA(Národní Filmový Archiv) collection, by using [lindat-repository-imports](https://github.com/ufal/lindat-repository-imports) project.
