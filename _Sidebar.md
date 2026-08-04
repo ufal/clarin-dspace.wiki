@@ -59,7 +59,7 @@
 - [Search, Browse & Filters](Search,-browse-&-filters)
 - [Localization](Localization)
 - [Importing Items (CLI)](Importing-items-from-command-line)
-- [NFA Imports](NFA-Imports)
+- [NFA Import Steps](NFA-Imports)
 - [OpenAIRE](OpenAIRE)
 - [DOI Registration](DOI)
 - [Inclusion in OLAC](InclusionInOlac)
