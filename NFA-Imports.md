@@ -32,7 +32,7 @@ ssh -J kuchtiak@dijkstra.ms.mff.cuni.cz 10.10.24.211
 3. Original NFA format provides the list of DATA and METADATA in the following format (DATA and METADATA folders):
 
 ```
-   cd /NFA/BK_2025_MIZEJICI_REMESLA
+   cd ~/NFA/BK_2025_MIZEJICI_REMESLA
    ls DATA
       ZF0169_ID_3900243  ZF0262_ID_3900005  ZF0362_ID_3900425  ZF0411_ID_3900452  ZF0649_ID_3900674
    # each DATA folder contains two files - full video, and short preview
@@ -45,7 +45,7 @@ ssh -J kuchtiak@dijkstra.ms.mff.cuni.cz 10.10.24.211
 
 4. Copy each metadata (xml) file from METADATA folder to corresponding DATA folder:
 ```
-   cd /NFA/BK_2025_MIZEJICI_REMESLA 
+   cd ~/NFA/BK_2025_MIZEJICI_REMESLA 
    for i in `ls ./METADATA/390*`; do f=$(basename $i .xml); cp -v $i DATA/*$f*; done
 ```
 
@@ -72,7 +72,7 @@ The used following commands to export env variables.
 ```
 6. I've created an import directory, by running:
 ```
-   cd /NFA/BK_2025_MIZEJICI_REMESLA
+   cd ~/NFA/BK_2025_MIZEJICI_REMESLA
    ~/sources/lindat-repository-imports/NFA/scripts/run.sh >/tmp/run_out.log
 ```
 This will create the **/NFA/BK_2025_MIZEJICI_REMESLA/import** directory in the format required by import script
@@ -85,7 +85,7 @@ On **dspace-dev** machine (10.10.51.112) I've created new folder for MIZEJICI_RE
 ```
 Then I copied import folder to dspace-dev machine: 
 ```
-  cd /NFA/BK_2025_MIZEJICI_REMESLA
+  cd ~/NFA/BK_2025_MIZEJICI_REMESLA
   scp -r import mkuchtiak@10.10.51.112:/home/mkuchtiak/DATA/imports/nfa_mizejici_remesla/
 ```
 
@@ -106,7 +106,7 @@ and finally run the **import script** on dspace-dev (10.10.51.112) machine:
 - during the import (step 9), I found 3900417-05 item (20.500.12801/3900417-05 handle) already exists in dspace-dev repository
 - I've separated data to duplicates folder:
 ```
-  cd /home/mkuchtiak/DATA/imports/nfa_mizejici_remesla
+  cd ~/DATA/imports/nfa_mizejici_remesla
   mkdir duplicates
   mv import/3900417-05 duplicates/
 ```
