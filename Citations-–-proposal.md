@@ -45,7 +45,7 @@ This would ensure that users of such services will have ideally simplified 1-cli
 ## status of `dataset` type support
 Zotero now supports explixit `@dataset` type (see the end of https://forums.zotero.org/discussion/63616/new-citation-type-research-data-dataset), but how well it is supported in all export formats and citation styles has to be investigated. 
 
-For support of the approach outlinesd in this proposal in CLARIN-DSpace see https://github.com/ufal/clarin-dspace/issues/567.
+For support of the approach outlined in this proposal in CLARIN-DSpace see https://github.com/ufal/clarin-dspace/issues/567.
 
 ## Comments
 I am not sure how to add a comment, I hope this format is ok (@mmatthiesencsc)
