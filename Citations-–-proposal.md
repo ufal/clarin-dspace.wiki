@@ -5,6 +5,16 @@ _(proposal)_
 ## Summary
 The goal of this proposal is to create a specification for handling citation metadata in CLARIN repositories. The specification only relies on the fact that all CLARIN B-centre repositories provide "human access to language resources/services and their metadata" and that is in practice realised as HTML pages for the resources. ([Checklist for CLARIN B-Centres, v. 7.4.1](http://hdl.handle.net/11372/DOC-78), section 6.d). 
 
+## Content of the citations (what metadata must be included)
+As for the content of _what attributes to export_, the [CLARIN Data Citation Guidelines](https://office.clarin.eu/v/CE-2025-2608-CLARIN-data-citation-guidelines.pdf) capture it. In short: 
+  -  Author: The creator or editor of the dataset (typically persons, but can also be a group
+or an organization)
+  - Title: Name of the dataset
+  - Date: Year of addition to the repository
+  - Repository: The CLARIN repository that makes the dataset available
+  - PID
+
+## Form (how to do it)
 We propose a recommendation to add item metadata in 3 different formats into the HTML source of the item web page served by the repository.
 
 1) Google Scholar format (HTML `<meta />` elements)
