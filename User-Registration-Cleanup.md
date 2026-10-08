@@ -36,6 +36,46 @@ There is a redundant user_registration_id field available in **user_metadata** t
 Before we remove the field(in Database and in Java model) we need to ensure that the related records, in both tables, refer to the same user_registration_value).
 
 Check:
+```
 SELECT count(*) FROM user_metadata um
 JOIN license_resource_user_allowance a USING (transaction_id)
 WHERE um.user_registration_id IS DISTINCT FROM a.user_registration_id;
+```
+Result:
+```
+ transaction_id | user_metadata_id | user_registration_id |     metadata_key      |                metadata_value                | user_registration_id | mapping_id |       created_on        |              token
+----------------+------------------+----------------------+-----------------------+----------------------------------------------+----------------------+------------+-------------------------+----------------------------------
+            279 |              106 |                 1812 | ADDRESS               | Malostranska                                 |                 1559 |       1993 | 2015-10-14 17:29:49.849 | 0495d9df80292e8a7f27b2877df7a9e5
+            287 |              118 |                 1920 | NAME                  | Amir Kamran                                  |                  489 |       1994 | 2015-10-14 17:29:49.849 | 9f9b73714fcd3a3dc0fa2df483af0e7a
+...
+(1124 rows)
+```
+Then for the particular transaction, from the list, I made the following selects:
+```
+dspace=# select * from user_metadata where transaction_id = 279;
+ user_metadata_id | user_registration_id | metadata_key |      metadata_value      | transaction_id
+------------------+----------------------+--------------+--------------------------+----------------
+              106 |                 1812 | ADDRESS      | Malostranska             |            279
+              107 |                 1559 | EXTRA_EMAIL  | misutka@ufal.mff.cuni.cz |            279
+              108 |                 1559 | IP           | 95.103.136.92            |            279
+              109 |                 1559 | NAME         | Jozef Misutka Tester     |            279
+              110 |                 1559 | COUNTRY      | Yucatan                  |            279
+(5 rows)
+
+dspace=# select * from license_resource_user_allowance where transaction_id = 279;
+ transaction_id | user_registration_id | mapping_id |       created_on        |              token
+----------------+----------------------+------------+-------------------------+----------------------------------
+            279 |                 1559 |       1993 | 2015-10-14 17:29:49.849 | 0495d9df80292e8a7f27b2877df7a9e5
+(1 row)
+
+dspace=# select * from user_registration where user_registration_id IN (1812, 1559);
+ user_registration_id |              eperson_id              |          email           |     organization      | confirmation
+----------------------+--------------------------------------+--------------------------+-----------------------+--------------
+                 1559 | 3d47e27e-d8de-43f8-b084-5b4d506c0c4e | misutka@ufal.mff.cuni.cz | Unknown               | t
+                 1812 | 3d47e27e-d8de-43f8-b084-5b4d506c0c4e | misutka@ufal.mff.cuni.cz | https://idp.clarin.eu | t
+(2 rows)
+```
+
+We need to decide how to fix this.
+
+
