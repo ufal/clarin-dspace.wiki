@@ -21,7 +21,7 @@ WHERE NOT EXISTS (SELECT 1 FROM eperson e WHERE e.uuid = ur.eperson_id)
   AND NOT EXISTS (SELECT 1 FROM license_definition ld WHERE ld.user_registration_id = ur.user_registration_id);
 ```
 
-## USER_METADATA.transaction_id is nullable
+## Field user_metadata.transaction_id is nullable
 
 Check:
 `SELECT count(*) FROM user_metadata WHERE transaction_id IS NULL;`
