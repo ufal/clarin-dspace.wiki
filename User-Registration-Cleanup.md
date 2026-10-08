@@ -31,10 +31,9 @@ Fix:
 
 ## Related records in license_resource_user_allowance and user_metadata are bound to different user_registration records
 
-There is a redundant user_registration_id field available in user_metadata table (this is other issue).
-(the value can be obtained from related license_resource_user_allowance.user_registration_id field.
+There is a redundant user_registration_id field available in **user_metadata** table(the value can be obtained from related license_resource_user_allowance.user_registration_id field).
 
-Before we remove the field (in Database and in Java model) we need to ensure that the related records, in both tables, refer to the same user_registration_value).
+Before we remove the field(in Database and in Java model) we need to ensure that the related records, in both tables, refer to the same user_registration_value).
 
 Check:
 SELECT count(*) FROM user_metadata um
