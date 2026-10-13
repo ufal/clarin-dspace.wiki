@@ -1,4 +1,35 @@
-## 1. Disconnected records in **user_registration**
+## Clarin License Schema Issues
+
+The following Entity Class Diagram is related to Clarin licenses:
+https://github.com/ufal/clarin-dspace/wiki/Clarin-Licenses#entity-class-diagram
+
+Particularly the issues are related to these tables
+- eperson
+- user_registration
+- license_definition
+- license_resource_user_allowance
+- user_metadata
+
+There are multiple (duplicity) issues related to historical, not ideal relationships between tables
+
+1. There is an **optional-one to many** relationship between **eperson** and **user_registration** (tables are related with eperson_id)
+   The **user_registration eperson_id can be null**, and this record is likely intended **for anonymous user**.
+2. **eperson.email** and **user_registration.email** should fit but they don't always fit, 
+moreover user_registration.email contains multiple emails separated by semicolon
+3. There is an **one to many** relationship between **license_resource_user_allowance** and **user_metadata**. Both of these tables have 
+   **many to one** relationship to **user_registration** table (tables are related with user_registration_id)
+
+## Ideal Relationship
+
+1. No user_registration table. The license_definition, license_resource_user_allowance will refer to  eperson with entity_id foreign key (rather than to user_registration with user_registration_id). For the anonymous user the license_resource_user_allowance.entity_id can be null;
+
+2. No (redundant) user_metadata.user_registration_id field.
+   Every record from user_metadata is related to a license_resource_user allowance, that will have the eperson_id field. 
+
+
+## Cleanup
+
+### Disconnected records in **user_registration**
 
 After migration, or may be some other workflow?, the **user_registration** table may contain disconnected records:
 - record is not related to any user (from eperson table)
@@ -21,7 +52,7 @@ WHERE NOT EXISTS (SELECT 1 FROM eperson e WHERE e.uuid = ur.eperson_id)
   AND NOT EXISTS (SELECT 1 FROM license_definition ld WHERE ld.user_registration_id = ur.user_registration_id);
 ```
 
-## 2. Field user_metadata.transaction_id is nullable
+### Field user_metadata.transaction_id is nullable
 
 Check:
 `SELECT count(*) FROM user_metadata WHERE transaction_id IS NULL;`
@@ -29,7 +60,7 @@ Check:
 Fix:
 `ALTER TABLE user_metadata ALTER COLUMN transaction_id SET NOT NULL;`
 
-## 3. Related records in license_resource_user_allowance and user_metadata are bound to different user_registration records
+### Related records in license_resource_user_allowance and user_metadata are bound to different user_registration records
 
 There is a redundant user_registration_id field available in **user_metadata** table(the value can be obtained from related license_resource_user_allowance.user_registration_id field).
 
