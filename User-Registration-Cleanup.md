@@ -21,9 +21,9 @@ moreover user_registration.email contains multiple emails separated by semicolon
 
 ## Ideal Schema Structure
 
-1. Get rid of user_registration table. The license_definition, license_resource_user_allowance will refer to eperson table with entity_id foreign key, rather than to user_registration(with user_registration_id). For the anonymous user the license_resource_user_allowance.entity_id can be null;
+1. **Get rid of user_registration** table. The **license_definition**, **license_resource_user_allowance** can refer to eperson table with entity_id foreign key, rather than to user_registration(with user_registration_id). For the anonymous user the license_resource_user_allowance.entity_id can be null;
 
-2. Get rid of redundant user_metadata.user_registration_id field.
+2. **Get rid of redundant user_metadata.user_registration_id** field.
    Every record from user_metadata is related to a license_resource_user allowance, that will have the eperson_id field. 
 
 ## User Registration Schema Redesign (with AI help):
@@ -39,7 +39,7 @@ Before, ever we start to implement the User Registration Schema Redesign we need
 
 tables to cleanup disconnected(unused) records, fix duplicities and in-consistences.
 
-### Disconnected(unused) records in **user_registration**
+### 1. Disconnected(unused) records in **user_registration**
 
 After migration, or may be some other workflow?, the **user_registration** table may contain disconnected records:
 - record is not related to any user (from eperson table)
@@ -62,7 +62,7 @@ WHERE NOT EXISTS (SELECT 1 FROM eperson e WHERE e.uuid = ur.eperson_id)
   AND NOT EXISTS (SELECT 1 FROM license_definition ld WHERE ld.user_registration_id = ur.user_registration_id);
 ```
 
-### Related records in license_resource_user_allowance and user_metadata are bound to different user_registration records
+### 2. Resolve duplicities in user_registration table.
 
 There is a redundant user_registration_id field available in **user_metadata** table(the value can be obtained from related license_resource_user_allowance.user_registration_id field).
 
@@ -109,11 +109,9 @@ dspace=# select * from user_registration where user_registration_id IN (1812, 15
 (2 rows)
 ```
 
-TBD: We need to decide how to fix this.
+- We need to merge the duplicate records (records with the same entity_id) in user_registration
+- fix the user_registration_id in related tables 
 
-## Duplicities
-
-TBD:
-
+TBD: design steps implementing this
 
 
