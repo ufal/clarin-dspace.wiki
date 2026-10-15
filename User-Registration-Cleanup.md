@@ -158,3 +158,33 @@ dspace=# select * from user_registration where user_registration_id IN (1812, 15
 We likely don't need to do anything with this (when we get rid of user_registration). 
 Simply, license_recource_user_allowance will be related to eperson(with entity_id) and user_metadata will be related to license_recource_user_allowance(with transaction_id) with no relationship with eperson.
 
+This is a select request, to verify if all transaction related rows (user_metadata and license_resource_user_allowance) refer (via user_metadata) to the same entity_id:
+```
+SELECT
+  count(*) AS total_mismatched_rows,
+  count(*) FILTER (WHERE ur_um.eperson_id IS NOT DISTINCT FROM ur_a.eperson_id) AS same_eperson,
+  count(*) FILTER (WHERE ur_um.eperson_id IS DISTINCT FROM ur_a.eperson_id) AS different_eperson
+FROM user_metadata um
+JOIN license_resource_user_allowance a USING (transaction_id)
+LEFT JOIN user_registration ur_um ON ur_um.user_registration_id = um.user_registration_id
+LEFT JOIN user_registration ur_a ON ur_a.user_registration_id = a.user_registration_id
+WHERE um.user_registration_id IS DISTINCT FROM a.user_registration_id;
+```
+Result:
+```
+ total_mismatched_rows | same_eperson | different_eperson
+-----------------------+--------------+-------------------
+                  1124 |         1124 |                 0
+```
+
+If all "mismatched" rows refer to the same person, we can 
+follow the mechanism written in document:
+
+- move organization data from user_registration table to eperson organization metadata value
+- add license_resource_user_allowance.entity_id field and populate the field with related user_registration.entity_id
+- drop license_resource_user_allowance.user_registration_id field
+- drop user_metadata.user_registration_id field (user_metadata will be only related to license_resource_user_allowance table) 
+- do the same with license_definition
+  - add license_definition.entity_id field and populate the field with related user_registration.entity_id
+  - drop license_definition.user_registration_id field
+- finally drop the user_registration table
