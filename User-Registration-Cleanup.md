@@ -12,10 +12,10 @@ Particularly the issues are related to these tables
 
 There are multiple (duplicity) issues related to historical, not ideal relationships between tables
 
-1. There is an **optional-one to many** relationship between **eperson** and **user_registration** (tables are related with eperson_id)
+1. There is an **optional-one to many** relationship between **eperson** and **user_registration** (tables are related with eperson_id).
    The **user_registration eperson_id can be null**, and this record is likely intended **for anonymous user**.
 2. **eperson.email** and **user_registration.email** should fit but they don't always fit, 
-moreover user_registration.email contains multiple emails separated by semicolon
+moreover eperson.email and user_registration.email fields can contain multiple emails separated by semicolon.
 3. There is an **one to many** relationship between **license_resource_user_allowance** and **user_metadata**. Both of these tables have 
    **many to one** relationship to **user_registration** table (tables are related with user_registration_id)
 
@@ -61,7 +61,6 @@ WHERE NOT EXISTS (SELECT 1 FROM eperson e WHERE e.uuid = ur.eperson_id)
   AND NOT EXISTS (SELECT 1 FROM license_resource_user_allowance a WHERE a.user_registration_id = ur.user_registration_id)
   AND NOT EXISTS (SELECT 1 FROM license_definition ld WHERE ld.user_registration_id = ur.user_registration_id);
 ```
-
 
 ### 2. Duplicated emails in eperson table (safe fix).
 
@@ -178,9 +177,10 @@ Result:
 ```
 
 If all "mismatched" rows refer to the same person, we can 
-follow the mechanism written in document:
+follow the mechanism written in document above.
 
-- move organization data from user_registration table to eperson organization metadata value
+With regards to database schema changes, the following should be made:
+- move organization field data from user_registration table to eperson organization metadata value
 - add license_resource_user_allowance.entity_id field and populate the field with related user_registration.entity_id
 - drop license_resource_user_allowance.user_registration_id field
 - drop user_metadata.user_registration_id field (user_metadata will be only related to license_resource_user_allowance table) 
