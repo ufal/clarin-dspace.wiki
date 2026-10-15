@@ -62,7 +62,53 @@ WHERE NOT EXISTS (SELECT 1 FROM eperson e WHERE e.uuid = ur.eperson_id)
   AND NOT EXISTS (SELECT 1 FROM license_definition ld WHERE ld.user_registration_id = ur.user_registration_id);
 ```
 
-### 2. Resolve duplicities in user_registration table.
+
+### 2. Duplicated emails in eperson table (safe fix).
+
+There are multiple eparson records wit uplicated emails, like:
+
+`email`:
+`'katerina.vytiskova@email.cz;katerina.vytiskova@email.cz'`
+
+Check:
+```
+SELECT
+  e.uuid,
+  e.email AS current_email,
+  split_part(e.email, ';', 1) AS cleaned_email
+FROM eperson e
+WHERE e.email LIKE '%;%'
+  AND cardinality(array(SELECT DISTINCT unnest(string_to_array(e.email, ';')))) = 1
+  AND NOT EXISTS (
+    SELECT 1 FROM eperson o
+    WHERE o.uuid <> e.uuid
+      AND split_part(e.email, ';', 1) = ANY (string_to_array(o.email, ';'))
+  );
+```
+Note: we need to check, whether the email is not part of the other eperson email.
+
+Fix:
+```
+BEGIN;
+
+UPDATE eperson e
+SET email = split_part(e.email, ';', 1)
+WHERE e.email LIKE '%;%'
+  AND cardinality(array(SELECT DISTINCT unnest(string_to_array(e.email, ';')))) = 1
+  AND NOT EXISTS (
+    SELECT 1 FROM eperson o
+    WHERE o.uuid <> e.uuid
+      AND split_part(e.email, ';', 1) = ANY (string_to_array(o.email, ';'))
+  );
+
+-- verify — remaining rows are conflicts needing manual review, not newly-broken ones
+SELECT uuid, email, netid FROM eperson WHERE email LIKE '%;%';
+
+-- COMMIT;
+-- ROLLBACK;
+```
+
+### 3. Duplicities in user_registration table.
 
 There is a redundant user_registration_id field available in **user_metadata** table(the value can be obtained from related license_resource_user_allowance.user_registration_id field).
 
@@ -109,9 +155,6 @@ dspace=# select * from user_registration where user_registration_id IN (1812, 15
 (2 rows)
 ```
 
-- We need to merge the duplicate records (records with the same entity_id) in user_registration
-- fix the user_registration_id in related tables 
-
-TBD: design steps implementing this
-
+We likely don't need to do anything with this (when we get rid of user_registration). 
+Simply, license_recource_user_allowance will be related to eperson(with entity_id) and user_metadata will be related to license_recource_user_allowance(with transaction_id) with no relationship with eperson.
 
