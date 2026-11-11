@@ -8,6 +8,8 @@ With default settings, federated users are autoregistered (automatically created
 ### Searching (is this a returning user?)
 Firstly, finding an eperson is done using "netid" (that's also a database column name). The value is either `eppn[idp]` or `eptid[idp]` (eptid is equal to persistent-id in this context) where _eppn_ and _eptid_ are attributes sent by IdPs and _idp_ is the entityid of an IdP. If no user is found using "netid", search is repeated with the "mail" attribute (database column is called "email") see [[note1|Shibboleth-accounts---email,-netid-and-idp#note1]] below). If successful, it might "assign" a shibboleth identity to a previously created local account.
 
+> **Since [2026.3](ReleaseNotes#20263)** binding a Shibboleth login to an existing account found only by its e-mail is **off by default** (`authentication-shibboleth.email-fallback = false`). Such a login is refused and the user is sent to `/login/duplicate-user`. Administrator accounts are never bound this way. Set `email-fallback = true` only if you rely on that binding and trust every IdP you federate with.
+
 Attributes in the user profile (e.g., first name, last name or even mail in most cases) are updated from the attributes sent by IdPs.
 
 #### note1

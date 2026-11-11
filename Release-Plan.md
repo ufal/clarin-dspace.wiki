@@ -19,7 +19,13 @@ We also operate our own production infrastructure on CLARIN-DSpace. Each major C
 
 ## Upcoming Releases
 
-We plan to release a version based on DSpace 9 in the second half of 2026. At this time, we intend to skip DSpace 10. We'll reevaluate this intention in first half of 2027, depending on DSpace 11 release.
+We plan to release a version based on DSpace 9; the release date is TBA. At this time, we intend to skip DSpace 10. We'll reevaluate this intention in first half of 2027, depending on DSpace 11 release.
+
+The DSpace 9 based version is in review as a proof of concept that migrates all features and functionality:
+- backend: [ufal/clarin-dspace#1427](https://github.com/ufal/clarin-dspace/pull/1427)
+- frontend: [ufal/dspace-angular#193](https://github.com/ufal/dspace-angular/pull/193)
+
+Preview images are on Docker Hub under the `dspace-9_x` tag: `ufal/dspace:dspace-9_x` (also `-test`) and `ufal/dspace-angular:dspace-9_x` (also `-dev`). They are not a release; use them for testing only. Until the DSpace 9 based version is released, the current releases (`2026.x`, see [Release Notes](ReleaseNotes)) remain based on DSpace 7.
 
 
 ```mermaid
@@ -33,9 +39,9 @@ gantt
     tickInterval 3month
 
     section CLARIN-DSpace Releases
-    CLARIN-DSpace@v7 production support :active, c7, 2025-06, 2026-11
-    Migration toward DSpace 9 :crit, md9, 2026-06, 2026-11
-    CLARIN-DSpace@v9 production support (1y est.) :done, after md9, 1y
+    CLARIN-DSpace@v7 production support (ongoing until v9 release - TBA) :active, c7, 2025-06, 2026-11
+    Migration toward DSpace 9 (ongoing - release TBA) :crit, md9, 2026-06, 2026-11
+    DSpace 9 PoC in review (PRs + dspace-9_x images) :milestone, poc9, 2026-10-23, 1d
     DSpace 11 release (TBA) :milestone, 2027-06, 1d
     DSpace 11 Evaluation :crit, eval11, 2027-04, 2027-08
     DSpace 9 EOL - 12 release (TBA) :milestone, d12, 2028-06, 1d 
@@ -69,10 +75,11 @@ gantt
     DSpace 6  :done, d6, 2016-10, 2023-07
     DSpace 7 feature complete :vert, fcd7, 2023-06, 1d
     DSpace 7  :done, d7, 2021-08-02, until d10
-    DSpace 7.6.7 (final) :milestone, d767, 2026-06, 1d
+    DSpace 7.6.7 (final) :milestone, d767, 2026-05-28, 1d
     DSpace 8  :active, d8, 2024-06-21, until md11
     DSpace 9  :active, d9, 2025-05-23, until md12
-    DSpace 10 :active, d10, 2026-06, until md13
+    DSpace 10 :active, d10, 2026-05-28, until md13
+    DSpace 8.5 / 9.4 / 10.1 :milestone, p202609, 2026-09-14, 1d
 
     %%D10 :vert, md10, 2026-06, 1m
     D11 (TBD) :vert, md11, 2027-06, 1m
@@ -81,9 +88,8 @@ gantt
     
     section CLARIN-DSpace Releases
     CLARIN-DSpace @v5 -> @v7 codebase update :done, migration, 2021-10, until c7
-    CLARIN-DSpace@v7 :active, c7, 2025-06, until c9
-    Expected CLARIN-DSpace@v9.x release :milestone, c9, 2026-11, 1d
-    CLARIN-DSpace@v9 production support (1y est.) :done, after c9, 1y
+    CLARIN-DSpace@v7 (ongoing until v9 release - TBA) :active, c7, 2025-06, 2026-11
+    DSpace 9 PoC in review :milestone, poc9, 2026-10-23, 1d
 
     section Major FE dependencies EOL
     D7 Angular 15 EOL :milestone, a15, 2024-05-18, 1d

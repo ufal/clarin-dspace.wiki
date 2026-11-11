@@ -86,7 +86,7 @@ Example of .env in frontend:
 ```sh
 INSTANCE=0
 DSPACE_HOST=example.com
-DSPACE_VER=2026.2
+DSPACE_VER=2026.3
 DSPACE_SSL=true
 
 
@@ -140,7 +140,7 @@ If your reverse proxy is on a different machine add `HOST_IP=a.b.c.d` to your `.
 ```
 INSTANCE=0
 DSPACE_HOST=example.com
-DSPACE_VER=2026.2
+DSPACE_VER=2026.3
 DSPACE_SSL=true
 
 DOCKER_OWNER=ufal
