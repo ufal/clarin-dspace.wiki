@@ -15,9 +15,9 @@ flowchart LR
 
 Two modules are required. Both are compiled statically into the Nginx binary (`--add-module`):
 - `nginx-http-shibboleth`: Shibboleth support, https://github.com/nginx-shib/nginx-http-shibboleth
-- `headers-more`: clearing of Shibboleth headers ([[see below|[Using-Nginx#shibboleth](https://github.com/ufal/clarin-dspace/wiki/Using-Nginx/see%20below)]]), version 0.33 or newer, https://github.com/openresty/headers-more-nginx-module
+- `headers-more`: clearing of Shibboleth headers ([[see below|Using-Nginx#shibboleth]]), version 0.33 or newer, https://github.com/openresty/headers-more-nginx-module
 
-Documentation: [[nginx-http-shibboleth](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst)](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation) and [[Building nginx from Sources](https://nginx.org/en/docs/configure.html)](https://nginx.org/en/docs/configure.html).
+Documentation: [nginx-http-shibboleth](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation) and [Building nginx from Sources](https://nginx.org/en/docs/configure.html).
 
 Example build (requires the zlib, PCRE2 and OpenSSL development packages, e.g. `apt install zlib1g-dev libpcre2-dev libssl-dev`):
 
@@ -94,11 +94,11 @@ server {
 ```
 
 - `proxy_params` passes the original host name, client address and scheme to the backend. Nginx packages on Debian/Ubuntu provide this file; for a source build create it next to `nginx.conf` with `proxy_set_header Host $host;`, `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` and `proxy_set_header X-Forwarded-Proto $scheme;`. Included files are relative to the directory of `nginx.conf`.
-- `server_name` must match `<Host name>` in the RequestMapper ([[see below|[Using-Nginx#shibboleth](https://github.com/ufal/clarin-dspace/wiki/Using-Nginx/see%20below)]]), and the socket paths must match the Supervisor configuration.
+- `server_name` must match `<Host name>` in the RequestMapper ([[see below|Using-Nginx#shibboleth]]), and the socket paths must match the Supervisor configuration.
 - Tomcat, Solr and Node must not be reachable from outside; a direct request bypasses Nginx.
 - Header clearing applies only to requests that pass through these locations; any component that forwards client requests to Tomcat directly (e.g. the frontend's server-side rendering) must use the public backend URL through Nginx instead.
 
-# [Supervisor](http://supervisord.org/)
+# Supervisor
 
 [Supervisor](http://supervisord.org/) runs and monitors these processes:
 - the Shibboleth SP daemon `shibd`
