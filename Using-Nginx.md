@@ -1,142 +1,63 @@
-# Building Nginx
+This page describes how to deploy and run clarin-dspace 7+ (DSpace backend and Angular frontend) behind Nginx with Shibboleth (SAML) login. Nginx routes the requests as shown below.
 
-Nginx doesn't support loading modules the way the Apache does - it doesn't support dynamic loading at all. So it's necessary to compile all modules to the core.
+flowchart LR
+    browser([Browser]) -- HTTPS --> nginx[Nginx]
+    nginx -- "/" --> ui["Angular frontend"]
+    nginx -- "/server/" --> rest["DSpace backend"]
+    nginx -- "/Shibboleth.sso" --> resp["shibresponder<br/>FastCGI"]
+    nginx -. "/shibauthorizer<br/>internal, login only" .-> authz["shibauthorizer<br/>FastCGI"]
+    resp --- shibd[(shibd)]
+    authz --- shibd
+Building Nginx
+Two modules are required. Both are compiled statically into the Nginx binary (--add-module):
 
-We have two crucial modules:
-- `ajp` Support for tomcat https://github.com/yaoweibin/nginx_ajp_module
-- `shib` Shibboleth support https://github.com/nginx-shib/nginx-http-shibboleth
-- `headers-more` For clearing Shibboleth headers ([[see below|Using-Nginx#shibboleth]]) https://github.com/openresty/headers-more-nginx-module
+nginx-http-shibboleth: Shibboleth support, https://github.com/nginx-shib/nginx-http-shibboleth
+headers-more: clearing of Shibboleth headers ([[see below|Using-Nginx#shibboleth]]), version 0.33 or newer, https://github.com/openresty/headers-more-nginx-module
+Documentation: [nginx-http-shibboleth](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation) and [Building nginx from Sources](https://nginx.org/en/docs/configure.html).
 
-The good documentation is on [Shibboleth module](https://github.com/nginx-shib/nginx-http-shibboleth/blob/master/CONFIG.rst) (including installation)
+Example build (requires the zlib, PCRE2 and OpenSSL development packages, e.g. apt install zlib1g-dev libpcre2-dev libssl-dev):
 
-See [this gist](https://gist.github.com/vidiecan/a342cd1ae74e4944e970) as an **example** for compilation script (requires zlib-dev and libpcre3-dev installed e.g., by `apt install zlib1g zlib1g-dev libpcre3 libpcre3-dev`).
-
-# Installing Nginx
-
-```
+./configure --prefix=/opt/nginx --with-http_ssl_module \
+    --add-module=/path/to/nginx-http-shibboleth --add-module=/path/to/headers-more-nginx-module
+make
+Installing Nginx
 sudo make install
-```
+Nginx is installed in /opt/nginx. To add it to $PATH, create a symlink to the executable at /usr/sbin/nginx. The Debian layout with the configuration in /etc/nginx is also possible (e.g. --sbin-path=/usr/sbin/nginx --conf-path=/etc/nginx/nginx.conf).
 
-The nginx is installed in `/opt/nginx`. On Lindat server the nginx executable is symlinked to `/usr/sbin/nginx` and should be available globally in the `$PATH`.
+Run Nginx as a systemd service or equivalent (a unit that starts /opt/nginx/sbin/nginx):
 
-The init script from Ubuntu distribution is slightly modified to take Nginx from `/opt/nginx`. See the [gist](https://gist.github.com/m1ch4ls/4e1605693cfbed802020).
+sudo systemctl start|stop|restart nginx
+This build is not updated by the package manager; rebuild it for each Nginx security release.
 
-You can use the init script as expected to start|stop|restart the Nginx.
+Example configuration
+Part of the server block (... stands for your usual settings; paths are examples):
 
-```
-/etc/init.d/nginx start|stop|restart
-```
-
-# Example configuration
-
-Part of _sites-enabled/default-ssl_
-
-```
 server {
-  listen 443;
-  server_name lindat.mff.cuni.cz localhost;
+  listen 443 ssl;
+  server_name repository.example.org;
+  ...                                    # ssl_certificate, ssl_certificate_key, client_max_body_size, ...
 
-  root  /var/www;
-  index index.html index.htm;
-
-  ssl on;
-  ssl_certificate /etc/...nginx.pem;
-  ssl_certificate_key /etc/...decrypted.pem;
-
-  ssl_protocols        TLSv1 TLSv1.1 TLSv1.2;
-  ssl_ciphers RC4:HIGH:!aNULL:!MD5;
-  ssl_prefer_server_ciphers on;
-  keepalive_timeout    70;
-  ssl_session_cache    shared:SSL:10m;
-  ssl_session_timeout  10m;
-
-  add_header 'Access-Control-Allow-Origin' "*";
-  add_header 'Access-Control-Allow-Credentials' 'true';
-
-  # redirect different legacy forms to repository/xmlui
-  rewrite ^/xmlui(.*)$ /repository/xmlui$1 redirect;
-  rewrite ^/repository.?$ /repository/xmlui/ redirect;
-  rewrite ^/solr(.*)$ /repository/solr$1 redirect;
-  rewrite ^/handle/(.*)$ /repository/xmlui/handle/$1 redirect;
-
-  set $oai_index /repository/oai/request?verb=Identify;
-  rewrite ^/oai$ $oai_index redirect;
-  location /oai {
-    return 301 https://$http_host/repository$request_uri;
-  }
-  rewrite ^/repository/oai$ $oai_index redirect;
-
-  if ($http_accept ~ "(.*xml.cmdi.*)"){
-    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=cmdi&handle=$2? redirect;
-  }
-
-  if ($query_string ~* "format=cmdi"){
-    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=cmdi&handle=$2? redirect;
-  }
-
-  if ($query_string ~* "format=cite_(cmdi|bibtex|html)"){
-    rewrite ^/(.*)/xmlui/handle/(.*)$ https://$http_host/repository/oai/cite?metadataPrefix=%1&handle=$2? redirect;
-  }
-
-  location = / {
-    return 301 /en;
-  }
-
+  # Angular frontend
   location / {
-    index index.php index.html index.htm;
+    ...
+  }
 
-    try_files $uri $uri/ /index.php?$args;
+  # DSpace backend; clears Shibboleth headers (see Shibboleth below)
+  location /server/ {
+    include shibboleth_clear_headers;
+    include proxy_params;
+    proxy_pass http://127.0.0.1:8080;
+    ...
 
-    location ~ \.php$ {
-      include process_php;
+    # protected path, nested so it inherits shibboleth_clear_headers above
+    location /server/api/authn/shibboleth {
+      include shibboleth_auth;
+      include proxy_params;
+      proxy_pass http://127.0.0.1:8080;
     }
   }
 
-  location /repository {
-
-    client_body_buffer_size 32K;
-
-    client_max_body_size 4G;
-
-    sendfile on;
-    send_timeout 300s;
-
-    ajp_keep_conn on;
-    ajp_pass tomcats;
-
-    location /repository/solr {
-      satisfy any;
-
-      auth_basic           "Restricted App";
-      auth_basic_user_file /etc/apache2/passwd/passwords;
-
-      allow 127.0.0.1;
-      deny all;
-
-      ajp_keep_conn on;
-      ajp_pass tomcats;
-    }
-
-    location /repository/JSON/solr/ {
-      rewrite /repository/JSON/solr/(.*) /repository/solr/search/select/?q=*:*&rows=0&facet=on&wt=json&indent=true&facet.field=$1 break;
-
-      proxy_pass http://localhost:8080;
-    }
-
-  }
-
-  # add path your repository path that will be protected by shibboleth
-  location /repository/xmlui/shibboleth-login { include repository_auth; }
-  location /xmlui/shibboleth-login            { include repository_auth; }
-
-  # remove the robots and favicon from the logs
-  location ~ /robots.txt$  { access_log off; log_not_found off; }
-  location ~ ^/favicon.ico$ { access_log off; log_not_found off; }
-
-  # this prevents hidden files (beginning with a period) from being served
-  location ~ /\.           { access_log off; log_not_found off; deny all; }
-
-  # FastCGI authorizer for Auth Request module
+  # FastCGI authorizer, invoked by shib_request
   location = /shibauthorizer {
     internal;
     include fastcgi_params;
@@ -150,27 +71,21 @@ server {
   }
 
   # Resources for the Shibboleth error pages
-  location /shibboleth-sp {
+  location /shibboleth-sp/ {
     alias /opt/shibboleth-sp-fastcgi/share/shibboleth/;
   }
-
-  include /opt/nginx/conf/proxies-enabled/*;
 }
-```
+proxy_params passes the original host name, client address and scheme to the backend. Nginx packages on Debian/Ubuntu provide this file; for a source build create it next to nginx.conf with proxy_set_header Host $host;, proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; and proxy_set_header X-Forwarded-Proto $scheme;. Included files are relative to the directory of nginx.conf.
+server_name must match <Host name> in the RequestMapper ([[see below|Using-Nginx#shibboleth]]), and the socket paths must match the Supervisor configuration.
+Tomcat, Solr and Node must not be reachable from outside; a direct request bypasses Nginx.
+Header clearing applies only to requests that pass through these locations; any component that forwards client requests to Tomcat directly (e.g. the frontend's server-side rendering) must use the public backend URL through Nginx instead.
+[Supervisor](http://supervisord.org/)
+Supervisor runs and monitors these processes:
 
-# Supervisor
+the Shibboleth SP daemon shibd
+the FastCGI programs shibauthorizer and shibresponder
+Example /etc/supervisor/conf.d/shib_fastcgi.conf:
 
-[Supervisor](http://supervisord.org/) is a tool for managing multiple application and ensuring they are running. Similar to OpenRC or systemd from Unix world.
-
-We need to run:
-- Shibboleth SP daemon `shibd`
-- and Shibboleth FastCGI `authorizer` and `responder`
-
-Config file from Lindat server:
-
-`/etc/supervisor/conf.d/shib_fastcgi.conf`
-
-```ini
 [program:shibboleth]
 command=/opt/shibboleth-sp-fastcgi/sbin/shibd -F -f
 stdout_logfile=/var/log/supervisor/shibd.log
@@ -193,41 +108,35 @@ socket_mode=0660
 user=www-data
 stdout_logfile=/var/log/supervisor/shibresponder.log
 stderr_logfile=/var/log/supervisor/shibresponder.error.log
-```
+socket_owner must be the user the Nginx workers run as (user in nginx.conf; a source build defaults to nobody).
 
-# Shibboleth
-to "enable" shibboleth you add a `shib_request /shibauthorizer` and depending on requestMapper in shibboleth2.xml session or particular user is enforced. **EXCEPT** this is prone the header spoofing. Instead prepare a file that first clears headers and only after that does a shib_request; include this file eg. `include shibboleth_auth`. There are some headers that need to be cleared in every case and others depending on your attribute-map.xml. If it is in your map you need to clear it.
+Shibboleth
+shib_request /shibauthorizer asks the Shibboleth SP whether a request may pass; the RequestMapper in shibboleth2.xml decides whether a session is required. The module adds the SP attributes as request headers but does not remove headers sent by the client, so a client could forge them. Therefore use two files:
 
-**2016-12-14: For any of this to work with recent versions of the https://github.com/nginx-shib/nginx-http-shibboleth module, add `shib_request_use_headers on`** (see line 27 below).
+shibboleth_clear_headers removes these headers. Put it in the location /server/ that proxies to the DSpace backend; a location nested inside it (the protected path) inherits it. Nginx uses only one location per request and does not inherit between sibling locations, so a separate top-level location that also reaches Tomcat (e.g. /oai) needs its own include. Alternatively, place the include at the server level so every location inherits it.
+shibboleth_auth performs the shib_request. Include it in the protected location.
+Clear the SP headers, every attribute in your attribute-map.xml and every header DSpace reads.
 
+shibboleth_clear_headers:
+
+# Shibboleth SP headers (the wildcard requires headers-more 0.33 or newer)
+more_clear_input_headers 'Shib-*' 'Auth-Type' 'Remote-User';
+
+# Attribute headers: every id and alias in attribute-map.xml and every header DSpace reads
+more_clear_input_headers 'affiliation' 'assurance' 'cn' 'displayName' 'eduPersonOrgUnitDN' 'eduPersonStudyiProgramme' 'eduPersonStudySubject' 'entitlement' 'eppn' 'givenName' 'mail' 'o' 'ou' 'pairwise-id' 'persistent-id' 'sn' 'subject-id' 'telephoneNumber' 'unscoped-affiliation';
 shibboleth_auth:
-```
-  1 #wildcards (Shib-*) not working                                                                                                                                                                                                                                            
-  2 more_clear_input_headers                                                                                                                                                                                                                                                   
-  3     Auth-Type                                                                                                                                                                                                                                                              
-  4     Shib-Application-Id                                                                                                                                                                                                                                                    
-  5     Shib-Assertion-01                                                                                                                                                                                                                                                      
-  6     Shib-Assertion-Count                                                                                                                                                                                                                                                   
-  7     Shib-Authentication-Instant                                                                                                                                                                                                                                            
-  8     Shib-Authentication-Method                                                                                                                                                                                                                                             
-  9     Shib-Authncontext-Class                                                                                                                                                                                                                                                
- 10     Shib-Identity-Provider                                                                                                                                                                                                                                                 
- 11     Shib-Session-Id                                                                                                                                                                                                                                                        
- 12     Shib-Session-Index                                                                                                                                                                                                                                                     
- 13     Remote-User;                                                                                                                                                                                                                                                           
- 14                                                                                                                                                                                                                                                                            
- 15 # Add your attributes here. They get introduced as headers                                                                                                                                                                                                                 
- 16 # by the FastCGI authorizer so we must prevent spoofing.                                                                                                                                                                                                                   
- 17 # get these from shibboleth attributes-map.xml                                                                                                                                                                                                                             
- 18 # xmllint --xpath '//@id' /opt/shibboleth-sp/etc/shibboleth/attribute-map.xml | sed -e 's/ /\n/g' -e's/id=//g' -e "s/\"/'/g" | sort -u | paste -d" " -s                                                                                                                    
- 19 more_clear_input_headers 'affiliation' 'assurance' 'cn' 'eduPersonOrgUnitDN' 'eduPersonStudyiProgramme' 'eduPersonStudySubject' 'entitlement' 'eppn' 'givenName' 'mail' 'o' 'ou' 'persistent-id' 'sn' 'telephoneNumber' 'unscoped-affiliation';                            
- 20                                                                                                                                                                                                                                                                            
- 21 # Require https and will redirect                                                                                                                                                                                                                                          
- 22 if ($https != "on") {                                                                                                                                                                                                                                                      
- 23   return 301 https://$http_host$request_uri;                                                                                                                                                                                                                               
- 24 }                                                                                                                                                                                                                                                                          
- 25                                                                                                                                                                                                                                                                            
- 26 shib_request /shibauthorizer;
- 27 shib_request_use_headers on;                                                                                                                                                                                                                                              
- 28                                      
-```
+
+shib_request /shibauthorizer;
+shib_request_use_headers on;
+Users authenticate through [dspace.server.url]/api/authn/shibboleth (the Angular UI sends them there); this is the location to protect. Keep the following Nginx defaults: underscores_in_headers off and ignore_invalid_headers on.
+
+With Nginx the session is required by the RequestMapper in shibboleth2.xml (child of <SPConfig>, before <ApplicationDefaults>); there are no Apache directives such as ShibRequireSession. Replace the existing <RequestMapper> (only one is allowed) and require the session on the login path:
+
+<RequestMapper type="XML">
+    <RequestMap>
+        <Host name="repository.example.org">
+            <Path name="server/api/authn/shibboleth" authType="shibboleth" requireSession="true"/>
+        </Host>
+    </RequestMap>
+</RequestMapper>
+Host name is the Nginx server_name; on a port other than 443 add scheme="https" port="..." to <Host>. Path name has no leading slash and includes the DSpace path prefix, if any (e.g. repository/server/api/authn/shibboleth). Restart shibd after making changes.
