@@ -1,4 +1,4 @@
-> 📝 **Draft.** Describes the CLARIN OIDC login from the draft PR [#1444](https://github.com/ufal/clarin-dspace/pull/1444) (on top of #1433). It's not in a release yet.
+> 📝 **Draft.** Describes the CLARIN OIDC login from PR [#1444](https://github.com/ufal/clarin-dspace/pull/1444) (on top of #1433). It's not in a release yet.
 
 # Overview
 
