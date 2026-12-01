@@ -10,9 +10,10 @@
 - [ ] The administrator account has been created
 - [ ] The dspace UI has been manually tested
 - [ ] The backup has been configured (assetstore, volumes (database, solr, be), nginx - shibboleth (cfg, logs) - symlinks
-  [ ] Shibboleth: Send Metadata.xml to IdP and/or federation e.g., eduID.cz
+- [ ] Shibboleth: Send Metadata.xml to IdP and/or federation e.g., eduID.cz
 - [ ] Shibboleth: Update shibboleth2.xml to allow wayf (e.g., eduID.cz wayf)
 - [ ] Shibboleth: To which group is assigned the user after shibboleth login?
+- [ ] Shibboleth: Nginx strips client-sent Shibboleth headers in every location that proxies to the backend (`shibboleth_clear_headers`, see [Using Nginx](Using-Nginx#shibboleth))
 - [ ] Handle: Register a new handle prefix, generate sitebndl (IP and port of handle server) and send it to handle.net
 - [ ] Handle: Be sure that handle server is accessible from the outside
     * add simple www monitoring interface (in nginx.conf)
