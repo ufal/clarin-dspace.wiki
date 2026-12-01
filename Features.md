@@ -116,9 +116,9 @@ A configurable notice/disclaimer displayed during submission.
 ## Authentication & User Management
 
 ### Shibboleth AAI + DiscoJuice
-Federated authentication via Shibboleth with [DiscoJuice](https://github.com/ufal/discojuice) identity-provider discovery. The frontend loads DiscoJuice scripts dynamically and passes Shibboleth headers (`SHIB-EMAIL`, `SHIB-NETID`, `SHIB-IDENTITY-PROVIDER`, etc.) to the backend.
+Federated authentication via Shibboleth with [DiscoJuice](https://github.com/ufal/lindat-aai-discovery) identity-provider discovery. The frontend loads DiscoJuice and sends the user to the IdP; after login the Shibboleth SP adds the user's attributes as request headers on `/server/api/authn/shibboleth`, and Nginx must strip client-sent copies of them.
 
-📖 [Shibboleth](Shibboleth) · [DiscoJuice setup](Discojuice-set-up) · [Shibboleth Accounts](Shibboleth-accounts---email,-netid-and-idp)
+📖 [Shibboleth](Shibboleth) · [DiscoJuice setup](Discojuice-set-up) · [Shibboleth Accounts](Shibboleth-accounts---email,-netid-and-idp) · [Nginx + Shibboleth](Using-Nginx#shibboleth)
 
 ### Shibboleth Auto-Registration
 When a user authenticates via Shibboleth for the first time, the system can automatically create an account using the IdP-provided attributes (email, name, organisation). If required attributes are missing, a dedicated error page guides the user. The backend implementation (`ClarinShibAuthentication`) also supports group mapping from Shibboleth headers.
