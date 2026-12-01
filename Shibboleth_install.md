@@ -1,4 +1,4 @@
-> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current Shibboleth setup, see [Shibboleth](Shibboleth) and [DiscoJuice](Discojuice-set-up).
+> ⚠️ **This page documents DSpace v5 and is kept for reference only.** For current Shibboleth setup, see [Shibboleth](Shibboleth) or [Using Nginx](Using-Nginx) and [DiscoJuice](Discojuice-set-up).
 
 # Installation of Shibboleth
 
