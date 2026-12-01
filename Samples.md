@@ -97,7 +97,7 @@ description.currentAsOf=2025-05-29
 Mainly to document the redirects we have in place to migrate from v5. There's more complete setup in https://github.com/ufal/dockerized-nginx-with-shibboleth
 
 ## locations
-
+`shibboleth_clear_headers` and `shibboleth_auth` are the files described in [Using Nginx](Using-Nginx#shibboleth).
 ```
 # backend
 location /repository/server/ {
@@ -111,6 +111,7 @@ location /repository/server/ {
     if ($host != lindat.mff.cuni.cz) {
        rewrite .* $scheme://lindat.mff.cuni.cz$request_uri? redirect;
     }
+    include shibboleth_clear_headers;
     include proxy_params;
     # see https://github.com/ufal/clarin-dspace/issues/1130#issuecomment-2721421902
     # 128m/20s -> 6.4MB/s; if this is not good enough maybe X-Accel-Redirect?
@@ -133,6 +134,7 @@ location /repository/server/api/authn/shibboleth {
     if ($host != lindat.mff.cuni.cz) {
        rewrite .* $scheme://lindat.mff.cuni.cz$request_uri? redirect;
     }
+    include shibboleth_clear_headers;
     include shibboleth_auth;
     include proxy_params;
     proxy_pass http://repo7_be;
