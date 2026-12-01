@@ -96,6 +96,10 @@ description.currentAsOf=2025-05-29
 
 Mainly to document the redirects we have in place to migrate from v5. There's more complete setup in https://github.com/ufal/dockerized-nginx-with-shibboleth
 
+# lindat nginx snippets 
+
+Mainly to document the redirects we have in place to migrate from v5. There's more complete setup in https://github.com/ufal/dockerized-nginx-with-shibboleth. Note: its `location /server/` does not clear Shibboleth headers; add `include shibboleth_clear_headers;` there as described in [Using Nginx](Using-Nginx#shibboleth).
+
 ## locations
 `shibboleth_clear_headers` and `shibboleth_auth` are the files described in [Using Nginx](Using-Nginx#shibboleth).
 ```
