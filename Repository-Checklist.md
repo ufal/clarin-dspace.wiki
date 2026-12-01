@@ -29,6 +29,8 @@ If you already have an item access it via hdl.handle.net
 
 In the Docker-based deployment, Shibboleth (shibd) typically runs on the host rather than inside a container. The configuration paths below refer to the host filesystem. See [Installation](NewInstallation) for the overall Docker setup.
 
+Configure Nginx and shibd as described in [Using Nginx](Using-Nginx#shibboleth). Check that every location that proxies to the backend includes `shibboleth_clear_headers`, e.g. with `nginx -T | grep -E 'location|proxy_pass|shibboleth_'`.
+
 ### Turn shibboleth debug logging on
 
 Go to `/etc/shibboleth/shibd.logger` and turn requested DEBUG on e.g., 
