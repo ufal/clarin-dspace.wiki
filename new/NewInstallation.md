@@ -375,8 +375,8 @@ To check the second part, use a command like
 
 ***
 
-## TODO shibboleth configuration
-start from https://github.com/ufal/clarin-dspace/issues/1032#issuecomment-2066469795
+## Shibboleth configuration
+> With Shibboleth login, Nginx must strip any Shibboleth headers sent by clients; otherwise anyone can log in as any user. Follow [Using Nginx](https://github.com/ufal/clarin-dspace/wiki/Using-Nginx).
 
 <br>
 
